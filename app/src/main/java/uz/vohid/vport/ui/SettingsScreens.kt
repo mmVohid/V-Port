@@ -103,6 +103,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material3.Card
 import androidx.compose.material.icons.rounded.Download
@@ -139,6 +140,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.animation.core.animateFloat
@@ -282,36 +285,56 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         if (banner.phase != BannerPhase.HIDDEN) {
             EngineBanner(state = banner, onUpdate = EngineWatch::update, onDismiss = EngineWatch::dismiss)
         }
-        val downloadSubtitle = "Video ${settings.defaultQuality.label} · Musiqa ${settings.musicQuality.label}"
+        val networkShort = when (settings.networkMode) {
+            uz.vohid.vport.data.NetworkMode.ANY -> "Hammasi"
+            uz.vohid.vport.data.NetworkMode.WIFI -> "Faqat Wi‑Fi"
+            uz.vohid.vport.data.NetworkMode.MOBILE -> "Faqat mobil"
+        }
         val privacySubtitle = buildString {
             append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito o'chiq")
-            CookieStore.count().takeIf { it > 0 }?.let { append(" · cookies bor") }
+            CookieStore.count().takeIf { it > 0 }?.let { append(" · akkauntlar ulangan") }
         }
+        val changedPages = settings.changedPages()
 
+        // 1. Yuklash: eng ko'p kerak bo'ladigan sozlamalar birinchi, har biri bir bosishda
+        SettingsSectionHeader("Yuklash")
         CategoryGroup {
             CategoryRow(
-                icon = Icons.Rounded.Download,
-                title = "Yuklash",
-                subtitle = downloadSubtitle,
-                onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
+                icon = Icons.Rounded.Movie,
+                title = "Video",
+                subtitle = "Sifat ${settings.defaultQuality.label} · saqlash joyi",
+                onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
+                changed = "video" in changedPages,
             )
             CategoryDivider()
-            CategoryRow(
-                icon = Icons.Rounded.Shield,
-                title = "Maxfiylik",
-                subtitle = privacySubtitle,
-                onClick = { onNavigate(SettingsRoutes.PRIVACY) },
-            )
-        }
-        CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.MusicNote,
-                title = "Pleer",
-                subtitle = "Tezlik ${settings.playerSpeed}x · Takrorlash ${when (settings.playerRepeat) { 1 -> "bitta"; 2 -> "hammasi"; else -> "o'chiq" }}",
-                onClick = { onNavigate(SettingsRoutes.PLAYER) },
-                changed = "player" in settings.changedPages(),
+                title = "Musiqa",
+                subtitle = "MP3 ${settings.musicQuality.label} · muqova · papka",
+                onClick = { onNavigate(SettingsRoutes.DL_MUSIC) },
+                changed = "music" in changedPages,
             )
             CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Speed,
+                title = "Tarmoq va tezlik",
+                subtitle = "$networkShort · ${settings.maxParallel} ta bir vaqtda",
+                onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
+                changed = "network" in changedPages,
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Link,
+                title = "Havolalar va fayl nomi",
+                subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
+                onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
+                changed = "links" in changedPages,
+            )
+        }
+
+        // 2. Ilovaning o'zi: ko'rinish, pleer, xabarlar
+        SettingsSectionHeader("Ilova")
+        CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Palette,
                 title = "Tashqi ko'rinish",
@@ -321,17 +344,51 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                     if (settings.amoled) append(" · AMOLED")
                 },
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
-                changed = "appearance" in settings.changedPages(),
+                changed = "appearance" in changedPages,
             )
             CategoryDivider()
             CategoryRow(
-                icon = Icons.Rounded.Memory,
-                title = "Yuklovchi",
-                subtitle = "yt-dlp ${engine.version ?: ""}".trim(),
-                onClick = { onNavigate(SettingsRoutes.ENGINE) },
-                changed = "engine" in settings.changedPages(),
+                icon = Icons.Rounded.PlayCircle,
+                title = "Pleer",
+                subtitle = "Tezlik ${settings.playerSpeed}x · Takrorlash ${when (settings.playerRepeat) { 1 -> "bitta"; 2 -> "hammasi"; else -> "o'chiq" }}",
+                onClick = { onNavigate(SettingsRoutes.PLAYER) },
+                changed = "player" in changedPages,
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Notifications,
+                title = "Bildirishnomalar va xotira",
+                subtitle = "Xabarlar · tovush · batareya · kesh",
+                onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
+                changed = "comfort" in changedPages,
             )
         }
+
+        // 3. Xavfsizlik
+        SettingsSectionHeader("Xavfsizlik")
+        CategoryGroup {
+            CategoryRow(
+                icon = Icons.Rounded.Shield,
+                title = "Maxfiylik va qulf",
+                subtitle = privacySubtitle,
+                onClick = { onNavigate(SettingsRoutes.PRIVACY) },
+            )
+        }
+
+        // 4. Murakkab: oddiy foydalanuvchiga kerak emas, shuning uchun alohida va pastroqda
+        SettingsSectionHeader("Qo'shimcha")
+        CategoryGroup {
+            CategoryRow(
+                icon = Icons.Rounded.Memory,
+                title = "Yuklovchi (yt-dlp)",
+                subtitle = "Yuklash dvigateli · ${engine.version ?: "versiya noma'lum"}",
+                onClick = { onNavigate(SettingsRoutes.ENGINE) },
+                changed = "engine" in changedPages,
+            )
+        }
+
+        // 5. Yordam
+        SettingsSectionHeader("Yordam")
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Build,
@@ -350,7 +407,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         var confirmAll by remember { mutableStateOf(false) }
         TextButton(
             onClick = { confirmAll = true },
-            enabled = settings.changedPages().isNotEmpty(),
+            enabled = changedPages.isNotEmpty(),
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Hamma sozlamalarni standartga qaytarish") }
         if (confirmAll) {
@@ -366,6 +423,19 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         }
         }
     }
+}
+
+/** Bo'lim sarlavhasi: ro'yxatni mavzular bo'yicha ajratadi, ko'z tez topadi. */
+@Composable
+internal fun SettingsSectionHeader(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .padding(start = 16.dp, top = 8.dp)
+            .semantics { heading() },
+    )
 }
 
 internal fun searchIcon(route: String): ImageVector = when {

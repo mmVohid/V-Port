@@ -539,7 +539,7 @@ internal fun downloadPageTitle(page: String) = when (page) {
     "video" -> "Video"
     "network" -> "Tarmoq va tezlik"
     "links" -> "Havolalar va fayl nomi"
-    else -> "Qulaylik va xotira"
+    else -> "Bildirishnomalar va xotira"
 }
 
 /** «Yuklash» bo'limining bosh sahifasi: har bir mavzu alohida ichki sahifada. */
@@ -591,7 +591,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Tune,
-                title = "Qulaylik va xotira",
+                title = "Bildirishnomalar va xotira",
                 subtitle = "Batareya · bildirishnomalar · signal · kesh",
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
                 changed = "comfort" in settings.changedPages(),

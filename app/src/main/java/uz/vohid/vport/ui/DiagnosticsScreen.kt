@@ -195,7 +195,7 @@ private fun runChecks(context: Context, saveTree: String?, engineVersion: String
         ),
         Check(
             "Saqlash papkasi", treeOk,
-            if (saveTree == null) "Standart: Download/V-Port" else if (treeOk) "Tanlangan papkaga yozish mumkin" else "Papkaga ruxsat yo'qolgan: Sozlamalar › Yuklash › Video da qayta tanlang",
+            if (saveTree == null) "Standart: Download/V-Port" else if (treeOk) "Tanlangan papkaga yozish mumkin" else "Papkaga ruxsat yo'qolgan: Sozlamalar › Video da qayta tanlang",
         ),
         Check(
             "Yuklovchi dvigatel", engineDone && !engineFailed,
