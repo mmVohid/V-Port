@@ -73,6 +73,23 @@ data class ChangeEntry(val id: String, val title: String, val date: String?, val
 object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
+            id = "v1.3.0",
+            title = "Versiya 1.3.0",
+            date = "8-dekabr 2026",
+            items = listOf(
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Sozlamalar tartibga solindi",
+                    "Hamma sozlamalar bitta ro'yxatda va mavzular bo'yicha guruhlangan: Yuklash, Ilova, Xavfsizlik, Qo'shimcha va Yordam. Video, Musiqa va boshqa sahifalar endi bir bosishda ochiladi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Notifications,
+                    "Bildirishnomalar topish oson",
+                    "«Qulaylik va xotira» sahifasi «Bildirishnomalar va xotira» deb qayta nomlandi, qidiruvdagi yo'llar ham yangilandi",
+                ),
+            ),
+        ),
+        ChangeEntry(
             id = "v1.2.0",
             title = "Versiya 1.2.0",
             date = "29-noyabr 2026",

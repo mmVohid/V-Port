@@ -2,6 +2,14 @@
 
 Barcha muhim o'zgarishlar shu faylda. Ilovaning o'zida ham «Yangiliklar» oynasida ko'rinadi.
 
+## Versiya 1.3.0 (8-dekabr 2026)
+
+### Sozlamalar
+
+- **Tartibga solingan ro'yxat.** Sozlamalar mavzular bo'yicha guruhlandi: Yuklash, Ilova, Xavfsizlik, Qo'shimcha, Yordam
+- **Kamroq bosish.** Video, Musiqa, Tarmoq va tezlik, Havolalar sahifalari asosiy ro'yxatdan to'g'ridan-to'g'ri ochiladi
+- **Aniqroq nomlar.** «Qulaylik va xotira» endi «Bildirishnomalar va xotira», «Maxfiylik» esa «Maxfiylik va qulf»; qidiruv va yordam matnlari yangilandi
+
 ## Versiya 1.2.0 (29-noyabr 2026)
 
 Birinchi rasmiy reliz. Ilova nomi **V-Port**.
