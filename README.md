@@ -7,7 +7,7 @@
 
 ### Istalgan platformadan rasim, video, audio yuklang
 
-Bepul · Reklamasiz · Hisobsiz · Ochiq kod
+Bepul · Reklama va Hisobsiz · Ochiq kod
 
 <a href="../../releases/latest/download/V-Port.apk"><img alt="APK yuklab olish" width="130" src="https://img.shields.io/badge/APK_yuklab_olish-15803D?style=flat-square&logoColor=white"></a>
 <a href="../../issues/new/choose"><img alt="Xato yoki g'oya yuborish" width="133" src="https://img.shields.io/badge/Xato_yuborish-3B3F47?style=flat-square&logo=github&logoColor=white"></a>
