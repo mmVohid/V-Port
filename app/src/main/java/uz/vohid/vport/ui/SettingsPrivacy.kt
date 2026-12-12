@@ -219,13 +219,6 @@ fun PrivacyScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             }
         }
         Caption("Faqat röyxatdagi eski yozuvlar öçadi. Yuklangan videolar telefonda qoladi.")
-
-        SectionLabel("Dastur maxfiyligi")
-        SettingsCard {
-            InfoRow(Icons.Rounded.Shield, "Akkaunt va kuzatuv yöq", "Ilova röyxatdan ötişni, parol yoki akkauntni söramaydi va foydalanişingizni kuzatmaydi. Oçiq postlar akkauntsiz yuklanadi")
-            RowDivider()
-            InfoRow(Icons.Rounded.History, "Hammasi telefoningizda", "Tarix va sozlamalar faqat şu qurilmada. Internet faqat video saytlariga va (yoqilgan bölsa) yangi versiyani GitHubʼdan tekşiriş uçun ishlatiladi")
-        }
     }
 }
 
