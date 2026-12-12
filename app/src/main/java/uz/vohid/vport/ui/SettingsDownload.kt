@@ -269,7 +269,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
 
-        CollapsibleSection("Tezlik", summary = settings.speedLimit.label, startExpanded = false) {
+        SectionLabel("Tezlik")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -323,8 +323,6 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     }
                 }
             }
-
-        }
         }
         }
         if (page == "links") {
@@ -349,9 +347,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 )
             }
         }
-        Caption("Bir neçta havola birdan joylanganda (yoki nusxalanganda) qanday işlaşi")
 
-        CollapsibleSection("Playlist", startExpanded = false) {
+        SectionLabel("Playlist")
         SettingsCard {
             val appContext = LocalContext.current.applicationContext
             var archived by remember { mutableStateOf(uz.vohid.vport.download.PlaylistArchive.count(appContext)) }
@@ -387,10 +384,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 )
             }
         }
-        }
-        Caption("Playlistdagi videolar qaysi havola orqali kelganidan qatʼi nazar, bir marta yuklangani yodda qoladi. Inkognito rejimida yodlanmaydi")
 
-        CollapsibleSection("Fayl nomi", summary = settings.fileNameTemplate.label, startExpanded = false) {
+        SectionLabel("Fayl nomi")
         SettingsCard {
             uz.vohid.vport.data.FileNameTemplate.entries.forEachIndexed { i, t ->
                 if (i > 0) RowDivider()
@@ -406,14 +401,12 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 CustomNameEditor(settings.customFileName, vm::setCustomFileName)
             }
         }
-        }
         Caption("Playlistda nomlar takrorlanmasligi uçun oxiriga [id] qöşiladi. Özgariş keyingi yuklaşlarga taʼsir qiladi")
         }
         if (page == "comfort") {
         NotificationsSection(vm)
         }
         if (page == "storage") {
-        SectionLabel("Batareya")
         SettingsCard {
             var unrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
             LifecycleResumeEffect(Unit) {
@@ -423,11 +416,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             SwitchRow(
                 icon = Icons.Rounded.BatteryChargingFull,
                 title = "Batareya çeklovisiz işlaş",
-                subtitle = if (unrestricted) {
-                    "Yoqilgan. Öçiriş uçun tizim röyxatidan «Optimallaştiriş»ni tanlang"
-                } else {
-                    "Ekran öçiq paytda yuklaş uzilib qolmasligi uçun yoqing"
-                },
+                subtitle = if (unrestricted) "Yoqilgan" else "Ekran öçiq paytda yuklaş uzilmasligi uçun",
                 checked = unrestricted,
                 onChange = { want ->
                     if (want) {
@@ -440,28 +429,20 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     }
                 },
             )
-        }
-
-        CollapsibleSection("Xotira", startExpanded = false) {
-        SettingsCard {
+            RowDivider()
             val storage by vm.storage.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { vm.refreshStorage() }
             InfoRow("Video fayllar", storage.video?.let { formatBytes(it) } ?: "Hisoblanmoqda…")
             RowDivider()
             InfoRow("Musiqa fayllari", storage.music?.let { formatBytes(it) } ?: "Hisoblanmoqda…")
-        }
-        }
-        Caption("Faqat tarixda turgan yuklaşlar hisoblanadi. Katta fayllarni Yuklaşlar sahifasida tanlab öçirişingiz mumkin")
-
-        CollapsibleSection("Keş", startExpanded = false) {
-        SettingsCard {
+            RowDivider()
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
                 title = "Keşni tozalaş",
                 subtitle = when {
                     cache.busy -> "Tozalanmoqda…"
                     cache.message != null -> cache.message.orEmpty()
-                    else -> "Vaqtinçalik fayllar öçadi, yuklab olingan videolar saqlanib qoladi"
+                    else -> "Yuklab olingan fayllar saqlanib qoladi"
                 },
                 onClick = vm::clearCache,
                 trailing = {
@@ -476,7 +457,6 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     }
                 },
             )
-        }
         }
         }
     }
