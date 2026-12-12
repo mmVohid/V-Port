@@ -63,12 +63,6 @@ internal val SETTINGS_GUIDE = listOf(
         SettingsRoutes.DOWNLOAD,
     ),
     GuideSection(
-        Icons.Rounded.Palette, "Taşqi köriniş",
-        "Ilova qanday körinişi.",
-        listOf("Yoruğ yoki qoronği tema", "Asosiy rang", "AMOLED: töq qora fon"),
-        SettingsRoutes.APPEARANCE,
-    ),
-    GuideSection(
         Icons.Rounded.Notifications, "Bildirişnomalar va xotira",
         "Yuklaş tugaganda yoki xato bölganda xabar, batareya va band joy.",
         listOf("Tugaş va xatolik xabarlari", "Batareya çeklovisiz işlaş", "Keşni tozalaş va band joy", "Qöşimça: tovuş, jim soatlar, xabar körinişi"),
@@ -83,6 +77,12 @@ internal val SETTINGS_GUIDE = listOf(
             "Cookies: faqat yopiq postlar uçun, ixtiyoriy",
         ),
         SettingsRoutes.PRIVACY,
+    ),
+    GuideSection(
+        Icons.Rounded.Palette, "Taşqi köriniş",
+        "Ilova qanday körinişi.",
+        listOf("Yoruğ yoki qoronği tema", "Asosiy rang", "AMOLED: töq qora fon"),
+        SettingsRoutes.APPEARANCE,
     ),
     GuideSection(
         Icons.Rounded.Memory, "Ilğor",
