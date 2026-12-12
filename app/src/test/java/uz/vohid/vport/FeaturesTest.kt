@@ -43,7 +43,7 @@ class FeaturesTest {
             listOf("https://youtu.be/abc123xyz", "https://www.instagram.com/reel/XYZ/"),
             extractUrls(text),
         )
-        assertTrue(extractUrls("havola yo'q").isEmpty())
+        assertTrue(extractUrls("havola yöq").isEmpty())
     }
 
     @Test
@@ -97,8 +97,8 @@ class FeaturesTest {
     @Test
     fun errors_haveHintsAndActions() {
         fun err(m: String) = RuntimeException(m)
-        assertEquals("Bu video faqat kanal a'zolari uchun", friendlyError(err("ERROR: Join this channel to get access")))
-        assertEquals("Video DRM bilan himoyalangan, uni yuklab bo'lmaydi", friendlyError(err("ERROR: This video is DRM protected")))
+        assertEquals("Bu video faqat kanal aʼzolari uçun", friendlyError(err("ERROR: Join this channel to get access")))
+        assertEquals("Video DRM bilan himoyalangan, uni yuklab bölmaydi", friendlyError(err("ERROR: This video is DRM protected")))
         assertEquals(ErrorAction.OPEN_COOKIES, errorAction("ERROR: Sign in to confirm you're not a bot"))
         assertEquals(ErrorAction.OPEN_COOKIES, errorAction("This video may be inappropriate. Confirm your age"))
         assertEquals(ErrorAction.UPDATE_ENGINE, errorAction("ERROR: Unable to extract uploader id"))
@@ -118,8 +118,8 @@ class FeaturesTest {
         assertTrue(SettingsRoutes.DL_NETWORK in routes("Wi-Fi"))
         assertTrue(SettingsRoutes.COOKIES in routes("COOKIES"))
         // apostrof farqi hisobga olinmaydi
-        assertEquals(routes("ko'p havola"), routes("kop havola"))
-        assertTrue(routes("ko'p havola").isNotEmpty())
+        assertEquals(routes("köp havola"), routes("kop havola"))
+        assertTrue(routes("köp havola").isNotEmpty())
         // bir nechta so'z: hammasi mos kelishi kerak
         assertTrue(SettingsRoutes.DL_MUSIC in routes("musiqa papka"))
         assertTrue(routes("").isEmpty())
@@ -153,13 +153,13 @@ class FeaturesTest {
         fun item(id: String, title: String, at: Long, by: String? = null) =
             DownloadItem(id, "https://x/$id", title, null, by, Quality.BEST, false, createdAt = at)
         val a = item("a", "Xoh inon, xoh inonma", 10, "SadoLyrics")
-        val b = item("b", "Abdulla Shomag'rupov", 30)
-        val c = item("c", "Kichkina tabib", 20)
+        val b = item("b", "Abdulla Şomağrupov", 30)
+        val c = item("c", "Kiçkina tabib", 20)
         assertTrue(matchesQuery(a, ""))
         assertTrue(matchesQuery(a, "inon"))
         assertTrue(matchesQuery(a, "sado inon"))
         assertFalse(matchesQuery(a, "tabib"))
-        assertTrue(matchesQuery(b, "shomagrupov"))
+        assertTrue(matchesQuery(b, "şomagrupov"))
         assertEquals(listOf("b", "c", "a"), sortFinished(listOf(a, b, c), SortMode.NEW).map { it.id })
         assertEquals(listOf("a", "c", "b"), sortFinished(listOf(a, b, c), SortMode.OLD).map { it.id })
         assertEquals(listOf("b", "c", "a"), sortFinished(listOf(a, b, c), SortMode.NAME).map { it.id })
@@ -189,7 +189,7 @@ class NameAndCookieTest {
 
     @org.junit.Test
     fun customNamePattern() {
-        assertEquals("%(uploader|Noma'lum).40s - %(title).80s", pattern("{uploader} - {title}"))
+        assertEquals("%(uploader|Nomaʼlum).40s - %(title).80s", pattern("{uploader} - {title}"))
         assertEquals("100%% %(title).80s", pattern("100% {title}"))
     }
 
@@ -258,7 +258,7 @@ class SearchIndexTest {
         assertTrue(r.any { it.title == "Jim soatlar" })
         assertTrue(SettingsIndex.search("   ").isEmpty())
         // sarlavhadan boshlanganlar oldinda
-        val q = SettingsIndex.search("yangilanish")
+        val q = SettingsIndex.search("yangilaniş")
         assertTrue(q.isNotEmpty())
     }
 }

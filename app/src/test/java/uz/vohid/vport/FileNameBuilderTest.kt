@@ -9,12 +9,12 @@ import uz.vohid.vport.download.FileNameBuilder.Check
 
 class FileNameBuilderTest {
 
-    private fun bad(s: String) = check(FileNameBuilder.check(s) is Check.Bad) { "«$s» xato bo'lishi kerak edi" }
+    private fun bad(s: String) = check(FileNameBuilder.check(s) is Check.Bad) { "«$s» xato bölişi kerak edi" }
     private fun check(ok: Boolean, msg: () -> String) = assertTrue(msg(), ok)
 
     @Test fun validTemplateBecomesPattern() {
         val r = FileNameBuilder.check("{uploader} - {title}") as Check.Ok
-        assertEquals("%(uploader|Noma'lum).40s - %(title).80s", r.pattern)
+        assertEquals("%(uploader|Nomaʼlum).40s - %(title).80s", r.pattern)
     }
 
     @Test fun percentInLiteralIsEscaped() {

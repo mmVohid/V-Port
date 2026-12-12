@@ -44,22 +44,22 @@ class FormatTest {
 
     @Test fun commonErrorsAreFriendly() {
         assertEquals("Bu video yopiq (maxfiy)", err("ERROR: [youtube] abc: Private video. Sign in if you've been granted access"))
-        assertEquals("Bu havola qo'llab-quvvatlanmaydi", err("ERROR: Unsupported URL: https://x.y"))
-        assertEquals("Video o'chirilgan yoki mavjud emas", err("ERROR: This video has been removed by the uploader"))
+        assertEquals("Bu havola qöllab-quvvatlanmaydi", err("ERROR: Unsupported URL: https://x.y"))
+        assertEquals("Video öçirilgan yoki mavjud emas", err("ERROR: This video has been removed by the uploader"))
         assertEquals("Mualliflik huquqi sababli video bloklangan", err("ERROR: blocked on copyright grounds"))
-        assertEquals("Tanlangan sifat mavjud emas. Boshqa sifatni tanlang", err("ERROR: Requested format is not available"))
-        assertEquals("Server ko'p so'rovdan to'xtatdi. Birozdan keyin qayta urinib ko'ring", err("ERROR: HTTP Error 429: Too Many Requests"))
-        assertEquals("Video topilmadi (404). Havolani tekshiring", err("ERROR: HTTP Error 404: Not Found"))
-        assertEquals("Telefon xotirasi to'ldi. Joy bo'shatib qayta urinib ko'ring", err("OSError: [Errno 28] No space left on device"))
+        assertEquals("Tanlangan sifat mavjud emas. Boşqa sifatni tanlang", err("ERROR: Requested format is not available"))
+        assertEquals("Server köp sörovdan töxtatdi. Birozdan keyin qayta urinib köring", err("ERROR: HTTP Error 429: Too Many Requests"))
+        assertEquals("Video topilmadi (404). Havolani tekşiring", err("ERROR: HTTP Error 404: Not Found"))
+        assertEquals("Telefon xotirasi töldi. Joy böşatib qayta urinib köring", err("OSError: [Errno 28] No space left on device"))
     }
 
     @Test fun ageAndGeoErrors() {
-        assertTrue(err("ERROR: Sign in to confirm your age").contains("yoshga"))
+        assertTrue(err("ERROR: Sign in to confirm your age").contains("yoşga"))
         assertTrue(err("ERROR: The uploader has not made this video available in your country (geo restriction)").contains("mintaqa"))
     }
 
     @Test fun networkErrorsAreDetected() {
-        assertEquals("Internet aloqasini tekshiring", err("Unable to resolve host \"x\""))
+        assertEquals("Internet aloqasini tekşiring", err("Unable to resolve host \"x\""))
         assertTrue(isNetworkFailure(RuntimeException("Connection reset by peer")))
         assertTrue(isNetworkFailure(OfflineException()))
         assertTrue(isNetworkFailure(NetworkModeException(NetworkMode.WIFI)))
@@ -68,12 +68,12 @@ class FormatTest {
     }
 
     @Test fun preflightMessagesPassThrough() {
-        assertEquals("Internet yo'q. Ulanishni tekshiring", friendlyError(OfflineException()))
+        assertEquals("Internet yöq. Ulanişni tekşiring", friendlyError(OfflineException()))
     }
 
     @Test fun unknownErrorUsesLastErrorLine() {
         assertEquals("kutilmagan holat", err("WARNING: x\nERROR: kutilmagan holat"))
-        assertEquals("Yuklab bo'lmadi (RuntimeException)", err(""))
+        assertEquals("Yuklab bölmadi (RuntimeException)", err(""))
     }
 
     @Test fun rawErrorIsTruncated() {
@@ -83,13 +83,13 @@ class FormatTest {
 
 class ErrorReportTest {
     @org.junit.Test fun reportKeepsMessageAndAddsChain() {
-        val e = RuntimeException("tashqi", IllegalStateException())
+        val e = RuntimeException("taşqi", IllegalStateException())
         val r = uz.vohid.vport.download.errorReport(e)
-        org.junit.Assert.assertTrue(r.startsWith("tashqi"))
+        org.junit.Assert.assertTrue(r.startsWith("taşqi"))
         org.junit.Assert.assertTrue("java.lang.IllegalStateException" in r)
     }
 
     @org.junit.Test fun blankMessageGetsClassInFriendlyText() {
-        org.junit.Assert.assertEquals("Yuklab bo'lmadi (IllegalStateException)", uz.vohid.vport.download.friendlyError(IllegalStateException()))
+        org.junit.Assert.assertEquals("Yuklab bölmadi (IllegalStateException)", uz.vohid.vport.download.friendlyError(IllegalStateException()))
     }
 }
