@@ -102,6 +102,30 @@ def _ig_parse_embed(page):
     return title, user, items
 
 
+def _best_thumb(info):
+    thumbs = [t for t in (info.get('thumbnails') or []) if isinstance(t, dict) and t.get('url')]
+    if thumbs:
+        thumbs.sort(key=lambda t: ((t.get('width') or 0) * (t.get('height') or 0), t.get('preference') or 0))
+        return thumbs[-1]['url']
+    return info.get('thumbnail')
+
+
+def _ig_entries_from_info(info, code):
+    """yt-dlp Instagram ma'lumotidan (formatsiz ham) rasm/video manzillarini yig'adi."""
+    nodes = [e for e in (info.get('entries') or []) if isinstance(e, dict)] if info.get('entries') else [info]
+    items = []
+    for n in nodes:
+        fmts = [f for f in (n.get('formats') or []) if isinstance(f, dict) and f.get('url') and f.get('vcodec') != 'none']
+        if fmts:
+            f = fmts[-1]
+            items.append((f['url'], 'video', f.get('ext') or 'mp4'))
+            continue
+        u = _best_thumb(n)
+        if u:
+            items.append((u, 'image', None))
+    return items
+
+
 class VPortPhotoIE(InfoExtractor):
     IE_NAME = 'vportphoto'
     _VALID_URL = r'vportphoto:(?P<target>.+)'
@@ -112,28 +136,28 @@ class VPortPhotoIE(InfoExtractor):
         if target == 'selftest':
             return self._selftest()
 
+        diag = []
         ig = _IG_URL.match(target)
         if ig:
             code = ig.group('code')
+            # 1) yt-dlp'ning o'z Instagram ma'lumoti (loginsiz ishlaydi, rasm manzillari thumbnail'larda)
+            try:
+                info = self._ig_ytdlp(target)
+                items = _ig_entries_from_info(info, code)
+                if items:
+                    return self._entries_from_items(code, items, _text(info.get('title')), _text(info.get('uploader')))
+                diag.append('yt-dlp: rasm manzili topilmadi')
+            except Exception as e:  # noqa: BLE001
+                diag.append(f'yt-dlp: {type(e).__name__}: {str(e)[:120]}')
+            # 2) Instagram ochiq "embed" sahifasi
             try:
                 title, user, found = _ig_parse_embed(_ig_fetch(code))
+                if found:
+                    return self._entries_from_items(code, [(u, k, None) for u, k in found], title, user)
+                diag.append('embed: bo\'sh sahifa')
             except Exception as e:  # noqa: BLE001
-                self.to_screen(f'Instagram embed: {type(e).__name__}: {e}')
-                found = []
-            if found:
-                entries = []
-                for n, (u, kind) in enumerate(found[:MAX_ENTRIES], 1):
-                    ext = u.split('?')[0].rsplit('.', 1)[-1].lower()
-                    if len(ext) > 5 or not ext.isalnum():
-                        ext = 'mp4' if kind == 'video' else 'jpg'
-                    e = {'id': f'{code}_{n:02d}', 'title': (title or 'Instagram')[:80], 'url': u, 'ext': ext,
-                         'http_headers': {'User-Agent': _IG_UA, 'Referer': 'https://www.instagram.com/'},
-                         'vport_kind': kind, 'uploader': user}
-                    if kind == 'image':
-                        e['thumbnail'] = u
-                    entries.append(e)
-                return self.playlist_result(entries, playlist_id=code,
-                                            playlist_title=(title or 'Instagram')[:80], uploader=user)
+                diag.append(f'embed: {type(e).__name__}: {str(e)[:120]}')
+            self.to_screen('Instagram loginsiz yo\'llari natija bermadi: ' + ' | '.join(diag))
 
         try:
             from gallery_dl import config, extractor
@@ -213,7 +237,8 @@ class VPortPhotoIE(InfoExtractor):
             if not entries:
                 why = collector.summary()
                 raise ExtractorError(
-                    f'Rasmlarni olib bo\'lmadi: {type(e).__name__}: {e}' + (f' ({why})' if why else ''), expected=False)
+                    f'Rasmlarni olib bo\'lmadi: {type(e).__name__}: {e}' + (f' ({why})' if why else '')
+                    + (f' [{" | ".join(diag)}]' if diag else ''), expected=False)
         finally:
             logging.getLogger().removeHandler(collector)
 
@@ -221,12 +246,35 @@ class VPortPhotoIE(InfoExtractor):
             why = collector.summary()
             raise ExtractorError(
                 "Rasm topilmadi. Post yopiq bo'lishi yoki sayt kirishni (cookie) talab qilishi mumkin"
-                + (f'. Sayt javobi: {why}' if why else ''), expected=True)
+                + (f'. Sayt javobi: {why}' if why else '')
+                + (f' [{" | ".join(diag)}]' if diag else ''), expected=True)
 
         title = _text(meta.get('title')) or _text(meta.get('description')) or entries[0]['title']
         return self.playlist_result(
             entries, playlist_id=post_id or 'post', playlist_title=title[:80],
             uploader=_text(meta.get('user')) or _text(meta.get('username')))
+
+    def _ig_ytdlp(self, url):
+        from yt_dlp import YoutubeDL
+        params = {'quiet': True, 'no_warnings': True, 'skip_download': True,
+                  'ignore_no_formats_error': True, 'ignoreerrors': True, 'noplaylist': False}
+        with YoutubeDL(params) as ydl:
+            info = ydl.extract_info(url, download=False)
+        return info or {}
+
+    def _entries_from_items(self, code, items, title, user):
+        entries = []
+        for n, (u, kind, ext) in enumerate(items[:MAX_ENTRIES], 1):
+            ext = ext or u.split('?')[0].rsplit('.', 1)[-1].lower()
+            if len(ext) > 5 or not ext.isalnum():
+                ext = 'mp4' if kind == 'video' else 'jpg'
+            e = {'id': f'{code}_{n:02d}', 'title': (title or 'Instagram')[:80], 'url': u, 'ext': ext,
+                 'http_headers': {'User-Agent': _IG_UA, 'Referer': 'https://www.instagram.com/'},
+                 'vport_kind': kind, 'uploader': user}
+            if kind == 'image':
+                e['thumbnail'] = u
+            entries.append(e)
+        return self.playlist_result(entries, playlist_id=code, playlist_title=(title or 'Instagram')[:80], uploader=user)
 
     def _selftest(self):
         parts = [f'Python {sys.version.split()[0]}']
