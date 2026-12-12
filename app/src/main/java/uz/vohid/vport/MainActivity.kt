@@ -67,13 +67,11 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import uz.vohid.vport.download.DownloadManager
 import uz.vohid.vport.download.ErrorAction
-import uz.vohid.vport.ui.CookiesScreen
 import uz.vohid.vport.ui.PlayerPip
 import uz.vohid.vport.ui.PlayerScreen
 import uz.vohid.vport.ui.DownloadsScreen
 import uz.vohid.vport.ui.GuideScreen
 import uz.vohid.vport.ui.PrivacyScreen
-import uz.vohid.vport.ui.LoginWebScreen
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import uz.vohid.vport.ui.AboutScreen
@@ -288,7 +286,6 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                     onOpenSettings = { nav.navigate(SettingsRoutes.MAIN) },
                     onErrorAction = { action ->
                         when (action) {
-                            ErrorAction.OPEN_COOKIES -> nav.navigate(SettingsRoutes.COOKIES)
                             ErrorAction.UPDATE_ENGINE -> nav.navigate(SettingsRoutes.ENGINE)
                             else -> Unit
                         }
@@ -307,7 +304,6 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                         snackbar = snackbar,
                         onErrorAction = { action, id ->
                             when (action) {
-                                ErrorAction.OPEN_COOKIES -> nav.navigate(SettingsRoutes.COOKIES)
                                 ErrorAction.UPDATE_ENGINE -> nav.navigate(SettingsRoutes.ENGINE)
                                 ErrorAction.BEST_QUALITY -> DownloadManager.retry(id, uz.vohid.vport.data.Quality.BEST)
                                 ErrorAction.NONE -> Unit
@@ -340,7 +336,7 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             }
             composable(SettingsRoutes.APPEARANCE) { AppearanceScreen(settingsVm) { nav.popBackStack() } }
             composable(SettingsRoutes.ENGINE) {
-                EngineScreen(settingsVm, onOpenLog = { nav.navigate(SettingsRoutes.ENGINE_LOG) }) { nav.popBackStack() }
+                EngineScreen(settingsVm, onOpenLog = { nav.navigate(SettingsRoutes.ENGINE_LOG) }, onOpenDiagnostics = { nav.navigate(SettingsRoutes.DIAG) }) { nav.popBackStack() }
             }
             composable(SettingsRoutes.FAQ) { uz.vohid.vport.ui.FaqScreen { nav.popBackStack() } }
             composable(SettingsRoutes.LICENSES) { uz.vohid.vport.ui.LicensesScreen { nav.popBackStack() } }
@@ -365,30 +361,15 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                 AboutScreen(
                     settingsVm,
                     onOpenLicenses = { nav.navigate(SettingsRoutes.LICENSES) },
-                    onOpenDiagnostics = { nav.navigate(SettingsRoutes.DIAG) },
                 ) { nav.popBackStack() }
             }
             composable(SettingsRoutes.PRIVACY) {
                 PrivacyScreen(
                     settingsVm,
-                    onOpenCookies = { nav.navigate(SettingsRoutes.COOKIES) },
                     onBack = { nav.popBackStack() },
                 )
             }
             composable(SettingsRoutes.GUIDE) { GuideScreen { nav.popBackStack() } }
-            composable(SettingsRoutes.COOKIES) {
-                CookiesScreen(
-                    vm = settingsVm,
-                    onOpenLogin = { nav.navigate(SettingsRoutes.login(it)) },
-                    onBack = { nav.popBackStack() },
-                )
-            }
-            composable(
-                SettingsRoutes.LOGIN,
-                arguments = listOf(navArgument("url") { type = NavType.StringType }),
-            ) { entry ->
-                LoginWebScreen(startUrl = entry.arguments?.getString("url").orEmpty()) { nav.popBackStack() }
-            }
         }
         if (miniVisible) {
             val onHome = route == HOME

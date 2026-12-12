@@ -171,10 +171,9 @@ internal fun copyErrorLog(context: android.content.Context, engineVersion: Strin
 }
 
 @Composable
-fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnostics: () -> Unit, onBack: () -> Unit) {
+fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
-    val downloads by uz.vohid.vport.download.DownloadManager.items.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showNews by remember { mutableStateOf(false) }
     var showVersion by remember { mutableStateOf(false) }
@@ -190,9 +189,6 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
         WhatsNewSheet(onSeen = vm::markNewsSeen, onDismiss = { showNews = false })
     }
     val hasNews = settings.loaded && settings.changelogSeen != Changelog.LATEST_ID
-    val doneItems = remember(downloads) { downloads.filter { it.status == uz.vohid.vport.download.Status.DONE && it.savedUri != null } }
-    val musicCount = doneItems.count { it.format == uz.vohid.vport.data.MediaFormat.MP3 }
-    val videoCount = doneItems.size - musicCount
 
     if (showVersion) {
         androidx.compose.material3.AlertDialog(
@@ -261,27 +257,6 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
             )
         }
 
-        if (doneItems.isNotEmpty()) {
-            SectionLabel("Statistika")
-            SettingsCard {
-                Row(Modifier.fillMaxWidth()) {
-                    StatTile(videoCount, "video yuklangan", Modifier.weight(1f))
-                    StatTile(musicCount, "musiqa yuklangan", Modifier.weight(1f))
-                }
-            }
-            Caption("Yuklaşlar tarixidagi tugagan fayllar. Tarixdan olib taşlangani hisoblanmaydi.")
-        }
-
-        SectionLabel("Yordam")
-        SettingsCard {
-            ActionRow(
-                icon = Icons.Rounded.Build,
-                title = "Muammolarni tekşiriş",
-                subtitle = "Ruxsatlar, internet, xotira, xato jurnali, qöllanma",
-                onClick = onOpenDiagnostics,
-            )
-        }
-
         SectionLabel("Yangilanişlar")
         SettingsCard {
             val check by vm.updateCheck.collectAsStateWithLifecycle()
@@ -325,63 +300,12 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
             )
         }
 
-        SectionLabel("Aloqa va qöllab-quvvatlaş")
+        SectionLabel("Litsenziyalar")
         SettingsCard {
-            ActionRow(
-                icon = Icons.Rounded.Campaign,
-                title = "Telegram kanal",
-                subtitle = "Yangiliklar va yangilanişlar eʼloni",
-                onClick = { openExternal(context, "https://t.me/Vohidbrend") },
-                trailing = null,
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.Star,
-                title = "GitHubʼda yulduzça qöyiş",
-                subtitle = "Loyiha köproq odamga körinişiga yordam beradi",
-                onClick = { openExternal(context, REPO_URL) },
-                trailing = null,
-            )
-            RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.Share,
-                title = "Ilovani ulaşiş",
-                subtitle = "Döstlaringizga havolani yuboring",
-                onClick = {
-                    val send = android.content.Intent(android.content.Intent.ACTION_SEND)
-                        .setType("text/plain")
-                        .putExtra(android.content.Intent.EXTRA_TEXT, "V-Port: video va musiqa yuklovçi\n$REPO_URL/releases/latest")
-                    runCatching { context.startActivity(android.content.Intent.createChooser(send, "Ulaşiş")) }
-                },
-                trailing = null,
-            )
-            if (SPONSORS_URL.isNotBlank()) {
-                RowDivider()
-                ActionRow(
-                    icon = Icons.Rounded.Favorite,
-                    title = "Moliyaviy yordam",
-                    subtitle = "GitHub Sponsors orqali (ixtiyoriy)",
-                    onClick = { openExternal(context, SPONSORS_URL) },
-                    trailing = null,
-                )
-            }
-        }
-        Caption("Ilova bepul va reklamasiz. Yordam ixtiyoriy: ulaşiş va yulduzça ham katta hissa.")
-
-        SectionLabel("Muallif va litsenziyalar")
-        SettingsCard {
-            ActionRow(
-                icon = Icons.Rounded.Info,
-                title = "Vohid",
-                subtitle = "Backend va Android dasturçi · GitHub",
-                onClick = { openExternal(context, "https://github.com/mmVohid") },
-                trailing = { OpenInNewIcon() },
-            )
-            RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Code,
                 title = "Oçiq manba litsenziyalari",
-                subtitle = "yt-dlp, FFmpeg, Media3 va boşqa kutubxonalar",
+                subtitle = "yt-dlp, gallery-dl, FFmpeg, Media3 va boşqa kutubxonalar",
                 onClick = onOpenLicenses,
             )
         }
@@ -393,6 +317,7 @@ internal data class OssItem(val name: String, val license: String, val url: Stri
 
 internal val OSS_ITEMS = listOf(
     OssItem("yt-dlp", "Unlicense", "https://github.com/yt-dlp/yt-dlp"),
+    OssItem("gallery-dl", "GPL-2.0", "https://github.com/mikf/gallery-dl"),
     OssItem("youtubedl-android", "GPL-3.0", "https://github.com/JunkFood02/youtubedl-android"),
     OssItem("FFmpeg", "LGPL-2.1 / GPL-2.0", "https://ffmpeg.org"),
     OssItem("Python", "PSF License", "https://www.python.org"),

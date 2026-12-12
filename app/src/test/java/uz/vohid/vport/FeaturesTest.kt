@@ -99,8 +99,8 @@ class FeaturesTest {
         fun err(m: String) = RuntimeException(m)
         assertEquals("Bu video faqat kanal aʼzolari uçun", friendlyError(err("ERROR: Join this channel to get access")))
         assertEquals("Video DRM bilan himoyalangan, uni yuklab bölmaydi", friendlyError(err("ERROR: This video is DRM protected")))
-        assertEquals(ErrorAction.OPEN_COOKIES, errorAction("ERROR: Sign in to confirm you're not a bot"))
-        assertEquals(ErrorAction.OPEN_COOKIES, errorAction("This video may be inappropriate. Confirm your age"))
+        assertEquals(ErrorAction.UPDATE_ENGINE, errorAction("ERROR: Sign in to confirm you're not a bot"))
+        assertEquals(ErrorAction.NONE, errorAction("This video may be inappropriate. Confirm your age"))
         assertEquals(ErrorAction.UPDATE_ENGINE, errorAction("ERROR: Unable to extract uploader id"))
         assertEquals(ErrorAction.UPDATE_ENGINE, errorAction("HTTP Error 403: Forbidden"))
         assertEquals(ErrorAction.BEST_QUALITY, errorAction("ERROR: Requested format is not available"))
@@ -116,7 +116,6 @@ class FeaturesTest {
         assertTrue(SettingsRoutes.DL_MUSIC in routes("mp3"))
         assertTrue(SettingsRoutes.DL_NETWORK in routes("wifi"))
         assertTrue(SettingsRoutes.DL_NETWORK in routes("Wi-Fi"))
-        assertTrue(SettingsRoutes.COOKIES in routes("COOKIES"))
         // apostrof farqi hisobga olinmaydi
         assertEquals(routes("köp havola"), routes("kop havola"))
         assertTrue(routes("köp havola").isNotEmpty())

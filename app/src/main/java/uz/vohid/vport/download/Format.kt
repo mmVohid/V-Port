@@ -39,7 +39,6 @@ fun describeTree(tree: android.net.Uri): String {
 /** Xatodan keyin foydalanuvchiga taklif qilinadigan harakat (tugma sifatida ko'rsatiladi). */
 enum class ErrorAction(val label: String) {
     NONE(""),
-    OPEN_COOKIES("Cookiesʼni oçiş"),
     UPDATE_ENGINE("Yuklovçini yangilaş"),
     BEST_QUALITY("Eng yaxşi sifatda uriniş"),
 }
@@ -53,15 +52,15 @@ private fun classify(msg: String): ErrorKind? {
     val low = msg.lowercase()
     return when {
         isLoginError(msg) ->
-            ErrorKind("Bu post yopiq yoki sayt uni loginsiz bermadi. Oçiq postlar akkauntsiz yuklanadi; yopiq postlar uçun Sozlamalar → Maxfiylik → Cookies bölimi ixtiyoriy", ErrorAction.OPEN_COOKIES)
+            ErrorKind("Bu post yopiq yoki sayt uni loginsiz bermadi. Ilova akkauntsiz faqat oçiq postlarni yuklaydi")
         "unsupported url" in low -> ErrorKind("Bu havola qöllab-quvvatlanmaydi")
         isNetworkText(low) -> ErrorKind("Internet aloqasini tekşiring")
         "no space left" in low -> ErrorKind("Telefon xotirasi töldi. Joy böşatib qayta urinib köring")
         "private video" in low || "this video is private" in low -> ErrorKind("Bu video yopiq (maxfiy)")
         "confirm your age" in low || "age-restricted" in low || "age restricted" in low ->
-            ErrorKind("Video yoşga çeklangan. Cookies orqali akkauntga kiring", ErrorAction.OPEN_COOKIES)
+            ErrorKind("Video yoşga çeklangan: akkauntsiz yuklab bölmaydi")
         "sign in to confirm" in low ->
-            ErrorKind("Sayt tasdiqlaşni talab qilmoqda. Cookiesʼni yoqing yoki yuklovçini yangilang", ErrorAction.OPEN_COOKIES)
+            ErrorKind("Sayt tasdiqlaşni talab qilmoqda. Yuklovçini yangilab köring", ErrorAction.UPDATE_ENGINE)
         "not available in your country" in low || "geo" in low && "restrict" in low || "blocked it in your country" in low ->
             ErrorKind("Bu video sizning mintaqangizda köriş uçun yopilgan")
         "members-only" in low || "members only" in low || "join this channel" in low ->

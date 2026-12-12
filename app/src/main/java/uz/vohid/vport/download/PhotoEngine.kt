@@ -141,6 +141,14 @@ object PhotoEngine {
 
     // ---------- To'plamni o'rnatish ----------
 
+    internal fun homeDir(): File = installedHome()
+
+    /** Keyingi chaqiruvda to'plam qayta ochilsin (yangilangan nusxa qo'llanishi uchun). */
+    internal fun resetInstall() = synchronized(lock) {
+        File(VPortApp.appContext().noBackupFilesDir, "photo/INSTALLED").delete()
+        Unit
+    }
+
     private fun installedHome(): File = synchronized(lock) {
         val ctx: Context = VPortApp.appContext()
         val home = File(ctx.noBackupFilesDir, "photo")
@@ -166,6 +174,7 @@ object PhotoEngine {
                 }
             }
         }
+        PhotoUpdater.applyOverride(home)
         marker.writeText(stamp)
         home
     }

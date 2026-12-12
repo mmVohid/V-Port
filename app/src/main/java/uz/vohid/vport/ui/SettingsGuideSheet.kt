@@ -77,24 +77,24 @@ internal val SETTINGS_GUIDE = listOf(
     ),
     GuideSection(
         Icons.Rounded.Shield, "Maxfiylik va qulf",
-        "Yuklaşlaringizni yaşiriş va (ixtiyoriy) akkauntlar bilan işlaş.",
+        "Yuklaşlaringizni yaşiriş va qulflaş.",
         listOf(
             "Inkognito: tarix saqlanmaydi",
             "Yuklaşlarni barmoq izi yoki ekran qulfi bilan yopiş",
-            "Cookies: faqat yopiq postlar uçun, ixtiyoriy",
+            "Akkaunt kerak emas: oçiq postlar akkauntsiz yuklanadi",
         ),
         SettingsRoutes.PRIVACY,
     ),
     GuideSection(
         Icons.Rounded.Memory, "Ilğor",
-        "Videolarni aslida yuklab beradigan dvigatel (yt-dlp). Video yuklanmasa, avval şu yerda yangilang.",
-        listOf("Versiya va yangilaş", "Yuklaş tezligi (tezlaştiriş)", "Yangilaniş kanali, oldingi versiyaga qaytiş va qöşimça buyruqlar"),
+        "Yuklab beradigan dvigatellar: yt-dlp (video, musiqa) va gallery-dl (rasm). Biror narsa yuklanmasa, avval şu yerda yangilang.",
+        listOf("yt-dlp va gallery-dl versiyasi, yangilaş", "Yuklaş tezligi (tezlaştiriş)", "Yangilaniş kanali, qöşimça buyruqlar", "Muammolarni tekşiriş va xato jurnali"),
         SettingsRoutes.ENGINE,
     ),
     GuideSection(
         Icons.Rounded.Info, "Yordam va haqida",
-        "Biror narsa işlamasa, birinçi şu yerga kiring. Versiya va yangilanişlar ham şu yerda.",
-        listOf("Muammolarni tekşiriş: ruxsatlar, internet, xotira", "Xato jurnali, qöllanma va savollar", "Yangi versiya, statistika va litsenziyalar"),
+        "Ilova versiyasi, yangiliklar va yangilanişlar.",
+        listOf("Yangi versiya borligini tekşiriş", "Özgarişlar tarixi", "Oçiq manba litsenziyalari"),
         SettingsRoutes.ABOUT,
     ),
 )

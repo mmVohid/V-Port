@@ -158,9 +158,11 @@ import uz.vohid.vport.download.formatBytes
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Unit) {
+fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
+    val photo by vm.photoEngine.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.loadPhotoVersion() }
 
     SettingsPage(title = "Ilğor", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
         SettingsCard {
@@ -209,6 +211,51 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 }
             }
         }
+
+        Spacer(Modifier.height(12.dp))
+        SettingsCard {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RowIcon(Icons.Rounded.Image)
+                    Spacer(Modifier.width(16.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("gallery-dl", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = "Rasm yuklovchisi · versiya: ${photo.version ?: "…"}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                photo.message?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (photo.messageOk) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    )
+                }
+                if (photo.updating) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LinearProgressIndicator(Modifier.fillMaxWidth())
+                        Text(
+                            "Yangilanmoqda…",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                } else {
+                    FilledTonalButton(onClick = vm::updatePhotoEngine, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("Yangilaş")
+                    }
+                }
+            }
+        }
+        Caption("Instagram, TikTok va Pinterest rasmlarini yuklaydi. Rasm yuklanmasa, avval şuni yangilang")
 
         SectionLabel("Yuklaş tezligi")
         SettingsCard {
@@ -325,6 +372,16 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 onClick = onOpenLog,
             )
         }
+        }
+
+        SectionLabel("Muammolar")
+        SettingsCard {
+            ActionRow(
+                icon = Icons.Rounded.Build,
+                title = "Muammolarni tekşiriş",
+                subtitle = "Ruxsatlar, internet, xotira, xato jurnali, qöllanma",
+                onClick = onOpenDiagnostics,
+            )
         }
     }
 }

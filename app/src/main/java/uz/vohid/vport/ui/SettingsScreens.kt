@@ -178,11 +178,8 @@ object SettingsRoutes {
     const val LICENSES = "settings/licenses"
     const val FAQ = "settings/faq"
     const val DIAG = "settings/diagnostics"
-    const val COOKIES = "settings/cookies"
     const val PRIVACY = "settings/privacy"
     const val GUIDE = "settings/guide"
-    const val LOGIN = "settings/login?url={url}"
-    fun login(url: String) = "settings/login?url=${Uri.encode(url)}"
 }
 
 // ======================= Asosiy ro'yxat =======================
@@ -335,7 +332,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryRow(
                 icon = Icons.Rounded.Info,
                 title = "Yordam va haqida",
-                subtitle = "Muammolarni tekşiriş · versiya ${BuildConfig.VERSION_NAME}",
+                subtitle = "Versiya ${BuildConfig.VERSION_NAME} · yangilanişlar",
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )
         }
@@ -380,7 +377,7 @@ internal fun searchIcon(route: String): ImageVector = when {
     route == SettingsRoutes.DL_LINKS -> Icons.Rounded.Link
     route == SettingsRoutes.DL_COMFORT -> Icons.Rounded.Notifications
     route == SettingsRoutes.DL_STORAGE -> Icons.Rounded.Storage
-    route == SettingsRoutes.PRIVACY || route == SettingsRoutes.COOKIES -> Icons.Rounded.Shield
+    route == SettingsRoutes.PRIVACY -> Icons.Rounded.Shield
     route == SettingsRoutes.APPEARANCE -> Icons.Rounded.Palette
     route == SettingsRoutes.ENGINE -> Icons.Rounded.Memory
     route == SettingsRoutes.ABOUT || route == SettingsRoutes.GUIDE -> Icons.Rounded.Info

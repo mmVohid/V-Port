@@ -31,6 +31,14 @@ data class EngineUi(
     val messageOk: Boolean = true,
 )
 
+/** Rasm yuklovchisi (gallery-dl) holati. */
+data class PhotoEngineUi(
+    val version: String? = null,
+    val updating: Boolean = false,
+    val message: String? = null,
+    val messageOk: Boolean = true,
+)
+
 /** "Yangilanishni tekshirish" holati (Ilova haqida sahifasi). */
 data class UpdateCheckUi(val checking: Boolean = false, val message: String? = null)
 
@@ -48,6 +56,9 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _engine = MutableStateFlow(EngineUi())
     val engine: StateFlow<EngineUi> = _engine.asStateFlow()
+
+    private val _photo = MutableStateFlow(PhotoEngineUi())
+    val photoEngine: StateFlow<PhotoEngineUi> = _photo.asStateFlow()
 
     private val _cache = MutableStateFlow(CacheUi())
     val cache: StateFlow<CacheUi> = _cache.asStateFlow()
@@ -233,6 +244,23 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                 }.getOrNull()
             }
             _engine.update { it.copy(version = v ?: "nomaʼlum") }
+        }
+    }
+
+    fun loadPhotoVersion() {
+        viewModelScope.launch {
+            val v = runCatching { uz.vohid.vport.download.PhotoUpdater.currentVersion() }.getOrNull()
+            _photo.update { it.copy(version = v ?: "nomaʼlum") }
+        }
+    }
+
+    fun updatePhotoEngine() {
+        if (_photo.value.updating) return
+        _photo.update { it.copy(updating = true, message = null) }
+        viewModelScope.launch {
+            val (msg, ok, _) = uz.vohid.vport.download.PhotoUpdater.update()
+            _photo.update { it.copy(updating = false, message = msg, messageOk = ok) }
+            loadPhotoVersion()
         }
     }
 

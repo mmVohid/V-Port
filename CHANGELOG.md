@@ -4,6 +4,12 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 
 ## Kelgusi versiya
 
+### Sozlamalar ixçamlaştirildi
+
+- **Rasm yuklovçisi «Ilğor»da.** gallery-dl versiyasi körinadi va «Yangilaş» tugmasi bilan yangilanadi. Yangi versiya işlamasa, avvalgisi özi qaytariladi
+- **Akkauntlar olib taşlandi.** Maxfiylikdan Cookies bölimi (login, fayl import) olib taşlandi: oçiq postlar akkauntsiz yuklanadi
+- **«Yordam va haqida» ixçam.** Statistika, muallif va aloqa qatorlari olib taşlandi. «Muammolarni tekşiriş» endi «Ilğor»da
+
 ### Yangi özbek alifbosi
 
 - **Ilova matnlari yangi alifboda.** Ö, Ğ, Ş, Ç harflari va tutuq belgisi (ʼ) ishlatiladi. Qidiruv ham eski, ham yangi yozuvda ishlaydi: «bölim», «bo'lim» va «bolim» bir xil topiladi
