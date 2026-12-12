@@ -207,39 +207,40 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
         )
     }
     SettingsPage(title = "Ilova haqida", onBack = onBack) {
-        // Tepa karta: bosilsa versiya tafsiloti ochiladi
+        // Tepa karta: tepada tirik pingvin, pastdagi yozuv bosilsa versiya tafsiloti ochiladi
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(28.dp))
-                .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f))
-                .clickable(role = Role.Button) { showVersion = true }
-                .padding(24.dp),
+                .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            androidx.compose.foundation.Image(
-                bitmap = androidx.compose.ui.graphics.ImageBitmap.imageResource(uz.vohid.vport.R.drawable.vohid_logo),
-                contentDescription = "Vohid logosi",
-                modifier = Modifier.size(96.dp),
-                filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
-            )
-            Text("V-Port", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-            Text(
-                "Video va musiqa yuklovçi",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                "Versiya ${BuildConfig.VERSION_NAME} · tafsilot",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            PenguinStage(Modifier.fillMaxWidth())
+            Column(
                 modifier = Modifier
-                    .padding(top = 8.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(MaterialTheme.colorScheme.primaryContainer)
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
-            )
+                    .fillMaxWidth()
+                    .clickable(role = Role.Button) { showVersion = true }
+                    .padding(start = 24.dp, end = 24.dp, bottom = 20.dp, top = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text("V-Port", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                Text(
+                    "Video va musiqa yuklovçi",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    "Versiya ${BuildConfig.VERSION_NAME} · tafsilot",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier
+                        .padding(top = 8.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.primaryContainer)
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                )
+            }
         }
 
         val latest = settings.latestVersion
