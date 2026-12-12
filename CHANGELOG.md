@@ -8,6 +8,8 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 
 - **Rasm yuklovçisi «Ilğor»da.** gallery-dl versiyasi körinadi va «Yangilaş» tugmasi bilan yangilanadi. Yangi versiya işlamasa, avvalgisi özi qaytariladi
 - **Akkauntlar olib taşlandi.** Maxfiylikdan Cookies bölimi (login, fayl import) olib taşlandi: oçiq postlar akkauntsiz yuklanadi
+- **Bildirişnomalar sodda.** Xabar tugmalari va tezlik qatori bitta «Batafsil xabar» tumbleriga birlashdi
+- **«Ilğor»da mutaxassislar bölimi.** Qöşimça argumentlar va jonli log bitta yiğiladigan bölimda; Maxfiylikdagi matnlar ikki qatorga qisqardi
 - **«Yordam va haqida» ixçam.** Statistika, muallif va aloqa qatorlari olib taşlandi. «Muammolarni tekşiriş» endi «Ilğor»da
 
 ### Yangi özbek alifbosi

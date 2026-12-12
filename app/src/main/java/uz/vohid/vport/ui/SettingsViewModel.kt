@@ -94,6 +94,12 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun setNotifyProgressActions(on: Boolean) = viewModelScope.launch { repo.setNotifyProgressActions(on) }
     fun setNotifyResultActions(on: Boolean) = viewModelScope.launch { repo.setNotifyResultActions(on) }
     fun setNotifyDetail(on: Boolean) = viewModelScope.launch { repo.setNotifyDetail(on) }
+    /** «Batafsil xabar»: tugmalar va tezlik qatori birga yoqiladi yoki öçiriladi. */
+    fun setNotifyRich(on: Boolean) = viewModelScope.launch {
+        repo.setNotifyProgressActions(on)
+        repo.setNotifyResultActions(on)
+        repo.setNotifyDetail(on)
+    }
     fun setPlayerSpeed(v: Float) = viewModelScope.launch { repo.setPlayerSpeed(v) }
     fun setPlayerRepeat(v: Int) = viewModelScope.launch { repo.setPlayerRepeat(v) }
     fun setPlayerShuffle(on: Boolean) = viewModelScope.launch { repo.setPlayerShuffle(on) }

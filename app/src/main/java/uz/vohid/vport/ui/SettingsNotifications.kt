@@ -273,24 +273,10 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             )
             RowDivider()
             SwitchRow(
-                title = "Jarayon xabarida tugmalar",
-                subtitle = "«Pauza» va «Bekor qiliş». Pauzadan keyin «Davom etiş» xabari çiqadi",
-                checked = settings.notifyProgressActions,
-                onChange = vm::setNotifyProgressActions,
-            )
-            RowDivider()
-            SwitchRow(
-                title = "Tugaş xabarida tugmalar",
-                subtitle = "Yuklangan faylni «Oçiş» va «Ulaşiş»",
-                checked = settings.notifyResultActions,
-                onChange = vm::setNotifyResultActions,
-            )
-            RowDivider()
-            SwitchRow(
-                title = "Tezlik va qolgan vaqt",
-                subtitle = "Yuklaş xabarida tezlik va qolgan vaqt yoziladi",
-                checked = settings.notifyDetail,
-                onChange = vm::setNotifyDetail,
+                title = "Batafsil xabar",
+                subtitle = "Pauza, Bekor qiliş, Oçiş, Ulaşiş tugmalari va yuklaş tezligi",
+                checked = settings.notifyProgressActions || settings.notifyResultActions || settings.notifyDetail,
+                onChange = vm::setNotifyRich,
             )
         }
         }

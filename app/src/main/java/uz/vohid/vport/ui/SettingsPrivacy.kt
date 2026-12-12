@@ -222,13 +222,9 @@ fun PrivacyScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 
         SectionLabel("Dastur maxfiyligi")
         SettingsCard {
-            InfoRow(Icons.Rounded.Shield, "Hisob va kuzatuv yöq", "Ilova röyxatdan ötişni söramaydi va foydalanişingizni kuzatmaydi")
+            InfoRow(Icons.Rounded.Shield, "Akkaunt va kuzatuv yöq", "Ilova röyxatdan ötişni, parol yoki akkauntni söramaydi va foydalanişingizni kuzatmaydi. Oçiq postlar akkauntsiz yuklanadi")
             RowDivider()
-            InfoRow(Icons.Rounded.History, "Tarix telefoningizda", "Yuklaşlar tarixi va sozlamalar faqat şu qurilmada saqlanadi")
-            RowDivider()
-            InfoRow(Icons.Rounded.Public, "Akkaunt kerak emas", "Ilova hech qaysi saytga akkauntingiz bilan kirmaydi va parol söramaydi. Oçiq postlar akkauntsiz yuklanadi")
-            RowDivider()
-            InfoRow(Icons.Rounded.SystemUpdate, "Internet nima uçun", "Video saytlariga ulaniş va (yoqilgan bölsa) yangi versiyani GitHubʼdan tekşiriş")
+            InfoRow(Icons.Rounded.History, "Hammasi telefoningizda", "Tarix va sozlamalar faqat şu qurilmada. Internet faqat video saytlariga va (yoqilgan bölsa) yangi versiyani GitHubʼdan tekşiriş uçun ishlatiladi")
         }
     }
 }

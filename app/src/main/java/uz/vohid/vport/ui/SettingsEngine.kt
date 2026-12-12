@@ -332,7 +332,8 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
         }
         Caption("Kanalni almaştirgandan keyin tepadagi «Yangilaş» ni bosing. Sayt özgarib video yuklanmay qolsa, avval yuklovçini (yt-dlp) yangilang")
 
-        CollapsibleSection("Qöşimça argumentlar", startExpanded = false) {
+        CollapsibleSection("Mutaxassislar uçun", startExpanded = false) {
+        SectionLabel("Qöşimça argumentlar")
         SettingsCard {
             var text by remember { mutableStateOf(settings.extraArgs) }
             LaunchedEffect(settings.extraArgs) { text = settings.extraArgs }
@@ -360,10 +361,9 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
                 ) { Text("Saqlaş") }
             }
         }
-        }
-        Caption("Faqat mutaxassislar uçun: yt-dlpʼga qöşimça buyruq yoziş. Notöğri yozilsa yuklaş buziladi, şunda ↺ bilan tozalang.")
+        Caption("Notöğri yozilsa yuklaş buziladi, şunda ↺ bilan tozalang.")
 
-        CollapsibleSection("Jonli log", startExpanded = false) {
+        SectionLabel("Jonli log")
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Code,
