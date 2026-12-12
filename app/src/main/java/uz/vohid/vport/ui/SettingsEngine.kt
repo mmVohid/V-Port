@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlaylistAddCheck
 import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Close
@@ -226,7 +227,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 }
                 androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     uz.vohid.vport.data.FRAGMENT_OPTIONS.forEachIndexed { i, n ->
-                        androidx.compose.material3.SegmentedButton(
+                        SegmentedButton(
                             selected = settings.fragmentThreads == n,
                             onClick = { vm.setFragmentThreads(n) },
                             shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, uz.vohid.vport.data.FRAGMENT_OPTIONS.size),
