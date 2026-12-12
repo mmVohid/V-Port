@@ -225,10 +225,23 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 subtitle = "Kanallar va qulf ekrani",
                 onClick = { openNotificationSettings() },
             )
-        }
-
-        CollapsibleSection("Qöşimça sozlamalar", startExpanded = false) {
-        SettingsCard {
+            RowDivider()
+            var more by remember { mutableStateOf(false) }
+            ActionRow(
+                icon = Icons.Rounded.Tune,
+                title = "Qöşimça sozlamalar",
+                subtitle = "Tovuş, jim soatlar, tebraniş, xabar körinişi",
+                onClick = { more = !more },
+                trailing = {
+                    Icon(
+                        if (more) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                        contentDescription = if (more) "Yiğiş" else "Ochish",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
+            )
+            if (more) {
+            RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.ContentPaste,
                 title = "«Buferdan yuklaş» tugmasi",
@@ -290,7 +303,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                     }
                 }
             }
-        }
+            }
         }
     }
 }
