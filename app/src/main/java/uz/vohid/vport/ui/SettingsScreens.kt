@@ -168,7 +168,6 @@ object SettingsRoutes {
     const val ENGINE = "settings/engine"
     const val DOWNLOAD = "settings/download"
     const val DL_VIDEO = "settings/download/video"
-    const val DL_MUSIC = "settings/download/music"
     const val DL_NETWORK = "settings/download/network"
     const val DL_LINKS = "settings/download/links"
     const val DL_COMFORT = "settings/download/comfort"
@@ -311,7 +310,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 title = "Yuklaş va xotira",
                 subtitle = "Video ${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $networkShort",
                 onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
-                changed = listOf("video", "music", "network", "links").any { it in changedPages },
+                changed = listOf("video", "music", "network", "links", "storage").any { it in changedPages },
             )
             CategoryDivider()
             CategoryRow(
@@ -372,7 +371,6 @@ internal fun SettingsSectionHeader(text: String) {
 
 internal fun searchIcon(route: String): ImageVector = when {
     route == SettingsRoutes.DL_VIDEO -> Icons.Rounded.Movie
-    route == SettingsRoutes.DL_MUSIC -> Icons.Rounded.MusicNote
     route == SettingsRoutes.DL_NETWORK -> Icons.Rounded.Speed
     route == SettingsRoutes.DL_LINKS -> Icons.Rounded.Link
     route == SettingsRoutes.DL_COMFORT -> Icons.Rounded.Notifications

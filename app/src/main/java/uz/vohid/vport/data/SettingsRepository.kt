@@ -221,7 +221,7 @@ class SettingsRepository(private val context: Context) {
     suspend fun setPlayerShuffle(on: Boolean) = context.dataStore.edit { it[Keys.PLAYER_SHUFFLE] = on }
     /** Barcha sahifalarni standart holatga qaytaradi (papkalar, akkauntlar va maxfiylikka tegilmaydi). */
     suspend fun resetAll() {
-        listOf("video", "network", "links", "comfort", "music", "player", "appearance", "engine").forEach { resetPage(it) }
+        listOf("video", "network", "links", "storage", "comfort", "music", "player", "appearance", "engine").forEach { resetPage(it) }
     }
 
     /** Sahifadagi sozlamalarni standart holatga qaytaradi (papkalar va akkauntlarga tegilmaydi). */
@@ -229,7 +229,8 @@ class SettingsRepository(private val context: Context) {
         val keys: List<androidx.datastore.preferences.core.Preferences.Key<*>> = when (page) {
             "video" -> listOf(Keys.QUALITY, Keys.PRECISE_CUT)
             "network" -> listOf(Keys.NETWORK_MODE, Keys.MAX_PARALLEL, Keys.SPEED_LIMIT, Keys.FRAGMENT_THREADS)
-            "links" -> listOf(Keys.BULK_MODE, Keys.SKIP_DOWNLOADED, Keys.FILE_TEMPLATE, Keys.CUSTOM_NAME)
+            "links" -> listOf(Keys.BULK_MODE, Keys.SKIP_DOWNLOADED)
+            "storage" -> listOf(Keys.FILE_TEMPLATE, Keys.CUSTOM_NAME)
             "comfort" -> listOf(
                 Keys.NOTIFY_DONE, Keys.NOTIFY_ERROR, Keys.CLIP_SHORTCUT, Keys.DONE_VIBRATION,
                 Keys.QUIET_ON, Keys.QUIET_START, Keys.QUIET_END, Keys.DONE_SOUND, Keys.ERROR_SOUND,

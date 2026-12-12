@@ -113,14 +113,14 @@ class FeaturesTest {
     @Test
     fun settingsSearch_findsPages() {
         fun routes(q: String) = SettingsIndex.search(q).map { it.route }
-        assertTrue(SettingsRoutes.DL_MUSIC in routes("mp3"))
+        assertTrue(SettingsRoutes.DL_VIDEO in routes("mp3"))
         assertTrue(SettingsRoutes.DL_NETWORK in routes("wifi"))
         assertTrue(SettingsRoutes.DL_NETWORK in routes("Wi-Fi"))
         // apostrof farqi hisobga olinmaydi
         assertEquals(routes("köp havola"), routes("kop havola"))
         assertTrue(routes("köp havola").isNotEmpty())
         // bir nechta so'z: hammasi mos kelishi kerak
-        assertTrue(SettingsRoutes.DL_MUSIC in routes("musiqa papka"))
+        assertTrue(SettingsRoutes.DL_VIDEO in routes("musiqa papka"))
         assertTrue(routes("").isEmpty())
         assertTrue(routes("zzzxxyy").isEmpty())
     }

@@ -258,35 +258,6 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
         }
         Caption("Instagram, TikTok va Pinterest rasmlarini yuklaydi. Rasm yuklanmasa, avval şuni yangilang")
 
-        SectionLabel("Yuklaş tezligi")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RowIcon(androidx.compose.material.icons.Icons.Rounded.Bolt)
-                    Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Tezlaştiriş", style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            "Video bir neça bölakda bir vaqtda tuşadi: köp bölsa tezroq",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    uz.vohid.vport.data.FRAGMENT_OPTIONS.forEachIndexed { i, n ->
-                        SegmentedButton(
-                            selected = settings.fragmentThreads == n,
-                            onClick = { vm.setFragmentThreads(n) },
-                            shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, uz.vohid.vport.data.FRAGMENT_OPTIONS.size),
-                            icon = {},
-                        ) { Text(if (n == 4) "4 (tavsiya)" else "$n", maxLines = 1) }
-                    }
-                }
-            }
-        }
-        Caption("Tez internetda katta videolar tezroq tuşadi. Juda köp qilsangiz, sayt vaqtinça tösib qöyişi mumkin. Xato çiqsa, 4 ga qaytaring")
-
         SectionLabel("Yangilaniş")
         SettingsCard {
             SwitchRow(

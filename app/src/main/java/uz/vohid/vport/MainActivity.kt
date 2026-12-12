@@ -77,7 +77,6 @@ import androidx.navigation.compose.rememberNavController
 import uz.vohid.vport.ui.AboutScreen
 import uz.vohid.vport.ui.AppearanceScreen
 import uz.vohid.vport.ui.DownloadSettingsScreen
-import uz.vohid.vport.ui.MusicSettingsScreen
 import uz.vohid.vport.ui.DownloadHubScreen
 import uz.vohid.vport.ui.EngineScreen
 import uz.vohid.vport.ui.HomeScreen
@@ -352,7 +351,6 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                 DownloadHubScreen(settingsVm, onNavigate = { nav.navigate(it) }) { nav.popBackStack() }
             }
             composable(SettingsRoutes.DL_VIDEO) { DownloadSettingsScreen(settingsVm, "video") { nav.popBackStack() } }
-            composable(SettingsRoutes.DL_MUSIC) { MusicSettingsScreen(settingsVm) { nav.popBackStack() } }
             composable(SettingsRoutes.DL_NETWORK) { DownloadSettingsScreen(settingsVm, "network") { nav.popBackStack() } }
             composable(SettingsRoutes.DL_LINKS) { DownloadSettingsScreen(settingsVm, "links") { nav.popBackStack() } }
             composable(SettingsRoutes.DL_COMFORT) { DownloadSettingsScreen(settingsVm, "comfort") { nav.popBackStack() } }

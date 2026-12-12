@@ -6,6 +6,7 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 
 ### Sozlamalar ixçamlaştirildi
 
+- **«Yuklaş va xotira» 4 bölimga qisqardi.** Video va musiqa bitta sahifada. Tezlaştiriş va batareya «Tarmoq va tezlik»da, fayl nomi «Fayllar va xotira»da
 - **Yangi versiya xabari doimiy yoqilgan.** Tumbler olib taşlandi
 - **Rasm yuklovçisi «Yuklovçi va yangilaniş»da.** gallery-dl versiyasi körinadi va «Yangilaş» tugmasi bilan yangilanadi. Yangi versiya işlamasa, avvalgisi özi qaytariladi
 - **Akkauntlar olib taşlandi.** Maxfiylikdan Cookies bölimi (login, fayl import) olib taşlandi: oçiq postlar akkauntsiz yuklanadi

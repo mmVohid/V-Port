@@ -192,13 +192,14 @@ data class AppSettings(
     val notifyDetail: Boolean = true,
 )
 
-/** Standart qiymatdan farq qiladigan sozlamalar sahifalari: "video", "network", "links", "comfort", "music", "player", "appearance", "engine". */
+/** Standart qiymatdan farq qiladigan sozlamalar sahifalari: "video", "network", "links", "storage", "comfort", "music", "player", "appearance", "engine". */
 fun AppSettings.changedPages(): Set<String> {
     val d = AppSettings()
     return buildSet {
         if (defaultQuality != d.defaultQuality || preciseCut != d.preciseCut) add("video")
         if (networkMode != d.networkMode || maxParallel != d.maxParallel || speedLimit != d.speedLimit || fragmentThreads != d.fragmentThreads) add("network")
-        if (bulkMode != d.bulkMode || skipDownloaded != d.skipDownloaded || fileNameTemplate != d.fileNameTemplate || customFileName != d.customFileName) add("links")
+        if (bulkMode != d.bulkMode || skipDownloaded != d.skipDownloaded) add("links")
+        if (fileNameTemplate != d.fileNameTemplate || customFileName != d.customFileName) add("storage")
         if (notifyOnDone != d.notifyOnDone || notifyOnError != d.notifyOnError || clipShortcut != d.clipShortcut || doneVibration != d.doneVibration ||
             quietEnabled != d.quietEnabled || quietStart != d.quietStart || quietEnd != d.quietEnd || doneSound != d.doneSound || errorSound != d.errorSound ||
             notifySummary != d.notifySummary || notifyProgressActions != d.notifyProgressActions || notifyResultActions != d.notifyResultActions ||

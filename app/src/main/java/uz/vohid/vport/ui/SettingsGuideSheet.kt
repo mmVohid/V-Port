@@ -68,10 +68,10 @@ internal val SETTINGS_GUIDE = listOf(
         Icons.Rounded.Download, "Yuklaş va xotira",
         "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanişi, hamda band joy.",
         listOf(
-            "Video va musiqa sifati, saqlaş papkasi",
-            "Tarmoq: faqat Wi‑Fi yoki mobil, tezlik çegarasi",
-            "Köp havola, playlist va fayl nomi",
-            "Xotira: band joy, keşni tozalaş, batareya",
+            "Video va musiqa: sifat, muqova, papkalar",
+            "Tarmoq, tezlik va batareya",
+            "Köp havola va playlist",
+            "Fayl nomi, band joy, keşni tozalaş",
         ),
         SettingsRoutes.DOWNLOAD,
     ),
@@ -88,7 +88,7 @@ internal val SETTINGS_GUIDE = listOf(
     GuideSection(
         Icons.Rounded.Memory, "Yuklovçi va yangilaniş",
         "Yuklab beradigan dvigatellar: yt-dlp (video, musiqa) va gallery-dl (rasm). Biror narsa yuklanmasa, avval şu yerda yangilang.",
-        listOf("yt-dlp va gallery-dl versiyasi, yangilaş", "Yuklaş tezligi (tezlaştiriş)", "Yangilaniş kanali, qöşimça buyruqlar", "Muammolarni tekşiriş va xato jurnali"),
+        listOf("yt-dlp va gallery-dl versiyasi, yangilaş", "Yangilaniş kanali, qöşimça buyruqlar", "Muammolarni tekşiriş va xato jurnali"),
         SettingsRoutes.ENGINE,
     ),
     GuideSection(
