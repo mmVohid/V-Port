@@ -287,6 +287,17 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
             )
         }
 
+        SectionLabel("Qöllab-quvvatlaş")
+        SettingsCard {
+            ActionRow(
+                icon = Icons.Rounded.StarBorder,
+                title = "GitHubda yulduzça bosing",
+                subtitle = "Loyiha ochiq: yulduzça bosişingiz ilovani rivojlantiriş uçun ruhlantiradi",
+                onClick = { openUrl(context, REPO_URL) },
+                trailing = { OpenInNewIcon() },
+            )
+        }
+
         SectionLabel("Litsenziyalar")
         SettingsCard {
             ActionRow(
