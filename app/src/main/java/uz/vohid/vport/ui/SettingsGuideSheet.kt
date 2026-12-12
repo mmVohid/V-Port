@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Icon
@@ -53,30 +54,13 @@ internal data class GuideSection(
 internal val SETTINGS_GUIDE = listOf(
     GuideSection(
         Icons.Rounded.Download, "Yuklash",
-        "Videolar va musiqa qanday, qayerga va qanday tezlikda yuklanishi.",
+        "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanishi.",
         listOf(
             "Video va musiqa sifati, saqlash papkasi",
             "Tarmoq: faqat Wi‑Fi yoki mobil, tezlik chegarasi",
             "Ko'p havola, playlist va fayl nomi",
-            "Bildirishnomalar, tovush, jim soatlar, xotira va kesh",
         ),
         SettingsRoutes.DOWNLOAD,
-    ),
-    GuideSection(
-        Icons.Rounded.Shield, "Maxfiylik",
-        "Yuklashlaringizni yashirish va akkauntlar bilan ishlash.",
-        listOf(
-            "Inkognito: tarix saqlanmaydi",
-            "Yuklashlarni barmoq izi yoki ekran qulfi bilan yopish",
-            "Cookies: Instagram kabi saytlarga kirib yuklash",
-        ),
-        SettingsRoutes.PRIVACY,
-    ),
-    GuideSection(
-        Icons.Rounded.MusicNote, "Pleer",
-        "Yuklangan musiqani ilova ichida tinglash qoidalari.",
-        listOf("Tezlik", "Takrorlash va aralashtirish"),
-        SettingsRoutes.PLAYER,
     ),
     GuideSection(
         Icons.Rounded.Palette, "Tashqi ko'rinish",
@@ -85,21 +69,31 @@ internal val SETTINGS_GUIDE = listOf(
         SettingsRoutes.APPEARANCE,
     ),
     GuideSection(
-        Icons.Rounded.Memory, "Yuklovchi",
+        Icons.Rounded.Notifications, "Bildirishnomalar va xotira",
+        "Yuklash tugaganda yoki xato bo'lganda xabar, batareya va band joy.",
+        listOf("Tugash va xatolik xabarlari", "Batareya cheklovisiz ishlash", "Keshni tozalash va band joy", "Qo'shimcha: tovush, jim soatlar, xabar ko'rinishi"),
+        SettingsRoutes.DL_COMFORT,
+    ),
+    GuideSection(
+        Icons.Rounded.Shield, "Maxfiylik va qulf",
+        "Yuklashlaringizni yashirish va (ixtiyoriy) akkauntlar bilan ishlash.",
+        listOf(
+            "Inkognito: tarix saqlanmaydi",
+            "Yuklashlarni barmoq izi yoki ekran qulfi bilan yopish",
+            "Cookies: faqat yopiq postlar uchun, ixtiyoriy",
+        ),
+        SettingsRoutes.PRIVACY,
+    ),
+    GuideSection(
+        Icons.Rounded.Memory, "Ilg'or",
         "Videolarni aslida yuklab beradigan dvigatel (yt-dlp). Video yuklanmasa, avval shu yerda yangilang.",
-        listOf("Versiya va yangilash", "Yangilanish kanali va oldingi versiyaga qaytish", "Mutaxassislar uchun qo'shimcha buyruqlar"),
+        listOf("Versiya va yangilash", "Yuklash tezligi (tezlashtirish)", "Yangilanish kanali, oldingi versiyaga qaytish va qo'shimcha buyruqlar"),
         SettingsRoutes.ENGINE,
     ),
     GuideSection(
-        Icons.Rounded.Build, "Muammolarni tekshirish",
-        "Biror narsa ishlamasa, birinchi shu yerga kiring.",
-        listOf("Ruxsatlar, internet va xotirani tekshirish", "Qo'llanma va ko'p so'raladigan savollar", "Xato jurnali va xabar berish"),
-        SettingsRoutes.DIAG,
-    ),
-    GuideSection(
-        Icons.Rounded.Info, "Ilova haqida",
-        "Versiya, yangilanishlar va dasturchi haqida.",
-        listOf("Yangi versiyani yuklab o'rnatish", "Yuklashlar statistikasi", "Telegram kanal va litsenziyalar"),
+        Icons.Rounded.Info, "Yordam va haqida",
+        "Biror narsa ishlamasa, birinchi shu yerga kiring. Versiya va yangilanishlar ham shu yerda.",
+        listOf("Muammolarni tekshirish: ruxsatlar, internet, xotira", "Xato jurnali, qo'llanma va savollar", "Yangi versiya, statistika va litsenziyalar"),
         SettingsRoutes.ABOUT,
     ),
 )

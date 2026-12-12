@@ -172,7 +172,6 @@ object SettingsRoutes {
     const val DL_LINKS = "settings/download/links"
     const val DL_COMFORT = "settings/download/comfort"
     const val ABOUT = "settings/about"
-    const val PLAYER = "settings/player"
     const val ENGINE_LOG = "settings/enginelog"
     const val LICENSES = "settings/licenses"
     const val FAQ = "settings/faq"
@@ -214,17 +213,8 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         title = "Sozlamalar",
         onBack = onBack,
         extraActions = {
-            // Birinchi kirganda e'tiborni tortadi: nuqta va yengil pulsatsiya; bir marta ochilgach tinchiydi
+            // Birinchi kirganda e'tiborni tortadi: nuqta; bir marta ochilgach yo'qoladi
             val unseen = settings.loaded && !settings.settingsGuideSeen
-            val pulse by androidx.compose.animation.core.rememberInfiniteTransition(label = "guidePulse").animateFloat(
-                initialValue = 1f,
-                targetValue = if (unseen) 1.18f else 1f,
-                animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-                    androidx.compose.animation.core.tween(900),
-                    androidx.compose.animation.core.RepeatMode.Reverse,
-                ),
-                label = "guidePulseScale",
-            )
             IconButton(onClick = {
                 showGuide = true
                 vm.markSettingsGuideSeen()
@@ -233,7 +223,6 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                     Icon(
                         Icons.Rounded.Help,
                         contentDescription = "Sozlamalar nima uchun? Tushuntirish",
-                        modifier = Modifier.graphicsLayer { scaleX = pulse; scaleY = pulse },
                     )
                 }
             }
@@ -296,45 +285,16 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         }
         val changedPages = settings.changedPages()
 
-        // 1. Yuklash: eng ko'p kerak bo'ladigan sozlamalar birinchi, har biri bir bosishda
-        SettingsSectionHeader("Yuklash")
+        // Olti bo'lim: eng kerakligi tepada, murakkabi pastroqda
         CategoryGroup {
             CategoryRow(
-                icon = Icons.Rounded.Movie,
-                title = "Video",
-                subtitle = "Sifat ${settings.defaultQuality.label} · saqlash joyi",
-                onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
-                changed = "video" in changedPages,
+                icon = Icons.Rounded.Download,
+                title = "Yuklash",
+                subtitle = "Video ${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $networkShort",
+                onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
+                changed = listOf("video", "music", "network", "links").any { it in changedPages },
             )
             CategoryDivider()
-            CategoryRow(
-                icon = Icons.Rounded.MusicNote,
-                title = "Musiqa",
-                subtitle = "MP3 ${settings.musicQuality.label} · muqova · papka",
-                onClick = { onNavigate(SettingsRoutes.DL_MUSIC) },
-                changed = "music" in changedPages,
-            )
-            CategoryDivider()
-            CategoryRow(
-                icon = Icons.Rounded.Speed,
-                title = "Tarmoq va tezlik",
-                subtitle = "$networkShort · ${settings.maxParallel} ta bir vaqtda",
-                onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
-                changed = "network" in changedPages,
-            )
-            CategoryDivider()
-            CategoryRow(
-                icon = Icons.Rounded.Link,
-                title = "Havolalar va fayl nomi",
-                subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
-                onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
-                changed = "links" in changedPages,
-            )
-        }
-
-        // 2. Ilovaning o'zi: ko'rinish, pleer, xabarlar
-        SettingsSectionHeader("Ilova")
-        CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Palette,
                 title = "Tashqi ko'rinish",
@@ -348,59 +308,32 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             )
             CategoryDivider()
             CategoryRow(
-                icon = Icons.Rounded.PlayCircle,
-                title = "Pleer",
-                subtitle = "Tezlik ${settings.playerSpeed}x · Takrorlash ${when (settings.playerRepeat) { 1 -> "bitta"; 2 -> "hammasi"; else -> "o'chiq" }}",
-                onClick = { onNavigate(SettingsRoutes.PLAYER) },
-                changed = "player" in changedPages,
-            )
-            CategoryDivider()
-            CategoryRow(
                 icon = Icons.Rounded.Notifications,
                 title = "Bildirishnomalar va xotira",
-                subtitle = "Xabarlar · tovush · batareya · kesh",
+                subtitle = "Xabarlar · batareya · kesh",
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
                 changed = "comfort" in changedPages,
             )
-        }
-
-        // 3. Xavfsizlik
-        SettingsSectionHeader("Xavfsizlik")
-        CategoryGroup {
+            CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Shield,
                 title = "Maxfiylik va qulf",
                 subtitle = privacySubtitle,
                 onClick = { onNavigate(SettingsRoutes.PRIVACY) },
             )
-        }
-
-        // 4. Murakkab: oddiy foydalanuvchiga kerak emas, shuning uchun alohida va pastroqda
-        SettingsSectionHeader("Qo'shimcha")
-        CategoryGroup {
+            CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Memory,
-                title = "Yuklovchi (yt-dlp)",
-                subtitle = "Yuklash dvigateli · ${engine.version ?: "versiya noma'lum"}",
+                title = "Ilg'or",
+                subtitle = "yt-dlp ${engine.version ?: "versiya noma'lum"} · yuklash tezligi",
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
                 changed = "engine" in changedPages,
-            )
-        }
-
-        // 5. Yordam
-        SettingsSectionHeader("Yordam")
-        CategoryGroup {
-            CategoryRow(
-                icon = Icons.Rounded.Build,
-                title = "Muammolarni tekshirish",
-                subtitle = "Ruxsatlar, internet, xotira, yordam",
-                onClick = { onNavigate(SettingsRoutes.DIAG) },
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Info,
-                title = "Ilova haqida",
-                subtitle = "Versiya ${BuildConfig.VERSION_NAME}",
+                title = "Yordam va haqida",
+                subtitle = "Muammolarni tekshirish · versiya ${BuildConfig.VERSION_NAME}",
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )
         }
@@ -414,7 +347,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { confirmAll = false },
                 title = { Text("Hammasi standartga qaytarilsinmi?") },
-                text = { Text("Yuklash, pleer, tashqi ko'rinish va yuklovchi sozlamalari boshlang'ich holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.") },
+                text = { Text("Yuklash, tashqi ko'rinish va yuklovchi sozlamalari boshlang'ich holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.") },
                 confirmButton = {
                     TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text("Qaytarish") }
                 },
@@ -444,7 +377,6 @@ internal fun searchIcon(route: String): ImageVector = when {
     route == SettingsRoutes.DL_NETWORK -> Icons.Rounded.Speed
     route == SettingsRoutes.DL_LINKS -> Icons.Rounded.Link
     route == SettingsRoutes.DL_COMFORT -> Icons.Rounded.Tune
-    route == SettingsRoutes.PLAYER -> Icons.Rounded.MusicNote
     route == SettingsRoutes.PRIVACY || route == SettingsRoutes.COOKIES -> Icons.Rounded.Shield
     route == SettingsRoutes.APPEARANCE -> Icons.Rounded.Palette
     route == SettingsRoutes.ENGINE -> Icons.Rounded.Memory

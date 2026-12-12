@@ -228,7 +228,9 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             )
         }
 
-        CollapsibleSection("Tovush", startExpanded = false) {
+        CollapsibleSection("Qo'shimcha sozlamalar", startExpanded = false) {
+        SectionLabel("Tovush")
+        run {
         SettingsCard {
             SoundRow("Tugash tovushi", settings.doneSound, uz.vohid.vport.notify.ResultChannels.KIND_DONE, vm::setDoneSound)
             RowDivider()
@@ -237,7 +239,8 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
         }
         Caption("Tizim ro'yxatidan melodiya tanlanadi. Jim soatlarda tovush chalinmaydi")
 
-        CollapsibleSection("Jim soatlar", summary = if (settings.quietEnabled) "${uz.vohid.vport.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.vport.notify.QuietHours.format(settings.quietEnd)}" else "O'chiq", startExpanded = false) {
+        SectionLabel("Jim soatlar")
+        run {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Bedtime,
@@ -259,7 +262,8 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
         }
         }
 
-        CollapsibleSection("Xabar ko'rinishi", startExpanded = false) {
+        SectionLabel("Xabar ko'rinishi")
+        run {
         SettingsCard {
             SwitchRow(
                 title = "Hamma tugaganda bitta xabar",
@@ -288,6 +292,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 checked = settings.notifyDetail,
                 onChange = vm::setNotifyDetail,
             )
+        }
         }
         }
     }
@@ -358,4 +363,3 @@ internal fun SoundRow(title: String, value: String, kind: String, onPick: (Strin
     )
 }
 
-// ======================= Pleer =======================

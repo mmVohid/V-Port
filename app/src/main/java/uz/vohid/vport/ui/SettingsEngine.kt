@@ -155,12 +155,13 @@ import uz.vohid.vport.download.DEFAULT_FOLDER
 import uz.vohid.vport.download.describeTree
 import uz.vohid.vport.download.formatBytes
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Yuklovchi", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+    SettingsPage(title = "Ilg'or", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
         SettingsCard {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -207,6 +208,35 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 }
             }
         }
+
+        SectionLabel("Yuklash tezligi")
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RowIcon(androidx.compose.material.icons.Icons.Rounded.Bolt)
+                    Spacer(Modifier.width(16.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("Tezlashtirish", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            "Video bir necha bo'lakda bir vaqtda tushadi: ko'p bo'lsa tezroq",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    uz.vohid.vport.data.FRAGMENT_OPTIONS.forEachIndexed { i, n ->
+                        androidx.compose.material3.SegmentedButton(
+                            selected = settings.fragmentThreads == n,
+                            onClick = { vm.setFragmentThreads(n) },
+                            shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, uz.vohid.vport.data.FRAGMENT_OPTIONS.size),
+                            icon = {},
+                        ) { Text(if (n == 4) "4 (tavsiya)" else "$n", maxLines = 1) }
+                    }
+                }
+            }
+        }
+        Caption("Tez internetda katta videolar tezroq tushadi. Juda ko'p qilsangiz, sayt vaqtincha to'sib qo'yishi mumkin. Xato chiqsa, 4 ga qaytaring")
 
         SectionLabel("Yangilanish")
         SettingsCard {

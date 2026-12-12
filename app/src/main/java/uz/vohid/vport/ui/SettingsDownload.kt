@@ -322,34 +322,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     }
                 }
             }
-            RowDivider()
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RowIcon(Icons.Rounded.Bolt)
-                    Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Tezlashtirish", style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            "Video bir necha bo'lakda bir vaqtda tushadi: ko'p bo'lsa tezroq",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    uz.vohid.vport.data.FRAGMENT_OPTIONS.forEachIndexed { i, n ->
-                        SegmentedButton(
-                            selected = settings.fragmentThreads == n,
-                            onClick = { vm.setFragmentThreads(n) },
-                            shape = SegmentedButtonDefaults.itemShape(i, uz.vohid.vport.data.FRAGMENT_OPTIONS.size),
-                            icon = {},
-                        ) { Text(if (n == 4) "4 (tavsiya)" else "$n", maxLines = 1) }
-                    }
-                }
-            }
+
         }
         }
-        Caption("Tez internetda katta videolar tezroq tushadi. Juda ko'p qilsangiz, sayt vaqtincha to'sib qo'yishi mumkin. Xato chiqsa, 4 ga qaytaring")
         }
         if (page == "links") {
         SectionLabel("Ko'p havola")
@@ -586,15 +561,6 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
                 onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
                 changed = "links" in settings.changedPages(),
-            )
-        }
-        CategoryGroup {
-            CategoryRow(
-                icon = Icons.Rounded.Tune,
-                title = "Bildirishnomalar va xotira",
-                subtitle = "Batareya · bildirishnomalar · signal · kesh",
-                onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
-                changed = "comfort" in settings.changedPages(),
             )
         }
     }

@@ -14,6 +14,8 @@ Barcha muhim o'zgarishlar shu faylda. Ilovaning o'zida ham «Yangiliklar» oynas
 - **Sana bo'yicha guruhlash.** Bugun / Kecha / Avvalroq. Saralash va «Tugaganlarni tozalash» bitta ⋮ menyuga ko'chdi
 - **Xato kartasi ixcham.** Havola o'rniga sayt nomi, «Qayta» tugmasi va ⋮ menyusi
 - **Takror yuklashdan ogohlantirish.** Rasm postlari uchun ham; tezkor yuklashda avval yuklangan havola takrorlanmaydi
+- **Sozlamalar soddalashdi.** 11 bo'lim o'rniga 6 ta: Yuklash, Tashqi ko'rinish, Bildirishnomalar va xotira, Maxfiylik va qulf, Ilg'or, Yordam va haqida. Pleer sahifasi olib tashlandi (pleerning o'zida bor), texnik sozlamalar «Ilg'or»ga, ortiqcha bildirishnoma sozlamalari bitta «Qo'shimcha»ga yig'ildi
+- **Shaffofroq maxfiylik.** Cookies ixtiyoriy ekani va nima olinishi aniq yozildi
 - **Dvigatelni tekshirish.** Sozlamalar → Muammolarni tekshirish bo'limida rasm dvigateli ishlayaptimi yo'qmi ko'rinadi
 
 ## Versiya 1.3.0 (8-dekabr 2026)

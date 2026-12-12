@@ -155,58 +155,6 @@ import uz.vohid.vport.download.DEFAULT_FOLDER
 import uz.vohid.vport.download.describeTree
 import uz.vohid.vport.download.formatBytes
 
-@Composable
-fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
-    val settings by vm.settings.collectAsStateWithLifecycle()
-    SettingsPage(title = "Pleer", onBack = onBack, onReset = { vm.resetPage("player") }, changed = "player" in settings.changedPages()) {
-        SectionLabel("Standart tezlik")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val speeds = uz.vohid.vport.data.PLAYER_SPEEDS
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    speeds.forEachIndexed { i, sp ->
-                        SegmentedButton(
-                            selected = settings.playerSpeed == sp,
-                            onClick = { vm.setPlayerSpeed(sp) },
-                            shape = SegmentedButtonDefaults.itemShape(i, speeds.size),
-                            icon = {},
-                        ) { Text("${sp}x", maxLines = 1) }
-                    }
-                }
-            }
-        }
-        Caption("Yangi musiqa navbati boshlanganda shu tezlik qo'llanadi. Pleerning o'zida ham o'zgartirsa bo'ladi")
-
-        SectionLabel("Takrorlash")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val modes = listOf(0 to "O'chiq", 2 to "Hammasi", 1 to "Bitta")
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    modes.forEachIndexed { i, (value, label) ->
-                        SegmentedButton(
-                            selected = settings.playerRepeat == value,
-                            onClick = { vm.setPlayerRepeat(value) },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                            icon = {},
-                        ) { Text(label, maxLines = 1) }
-                    }
-                }
-            }
-        }
-
-        SectionLabel("Tartib")
-        SettingsCard {
-            SwitchRow(
-                icon = Icons.Rounded.Shuffle,
-                title = "Aralashtirib chalish",
-                subtitle = "Yangi navbat boshlanganda treklar tasodifiy tartibda chalinadi",
-                checked = settings.playerShuffle,
-                onChange = vm::setPlayerShuffle,
-            )
-        }
-    }
-}
-
 // ======================= Ko'rinish =======================
 
 @Composable

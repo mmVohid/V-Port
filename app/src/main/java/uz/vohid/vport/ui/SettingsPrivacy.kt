@@ -171,8 +171,9 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
 
     SettingsPage(title = "Cookies", onBack = onBack) {
         Text(
-            "Ba'zi saytlar (masalan Instagram) akkauntsiz video bermaydi. Saytga shu yerda kirsangiz, " +
-                "ilova sizning nomingizdan yuklaydi. Parol saqlanmaydi, faqat kirish belgisi (cookie).",
+            "Ochiq postlarning ko'pi akkauntsiz yuklanadi, bu bo'lim shart emas. Faqat yopiq yoki login talab qiladigan " +
+                "postlar uchun kerak bo'lishi mumkin. Saytga shu yerda kirsangiz, ilova sizning nomingizdan yuklaydi. " +
+                "Parol saqlanmaydi, faqat kirish belgisi (cookie), u telefondan tashqariga chiqmaydi. Istalgan payt o'chirishingiz mumkin.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 4.dp),
@@ -180,7 +181,7 @@ fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: 
         SettingsCard {
             SwitchRow(
                 title = "Avtomatik boshqarish",
-                subtitle = "Instagram kabi saytlar uchun kirish belgilari (cookie) avtomatik olinadi va yangilab turiladi",
+                subtitle = "Ilova yashirin brauzer orqali saytning mehmon cookie'larini oladi (akkauntingizga kirmaydi). Yoqilmasa, hech narsa olinmaydi",
                 checked = settings.autoCookies,
                 onChange = vm::setAutoCookies,
             )
@@ -411,13 +412,15 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
                 onClick = onOpenCookies,
             )
         }
-        Caption("Login talab qiladigan saytlar (Instagram va boshqalar) uchun kirish")
+        Caption("Ixtiyoriy: faqat yopiq postlar uchun. Ochiq postlar akkauntsiz yuklanadi")
 
         SectionLabel("Dastur maxfiyligi")
         SettingsCard {
             InfoRow(Icons.Rounded.Shield, "Hisob va kuzatuv yo'q", "Ilova ro'yxatdan o'tishni so'ramaydi va foydalanishingizni kuzatmaydi")
             RowDivider()
             InfoRow(Icons.Rounded.History, "Tarix telefoningizda", "Yuklashlar tarixi va sozlamalar faqat shu qurilmada saqlanadi")
+            RowDivider()
+            InfoRow(Icons.Rounded.Public, "Akkaunt va parol", "Parolingiz hech qayerda saqlanmaydi. Cookie faqat shu telefonda turadi va faqat o'sha sayt bilan almashiladi")
             RowDivider()
             InfoRow(Icons.Rounded.SystemUpdate, "Internet nima uchun", "Video saytlariga ulanish va (yoqilgan bo'lsa) yangi versiyani GitHub'dan tekshirish")
         }

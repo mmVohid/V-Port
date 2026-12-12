@@ -171,7 +171,7 @@ internal fun copyErrorLog(context: android.content.Context, engineVersion: Strin
 }
 
 @Composable
-fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () -> Unit) {
+fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnostics: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
     val downloads by uz.vohid.vport.download.DownloadManager.items.collectAsStateWithLifecycle()
@@ -272,6 +272,16 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
             Caption("Yuklashlar tarixidagi tugagan fayllar. Tarixdan olib tashlangani hisoblanmaydi.")
         }
 
+        SectionLabel("Yordam")
+        SettingsCard {
+            ActionRow(
+                icon = Icons.Rounded.Build,
+                title = "Muammolarni tekshirish",
+                subtitle = "Ruxsatlar, internet, xotira, xato jurnali, qo'llanma",
+                onClick = onOpenDiagnostics,
+            )
+        }
+
         SectionLabel("Yangilanishlar")
         SettingsCard {
             val check by vm.updateCheck.collectAsStateWithLifecycle()
@@ -307,21 +317,16 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
             )
             RowDivider()
             ActionRow(
-                icon = Icons.Rounded.SystemUpdate,
-                title = "Eng so'nggi versiya",
-                subtitle = "Yangi APK'ni yuklab olish sahifasi",
-                onClick = { openUrl(context, "$REPO_URL/releases/latest") },
-                trailing = { OpenInNewIcon() },
-            )
-            RowDivider()
-            ActionRow(
                 icon = Icons.Rounded.History,
                 title = "O'zgarishlar va versiyalar",
                 subtitle = "Har bir versiyada nima yangilangani",
                 onClick = { openUrl(context, "$REPO_URL/releases") },
                 trailing = { OpenInNewIcon() },
             )
-            RowDivider()
+        }
+
+        SectionLabel("Aloqa va qo'llab-quvvatlash")
+        SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Campaign,
                 title = "Telegram kanal",
@@ -329,10 +334,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 onClick = { openExternal(context, "https://t.me/Vohidbrend") },
                 trailing = null,
             )
-        }
-
-        SectionLabel("Loyihani qo'llab-quvvatlash")
-        SettingsCard {
+            RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Star,
                 title = "GitHub'da yulduzcha qo'yish",
@@ -366,7 +368,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
         }
         Caption("Ilova bepul va reklamasiz. Yordam ixtiyoriy: ulashish va yulduzcha ham katta hissa.")
 
-        SectionLabel("Muallif")
+        SectionLabel("Muallif va litsenziyalar")
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Info,
