@@ -43,6 +43,11 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -110,17 +115,22 @@ fun DownloadRow(
     onErrorAction: (ErrorAction) -> Unit = {},
     /** Navbatdagi o'rni (1 dan); null bo'lsa ko'rsatilmaydi. */
     queuePos: Int? = null,
-    /** Berilsa, "Ko'rish" ilova ichida ijro etadi; "Ochish" esa menyuga o'tadi. */
+    /** Berilsa, karta bosilganda ilova ichida ijro etadi; "Boshqa ilovada ochish" esa menyuda qoladi. */
     onPlay: (() -> Unit)? = null,
     onMoveToFront: (() -> Unit)? = null,
     dragHandle: (@Composable () -> Unit)? = null,
 ) {
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var menuOpen by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    var details by remember { mutableStateOf(false) }
+    val finished = item.status == Status.DONE && item.savedUri != null
     Card(
-        modifier = modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
-        shape = RoundedCornerShape(20.dp),
-        colors = glassCardColors(),
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -128,7 +138,7 @@ fun DownloadRow(
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        text = item.title,
+                        text = displayTitle(item),
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -153,73 +163,124 @@ fun DownloadRow(
                         }
                     }
                 }
+                if (finished) {
+                    // Tugagan yuklash: butun karta bosiladi, qolgan amallar bitta menyuda
+                    Box {
+                        IconButton(onClick = { menuOpen = true }) {
+                            Icon(Icons.Rounded.MoreVert, contentDescription = "Boshqa amallar")
+                        }
+                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            DropdownMenuItem(
+                                text = { Text("Ulashish") },
+                                leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
+                                onClick = {
+                                    menuOpen = false
+                                    shareFile(context, item)
+                                },
+                            )
+                            if (onPlay != null) {
+                                DropdownMenuItem(
+                                    text = { Text("Boshqa ilovada ochish") },
+                                    leadingIcon = { Icon(Icons.Rounded.OpenInNew, contentDescription = null) },
+                                    onClick = {
+                                        menuOpen = false
+                                        onOpen()
+                                    },
+                                )
+                            }
+                            DropdownMenuItem(
+                                text = { Text("Tafsilotlar") },
+                                leadingIcon = { Icon(Icons.Rounded.Info, contentDescription = null) },
+                                onClick = {
+                                    menuOpen = false
+                                    details = true
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Ro'yxatdan olib tashlash") },
+                                leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
+                                onClick = {
+                                    menuOpen = false
+                                    onRemove()
+                                },
+                            )
+                            if (!item.playlist) {
+                                DropdownMenuItem(
+                                    text = { Text("Telefondan ham o'chirish") },
+                                    leadingIcon = { Icon(Icons.Rounded.DeleteForever, contentDescription = null) },
+                                    onClick = {
+                                        menuOpen = false
+                                        confirmDelete = true
+                                    },
+                                )
+                            }
+                        }
+                    }
+                } else if (item.status == Status.DONE) {
+                    // Yangi video bo'lmagan: ochiladigan fayl yo'q, faqat ro'yxatdan olib tashlash
+                    IconButton(onClick = onRemove) {
+                        Icon(Icons.Rounded.Delete, contentDescription = "Ro'yxatdan olib tashlash")
+                    }
+                }
             }
 
-            // Xato sababiga mos tavsiya: bir bosishda to'g'ri joyga olib boradi
-            val action = if (item.status == Status.FAILED) errorAction(item.errorDetail) else ErrorAction.NONE
-            if (action != ErrorAction.NONE) {
-                FilledTonalButton(
-                    onClick = { onErrorAction(action) },
-                    modifier = Modifier.align(Alignment.End).padding(top = 8.dp),
-                ) { Text(action.label) }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                when (item.status) {
-                    Status.QUEUED, Status.RUNNING -> {
-                        if (onMoveToFront != null && queuePos != null && queuePos > 1) {
-                            TextButton(onClick = onMoveToFront) {
-                                Icon(Icons.Rounded.ArrowUpward, null, Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Birinchi")
-                            }
-                        }
-                        if (item.status == Status.RUNNING) {
-                            TextButton(onClick = { DownloadManager.pause(item.id) }) {
-                                Icon(Icons.Rounded.Pause, null, Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Pauza")
-                            }
-                        }
-                        TextButton(onClick = onCancel) {
-                            Icon(Icons.Rounded.Close, null, Modifier.size(18.dp))
+            when (item.status) {
+                Status.QUEUED, Status.RUNNING -> Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (onMoveToFront != null && queuePos != null && queuePos > 1) {
+                        TextButton(onClick = onMoveToFront) {
+                            Icon(Icons.Rounded.ArrowUpward, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Bekor qilish")
+                            Text("Birinchi")
                         }
-                        dragHandle?.invoke()
                     }
-                    Status.DONE -> if (item.savedUri == null) {
-                        // Yangi video bo'lmagan: ochiladigan fayl yo'q, faqat ro'yxatdan olib tashlash
-                        IconButton(onClick = onRemove) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "Ro'yxatdan olib tashlash")
-                        }
-                    } else {
-                        var menuOpen by remember { mutableStateOf(false) }
-                        var confirmDelete by remember { mutableStateOf(false) }
-                        val scope = rememberCoroutineScope()
-                        FilledTonalButton(onClick = onPlay ?: onOpen) {
-                            Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
+                    if (item.status == Status.RUNNING) {
+                        TextButton(onClick = { DownloadManager.pause(item.id) }) {
+                            Icon(Icons.Rounded.Pause, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(if (onPlay == null) "Ochish" else if (item.format == uz.vohid.vport.data.MediaFormat.MP3) "Tinglash" else "Ko'rish")
+                            Text("Pauza")
                         }
-                        IconButton(onClick = { shareFile(context, item) }) {
-                            Icon(Icons.Rounded.Share, contentDescription = "Ulashish")
+                    }
+                    TextButton(onClick = onCancel) {
+                        Icon(Icons.Rounded.Close, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Bekor qilish")
+                    }
+                    dragHandle?.invoke()
+                }
+                Status.FAILED, Status.CANCELED -> {
+                    // Xato sababiga mos tavsiya: bir bosishda to'g'ri joyga olib boradi
+                    val action = if (item.status == Status.FAILED) errorAction(item.errorDetail) else ErrorAction.NONE
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (action != ErrorAction.NONE) {
+                            FilledTonalButton(onClick = { onErrorAction(action) }) { Text(action.label) }
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        if (item.status == Status.CANCELED && item.paused) {
+                            TextButton(onClick = { DownloadManager.resume(item.id) }) { Text("Davom ettirish") }
+                        } else {
+                            TextButton(onClick = onRetry) { Text("Qayta") }
                         }
                         Box {
                             IconButton(onClick = { menuOpen = true }) {
                                 Icon(Icons.Rounded.MoreVert, contentDescription = "Boshqa amallar")
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                                if (onPlay != null) {
+                                if (item.status == Status.FAILED && !item.errorDetail.isNullOrBlank()) {
                                     DropdownMenuItem(
-                                        text = { Text("Boshqa ilovada ochish") },
-                                        leadingIcon = { Icon(Icons.Rounded.OpenInNew, contentDescription = null) },
+                                        text = { Text("Xato matnini nusxalash") },
+                                        leadingIcon = { Icon(Icons.Rounded.ContentCopy, contentDescription = null) },
                                         onClick = {
                                             menuOpen = false
-                                            onOpen()
+                                            clipboard.setText(AnnotatedString("${item.url}\n${item.errorDetail}"))
+                                            Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
                                         },
                                     )
                                 }
@@ -231,70 +292,61 @@ fun DownloadRow(
                                         onRemove()
                                     },
                                 )
-                                if (!item.playlist) {
-                                    DropdownMenuItem(
-                                        text = { Text("Telefondan ham o'chirish") },
-                                        leadingIcon = { Icon(Icons.Rounded.DeleteForever, contentDescription = null) },
-                                        onClick = {
-                                            menuOpen = false
-                                            confirmDelete = true
-                                        },
-                                    )
-                                }
                             }
-                        }
-                        if (confirmDelete) {
-                            AlertDialog(
-                                onDismissRequest = { confirmDelete = false },
-                                title = { Text("Faylni o'chirasizmi?") },
-                                text = { Text("«${item.title}» telefondan butunlay o'chadi. Buni qaytarib bo'lmaydi.") },
-                                confirmButton = {
-                                    TextButton(onClick = {
-                                        confirmDelete = false
-                                        scope.launch {
-                                            val ok = DownloadManager.deleteFile(item.id)
-                                            Toast.makeText(
-                                                context,
-                                                if (ok) "Fayl o'chirildi" else "Faylni o'chirib bo'lmadi",
-                                                Toast.LENGTH_SHORT,
-                                            ).show()
-                                            if (ok) onRemove()
-                                        }
-                                    }) { Text("O'chirish", color = MaterialTheme.colorScheme.error) }
-                                },
-                                dismissButton = {
-                                    TextButton(onClick = { confirmDelete = false }) { Text("Bekor qilish") }
-                                },
-                            )
-                        }
-                    }
-                    Status.FAILED, Status.CANCELED -> {
-                        if (item.status == Status.FAILED && !item.errorDetail.isNullOrBlank()) {
-                            TextButton(onClick = {
-                                clipboard.setText(AnnotatedString("${item.url}\n${item.errorDetail}"))
-                                Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
-                            }) { Text("Nusxalash") }
-                        }
-                        if (item.status == Status.CANCELED && item.paused) {
-                            FilledTonalButton(onClick = { DownloadManager.resume(item.id) }) {
-                                Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Davom ettirish")
-                            }
-                        } else {
-                            TextButton(onClick = onRetry) {
-                                Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Qayta urinish")
-                            }
-                        }
-                        IconButton(onClick = onRemove) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "Ro'yxatdan olib tashlash")
                         }
                     }
                 }
+                Status.DONE -> {}
             }
         }
+    }
+    if (details) {
+        AlertDialog(
+            onDismissRequest = { details = false },
+            title = { Text("Tafsilotlar") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    DetailLine("Nomi", item.title)
+                    DetailLine("Havola", item.url)
+                    DetailLine("Joy", item.savedTo ?: DEFAULT_FOLDER)
+                    if (item.format == uz.vohid.vport.data.MediaFormat.MP4) DetailLine("Sifat", item.quality.label)
+                    if (item.detail.isNotBlank()) DetailLine("Izoh", item.detail)
+                }
+            },
+            confirmButton = { TextButton(onClick = { details = false }) { Text("Yopish") } },
+        )
+    }
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text("Faylni o'chirasizmi?") },
+            text = { Text("«${displayTitle(item)}» telefondan butunlay o'chadi. Buni qaytarib bo'lmaydi.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmDelete = false
+                    scope.launch {
+                        val ok = DownloadManager.deleteFile(item.id)
+                        Toast.makeText(
+                            context,
+                            if (ok) "Fayl o'chirildi" else "Faylni o'chirib bo'lmadi",
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                        if (ok) onRemove()
+                    }
+                }) { Text("O'chirish", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDelete = false }) { Text("Bekor qilish") }
+            },
+        )
+    }
+}
+
+@Composable
+private fun DetailLine(label: String, value: String) {
+    Column {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -305,10 +357,10 @@ fun DownloadRow(
 @Composable
 private fun ProgressThumb(item: DownloadItem) {
     val scheme = MaterialTheme.colorScheme
+    val video = item.format == uz.vohid.vport.data.MediaFormat.MP4
+    val sizeModifier = if (video) Modifier.width(96.dp).aspectRatio(16f / 9f) else Modifier.size(72.dp)
     Box(
-        modifier = Modifier
-            .width(96.dp)
-            .aspectRatio(16f / 9f)
+        modifier = sizeModifier
             .clip(RoundedCornerShape(12.dp))
             .background(scheme.surfaceContainerHighest),
         contentAlignment = Alignment.Center,
@@ -321,7 +373,14 @@ private fun ProgressThumb(item: DownloadItem) {
                 modifier = Modifier.matchParentSize(),
             )
         } else {
-            Icon(Icons.Rounded.Videocam, null, tint = scheme.onSurfaceVariant)
+            Icon(
+                when (item.format) {
+                    uz.vohid.vport.data.MediaFormat.PHOTO -> Icons.Rounded.PhotoLibrary
+                    uz.vohid.vport.data.MediaFormat.MP3 -> Icons.Rounded.MusicNote
+                    else -> Icons.Rounded.Videocam
+                },
+                null, tint = scheme.onSurfaceVariant,
+            )
         }
         when (item.status) {
             Status.QUEUED, Status.RUNNING -> Box(
@@ -344,22 +403,36 @@ private fun ProgressThumb(item: DownloadItem) {
                     )
                 }
             }
-            Status.DONE -> StatusBadge(
-                icon = Icons.Rounded.Check,
-                container = scheme.tertiary,
-                content = scheme.onTertiary,
-                modifier = Modifier.align(Alignment.BottomEnd),
-            )
+            // Muvaffaqiyat jim: tugagan yuklashda belgi yo'q. Faqat xato belgilanadi
             Status.FAILED -> StatusBadge(
                 icon = Icons.Rounded.Close,
                 container = scheme.error,
                 content = scheme.onError,
                 modifier = Modifier.align(Alignment.BottomEnd),
             )
+            Status.DONE -> {
+                val count = fileCount(item)
+                if (item.format == uz.vohid.vport.data.MediaFormat.PHOTO && count > 1) {
+                    Text(
+                        text = "$count",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(4.dp)
+                            .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
+                            .padding(horizontal = 6.dp, vertical = 1.dp),
+                    )
+                }
+            }
             Status.CANCELED -> {}
         }
     }
 }
+
+/** "6 ta fayl" izohidan fayllar soni; bitta bo'lsa 1. */
+private fun fileCount(item: DownloadItem): Int =
+    Regex("(\\d+) ta fayl").find(item.detail)?.groupValues?.get(1)?.toIntOrNull() ?: 1
 
 @Composable
 private fun StatusBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, container: Color, content: Color, modifier: Modifier) {
@@ -387,16 +460,17 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
         Status.DONE -> if (item.savedUri == null) {
             item.detail.ifBlank { "Tayyor" } to scheme.onSurfaceVariant
         } else {
-            val base = listOfNotNull(
+            // Ixcham meta: fayl yo'li emas, foydali ma'lumot (yo'l "Tafsilotlar"da)
+            listOfNotNull(
+                item.detail.takeIf { it.isNotBlank() },
+                item.sectionLabel,
                 when (item.format) {
                     uz.vohid.vport.data.MediaFormat.MP3 -> "MP3"
-                    uz.vohid.vport.data.MediaFormat.PHOTO -> "Rasm"
-                    else -> item.quality.label
+                    uz.vohid.vport.data.MediaFormat.MP4 -> item.quality.label.takeIf { item.quality != uz.vohid.vport.data.Quality.BEST }
+                    else -> null
                 },
-                item.sectionLabel,
-                item.savedTo ?: DEFAULT_FOLDER,
-            ).joinToString(" · ")
-            (if (item.detail.isBlank()) base else "$base · ${item.detail}") to scheme.onSurfaceVariant
+                shortDate(item.createdAt),
+            ).joinToString(" · ") to scheme.onSurfaceVariant
         }
         Status.FAILED -> (item.error ?: "Xatolik") to scheme.error
         Status.CANCELED -> if (item.paused) {
@@ -406,23 +480,15 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
         }
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        when (item.status) {
-            Status.DONE -> Icon(
-                Icons.Rounded.CheckCircle, null,
-                Modifier.size(14.dp), tint = scheme.tertiary,
-            )
-            Status.FAILED -> Icon(
-                Icons.Rounded.ErrorOutline, null,
-                Modifier.size(14.dp), tint = scheme.error,
-            )
-            else -> {}
+        if (item.status == Status.FAILED) {
+            Icon(Icons.Rounded.ErrorOutline, null, Modifier.size(14.dp), tint = scheme.error)
+            Spacer(Modifier.width(4.dp))
         }
-        if (item.status == Status.DONE || item.status == Status.FAILED) Spacer(Modifier.width(4.dp))
         Text(
             text = text,
             style = MaterialTheme.typography.bodySmall,
             color = color,
-            maxLines = 2,
+            maxLines = if (item.status == Status.FAILED) 2 else 1,
             overflow = TextOverflow.Ellipsis,
         )
     }

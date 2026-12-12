@@ -8,6 +8,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -110,6 +111,22 @@ fun DownloadsScreen(
     var deleteFiles by remember { mutableStateOf(false) }
     val ordered = remember(items, queue, sort, query) {
         orderForScreen(items, queue, sort).filter { matchesQuery(it, query) }
+    }
+    // Tugaganlar sana bo'yicha guruhlanadi (nom bo'yicha tartibda guruh sarlavhalari kerak emas)
+    val rows: List<Any> = remember(ordered, sort) {
+        val out = mutableListOf<Any>()
+        var last: String? = null
+        ordered.forEach { d ->
+            if (!d.isActive && sort != SortMode.NAME) {
+                val g = dayGroup(d.createdAt)
+                if (g != last) {
+                    out.add(g)
+                    last = g
+                }
+            }
+            out.add(d)
+        }
+        out
     }
     val selectionMode = selected.isNotEmpty()
     val context = LocalContext.current
@@ -234,12 +251,14 @@ fun DownloadsScreen(
                             }) {
                                 Icon(Icons.Rounded.Search, contentDescription = "Qidirish")
                             }
-                            var sortMenu by remember { mutableStateOf(false) }
+                        }
+                        var moreMenu by remember { mutableStateOf(false) }
+                        if (items.isNotEmpty()) {
                             Box {
-                                IconButton(onClick = { sortMenu = true }) {
-                                    Icon(Icons.Rounded.FilterList, contentDescription = "Tartiblash")
+                                IconButton(onClick = { moreMenu = true }) {
+                                    Icon(Icons.Rounded.MoreVert, contentDescription = "Boshqa amallar")
                                 }
-                                androidx.compose.material3.DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+                                androidx.compose.material3.DropdownMenu(expanded = moreMenu, onDismissRequest = { moreMenu = false }) {
                                     SortMode.entries.forEach { m ->
                                         androidx.compose.material3.DropdownMenuItem(
                                             text = {
@@ -253,16 +272,22 @@ fun DownloadsScreen(
                                             },
                                             onClick = {
                                                 sort = m
-                                                sortMenu = false
+                                                moreMenu = false
+                                            },
+                                        )
+                                    }
+                                    if (items.any { !it.isActive }) {
+                                        androidx.compose.material3.HorizontalDivider()
+                                        androidx.compose.material3.DropdownMenuItem(
+                                            text = { Text("Tugaganlarni tozalash") },
+                                            leadingIcon = { Icon(Icons.Rounded.DeleteSweep, contentDescription = null) },
+                                            onClick = {
+                                                moreMenu = false
+                                                DownloadManager.clearFinished(format)
                                             },
                                         )
                                     }
                                 }
-                            }
-                        }
-                        if (items.any { !it.isActive }) {
-                            IconButton(onClick = { DownloadManager.clearFinished(format) }) {
-                                Icon(Icons.Rounded.DeleteSweep, contentDescription = "Tugaganlarni tozalash")
                             }
                         }
                     }
@@ -339,7 +364,20 @@ fun DownloadsScreen(
                         )
                     }
                 }
-                itemsIndexed(ordered, key = { _, it -> it.id }, contentType = { _, _ -> "download" }) { index, item ->
+                itemsIndexed(
+                    rows,
+                    key = { _, r -> if (r is DownloadItem) r.id else "h_$r" },
+                    contentType = { _, r -> if (r is DownloadItem) "download" else "header" },
+                ) { index, row ->
+                    if (row is String) {
+                        Text(
+                            row,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, top = 8.dp).animateItem(),
+                        )
+                    } else {
+                    val item = row as DownloadItem
                     val pos = queue.indexOf(item.id).takeIf { it >= 0 && item.status == Status.QUEUED }?.plus(1)
                     val dragged = draggedId == item.id
                     val handle: (@Composable () -> Unit)? = if (pos != null && queue.size > 1) {
@@ -383,6 +421,7 @@ fun DownloadsScreen(
                             Modifier.animateItem()
                         },
                     )
+                    }
                 }
             }
         }
@@ -438,7 +477,7 @@ private fun SwipeDownloadRow(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .background(MaterialTheme.colorScheme.errorContainer)
                         .padding(end = 24.dp),
                     contentAlignment = Alignment.CenterEnd,
@@ -463,11 +502,17 @@ private fun SwipeDownloadRow(
             visible = shown,
             enter = fadeIn(tween(350)) + slideInVertically(tween(350)) { it / 4 },
         ) {
+            // Bitta video/audio ilova ichida ijro etiladi; playlist yoki boshqa turdagi fayllar (rasm) tashqi ilovada
+            val inApp = !item.playlist && (item.mime?.startsWith("video") == true || item.mime?.startsWith("audio") == true)
+            val openable = item.status == Status.DONE && item.savedUri != null
             Box(
-                Modifier.combinedClickable(
+                Modifier.clip(RoundedCornerShape(16.dp)).combinedClickable(
                     interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = { if (selectionMode) onToggle() },
+                    indication = if (openable || selectionMode) androidx.compose.foundation.LocalIndication.current else null,
+                    onClick = {
+                        if (selectionMode) onToggle()
+                        else if (openable) { if (inApp) onPlay() else openFile(context, item) }
+                    },
                     // Uzoq bosilsa, tugagan yuklash tanlanadi va tanlash rejimi yoqiladi
                     onLongClick = {
                         if (!item.isActive) {
@@ -485,7 +530,7 @@ private fun SwipeDownloadRow(
                 onRemove = { DownloadManager.remove(item.id) },
                 onErrorAction = onErrorAction,
                 // Bitta video fayli ilova ichida ijro etiladi; playlist yoki boshqa turdagi fayllar tashqi ilovada
-                onPlay = if (!item.playlist && (item.mime?.startsWith("video") == true || item.mime?.startsWith("audio") == true)) onPlay else null,
+                onPlay = if (inApp) onPlay else null,
                 queuePos = queuePos,
                 onMoveToFront = onMoveToFront,
                 dragHandle = dragHandle,
@@ -495,7 +540,7 @@ private fun SwipeDownloadRow(
                 Box(
                     Modifier
                         .matchParentSize()
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onToggle() },
                 )
             }
@@ -503,7 +548,7 @@ private fun SwipeDownloadRow(
                 Box(
                     Modifier
                         .matchParentSize()
-                        .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(20.dp)),
+                        .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(16.dp)),
                 )
                 Box(
                     Modifier

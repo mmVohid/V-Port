@@ -162,9 +162,11 @@ fun HomeScreen(
     if (ui.duplicate) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = vm::dismissDuplicate,
-            title = { Text("Bu video avval yuklangan") },
+            title = { Text(if (ui.photo != null) "Bu post avval yuklangan" else "Bu video avval yuklangan") },
             text = { Text("Shu havola ilgari yuklab olingan. Yana yuklaysizmi?") },
-            confirmButton = { TextButton(onClick = { vm.download(force = true) }) { Text("Yana yuklash") } },
+            confirmButton = {
+                TextButton(onClick = { if (ui.photo != null) vm.downloadPhoto(force = true) else vm.download(force = true) }) { Text("Yana yuklash") }
+            },
             dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text("Bekor qilish") } },
         )
     }

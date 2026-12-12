@@ -34,6 +34,17 @@ private fun ComponentActivity.handleQuickShare(format: MediaFormat?) {
     if (url == null) {
         Toast.makeText(this, "Havola topilmadi", Toast.LENGTH_SHORT).show()
     } else {
+        // Ekransiz rejimda so'rab bo'lmaydi: avval yuklangan havola takrorlanmaydi
+        val seen = if (format == null) {
+            DownloadManager.isDuplicate(url, MediaFormat.MP4) || DownloadManager.isDuplicate(url, MediaFormat.PHOTO)
+        } else {
+            DownloadManager.isDuplicate(url, format)
+        }
+        if (seen) {
+            Toast.makeText(this, "Allaqachon yuklangan. Qayta yuklash uchun ilovani oching", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
         DownloadManager.quickDownload(url, format ?: MediaFormat.MP4, auto = format == null)
         Toast.makeText(
             this,

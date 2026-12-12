@@ -10,6 +10,10 @@ Barcha muhim o'zgarishlar shu faylda. Ilovaning o'zida ham «Yangiliklar» oynas
 - **TikTok musiqasi.** Rasm postidagi musiqani ham (MP3) yuklash mumkin
 - **Yangi tugma.** Pastdagi panelda «Rasm» tugmasi paydo bo'ldi: yuklangan rasmlar alohida sahifada
 - **Tezkor yuklash avtomatik.** Ulashish menyusidagi «Tezkor yuklash» havola videomi yoki rasm postmi, o'zi aniqlaydi: video MP4 bo'ladi, rasmlar galereyaga tushadi
+- **Yuklashlar ro'yxati toza va ixcham.** Karta ramkasiz, butun karta bosiladi (Ochish/Ko'rish tugmasi olib tashlandi), amallar ⋮ menyusida. Yashil belgilar yo'q, sarlavha `@muallif`, ostida qisqa ma'lumot. Rasm postida fayllar soni ko'rinadi, papka yo'li «Tafsilotlar»da
+- **Sana bo'yicha guruhlash.** Bugun / Kecha / Avvalroq. Saralash va «Tugaganlarni tozalash» bitta ⋮ menyuga ko'chdi
+- **Xato kartasi ixcham.** Havola o'rniga sayt nomi, «Qayta» tugmasi va ⋮ menyusi
+- **Takror yuklashdan ogohlantirish.** Rasm postlari uchun ham; tezkor yuklashda avval yuklangan havola takrorlanmaydi
 - **Dvigatelni tekshirish.** Sozlamalar → Muammolarni tekshirish bo'limida rasm dvigateli ishlayaptimi yo'qmi ko'rinadi
 
 ## Versiya 1.3.0 (8-dekabr 2026)

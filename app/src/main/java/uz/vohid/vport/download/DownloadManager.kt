@@ -152,6 +152,14 @@ object DownloadManager {
 
     // ---------- Ommaviy API ----------
 
+    /** Shu havola shu turda avval muvaffaqiyatli yuklanganmi (tugagan va fayli bor yozuv). */
+    fun isDuplicate(rawUrl: String, format: MediaFormat): Boolean {
+        val key = UrlCleaner.key(rawUrl)
+        return _items.value.any {
+            it.status == Status.DONE && it.savedUri != null && it.format == format && UrlCleaner.key(it.url) == key
+        }
+    }
+
     fun enqueue(item: DownloadItem) {
         _items.update { listOf(item) + it }
         persist()

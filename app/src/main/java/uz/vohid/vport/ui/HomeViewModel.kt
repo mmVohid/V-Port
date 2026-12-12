@@ -370,12 +370,17 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Tanlangan rasmlarni (va musiqani) yuklashni navbatga qo'yadi. Rasmlar galereyaga asl holatida saqlanadi. */
-    fun downloadPhoto(): Boolean {
+    fun downloadPhoto(force: Boolean = false): Boolean {
         val s = _ui.value
         val photo = s.photo ?: return false
         val picked = s.photoSelected.filter { i -> photo.items.any { it.index == i } }
         if (picked.isEmpty()) return false
         val all = picked.size == photo.items.size
+        if (!force && DownloadManager.isDuplicate(s.url.trim(), uz.vohid.vport.data.MediaFormat.PHOTO)) {
+            _ui.update { it.copy(duplicate = true) }
+            return false
+        }
+        _ui.update { it.copy(duplicate = false) }
         DownloadManager.enqueue(
             DownloadItem(
                 id = UUID.randomUUID().toString(),
