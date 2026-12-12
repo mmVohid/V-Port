@@ -238,7 +238,7 @@ fun DownloadsScreen(
                             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
                         }
                         Text(
-                            text = if (isPhoto) "Rasm yuklaşlari" else if (isMusic) "Musiqa yuklaşlari" else "Video yuklaşlari",
+                            text = if (isPhoto) "Rasm" else if (isMusic) "Musiqa" else "Video",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
