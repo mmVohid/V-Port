@@ -19,7 +19,7 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 - **Sana böyiça guruhlaş.** Bugun / Keça / Avvalroq. Saralaş va «Tugaganlarni tozalaş» bitta ⋮ menyuga köçdi
 - **Xato kartasi ixçam.** Havola örniga sayt nomi, «Qayta» tugmasi va ⋮ menyusi
 - **Takror yuklaşdan ogohlantiriş.** Rasm postlari uçun ham; tezkor yuklaşda avval yuklangan havola takrorlanmaydi
-- **Sozlamalar soddalaşdi.** 11 bölim örniga 6 ta: Yuklaş, Taşqi köriniş, Bildirişnomalar va xotira, Maxfiylik va qulf, Ilğor, Yordam va haqida. Pleer sahifasi olib taşlandi (pleerning özida bor), texnik sozlamalar «Ilğor»ga, ortiqça bildirişnoma sozlamalari bitta «Qöşimça»ga yiğildi
+- **Sozlamalar soddalaşdi.** 11 bölim örniga 6 ta: Bildirişnomalar, Taşqi köriniş, Yuklaş va xotira, Maxfiylik va qulf, Ilğor, Yordam va haqida. Pleer sahifasi olib taşlandi (pleerning özida bor), texnik sozlamalar «Ilğor»ga, ortiqça bildirişnoma sozlamalari bitta «Qöşimça»ga yiğildi
 - **Şaffofroq maxfiylik.** Cookies ixtiyoriy ekani va nima olinişi aniq yozildi
 - **Dvigatelni tekşiriş.** Sozlamalar → Muammolarni tekşiriş bölimida rasm dvigateli işlayaptimi yöqmi körinadi
 
@@ -29,7 +29,7 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 
 - **Tartibga solingan röyxat.** Sozlamalar mavzular böyiça guruhlandi: Yuklaş, Ilova, Xavfsizlik, Qöşimça, Yordam
 - **Kamroq bosiş.** Video, Musiqa, Tarmoq va tezlik, Havolalar sahifalari asosiy röyxatdan töğridan-töğri oçiladi
-- **Aniqroq nomlar.** «Qulaylik va xotira» endi «Bildirişnomalar va xotira», «Maxfiylik» esa «Maxfiylik va qulf»; qidiruv va yordam matnlari yangilandi
+- **Aniqroq nomlar.** «Qulaylik va xotira» endi «Bildirişnomalar» va «Yuklaş va xotira», «Maxfiylik» esa «Maxfiylik va qulf»; qidiruv va yordam matnlari yangilandi
 
 ## Versiya 1.2.0 (29-noyabr 2026)
 

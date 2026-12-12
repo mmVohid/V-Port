@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Movie
@@ -171,6 +172,7 @@ object SettingsRoutes {
     const val DL_NETWORK = "settings/download/network"
     const val DL_LINKS = "settings/download/links"
     const val DL_COMFORT = "settings/download/comfort"
+    const val DL_STORAGE = "settings/download/storage"
     const val ABOUT = "settings/about"
     const val ENGINE_LOG = "settings/enginelog"
     const val LICENSES = "settings/licenses"
@@ -288,26 +290,11 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         // Olti bölim: kündalik ehtiyoj yuqorida, sozlash va yordam pastda
         CategoryGroup {
             CategoryRow(
-                icon = Icons.Rounded.Download,
-                title = "Yuklaş",
-                subtitle = "Video ${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $networkShort",
-                onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
-                changed = listOf("video", "music", "network", "links").any { it in changedPages },
-            )
-            CategoryDivider()
-            CategoryRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Bildirişnomalar va xotira",
-                subtitle = "Xabarlar · batareya · keş",
+                title = "Bildirişnomalar",
+                subtitle = "Xabarlar · tovuş · jim soatlar",
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
                 changed = "comfort" in changedPages,
-            )
-            CategoryDivider()
-            CategoryRow(
-                icon = Icons.Rounded.Shield,
-                title = "Maxfiylik va qulf",
-                subtitle = privacySubtitle,
-                onClick = { onNavigate(SettingsRoutes.PRIVACY) },
             )
             CategoryDivider()
             CategoryRow(
@@ -320,6 +307,21 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 },
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
                 changed = "appearance" in changedPages,
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Download,
+                title = "Yuklaş va xotira",
+                subtitle = "Video ${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $networkShort",
+                onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
+                changed = listOf("video", "music", "network", "links").any { it in changedPages },
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Shield,
+                title = "Maxfiylik va qulf",
+                subtitle = privacySubtitle,
+                onClick = { onNavigate(SettingsRoutes.PRIVACY) },
             )
             CategoryDivider()
             CategoryRow(
@@ -376,7 +378,8 @@ internal fun searchIcon(route: String): ImageVector = when {
     route == SettingsRoutes.DL_MUSIC -> Icons.Rounded.MusicNote
     route == SettingsRoutes.DL_NETWORK -> Icons.Rounded.Speed
     route == SettingsRoutes.DL_LINKS -> Icons.Rounded.Link
-    route == SettingsRoutes.DL_COMFORT -> Icons.Rounded.Tune
+    route == SettingsRoutes.DL_COMFORT -> Icons.Rounded.Notifications
+    route == SettingsRoutes.DL_STORAGE -> Icons.Rounded.Storage
     route == SettingsRoutes.PRIVACY || route == SettingsRoutes.COOKIES -> Icons.Rounded.Shield
     route == SettingsRoutes.APPEARANCE -> Icons.Rounded.Palette
     route == SettingsRoutes.ENGINE -> Icons.Rounded.Memory

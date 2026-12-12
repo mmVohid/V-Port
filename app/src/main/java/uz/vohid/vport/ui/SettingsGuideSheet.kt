@@ -53,20 +53,27 @@ internal data class GuideSection(
 
 internal val SETTINGS_GUIDE = listOf(
     GuideSection(
-        Icons.Rounded.Download, "Yuklaş",
-        "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanişi.",
+        Icons.Rounded.Notifications, "Bildirişnomalar",
+        "Yuklaş tugaganda yoki xato bölganda qanday xabar kelişi.",
+        listOf("Tugaş va xatolik xabarlari", "«Buferdan yuklaş» tugmasi", "Tovuş, tebraniş va jim soatlar", "Xabar körinişi"),
+        SettingsRoutes.DL_COMFORT,
+    ),
+    GuideSection(
+        Icons.Rounded.Palette, "Taşqi köriniş",
+        "Ilova qanday körinişi.",
+        listOf("Yoruğ yoki qoronği tema", "Asosiy rang", "AMOLED: töq qora fon"),
+        SettingsRoutes.APPEARANCE,
+    ),
+    GuideSection(
+        Icons.Rounded.Download, "Yuklaş va xotira",
+        "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanişi, hamda band joy.",
         listOf(
             "Video va musiqa sifati, saqlaş papkasi",
             "Tarmoq: faqat Wi‑Fi yoki mobil, tezlik çegarasi",
             "Köp havola, playlist va fayl nomi",
+            "Xotira: band joy, keşni tozalaş, batareya",
         ),
         SettingsRoutes.DOWNLOAD,
-    ),
-    GuideSection(
-        Icons.Rounded.Notifications, "Bildirişnomalar va xotira",
-        "Yuklaş tugaganda yoki xato bölganda xabar, batareya va band joy.",
-        listOf("Tugaş va xatolik xabarlari", "Batareya çeklovisiz işlaş", "Keşni tozalaş va band joy", "Qöşimça: tovuş, jim soatlar, xabar körinişi"),
-        SettingsRoutes.DL_COMFORT,
     ),
     GuideSection(
         Icons.Rounded.Shield, "Maxfiylik va qulf",
@@ -77,12 +84,6 @@ internal val SETTINGS_GUIDE = listOf(
             "Cookies: faqat yopiq postlar uçun, ixtiyoriy",
         ),
         SettingsRoutes.PRIVACY,
-    ),
-    GuideSection(
-        Icons.Rounded.Palette, "Taşqi köriniş",
-        "Ilova qanday körinişi.",
-        listOf("Yoruğ yoki qoronği tema", "Asosiy rang", "AMOLED: töq qora fon"),
-        SettingsRoutes.APPEARANCE,
     ),
     GuideSection(
         Icons.Rounded.Memory, "Ilğor",

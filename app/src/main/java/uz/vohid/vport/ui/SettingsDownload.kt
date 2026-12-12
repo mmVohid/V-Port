@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Movie
@@ -177,7 +178,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
     val cache by vm.cache.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refreshCache() }
 
-    SettingsPage(title = downloadPageTitle(page), onBack = onBack, onReset = { vm.resetPage(page) }, changed = page in settings.changedPages()) {
+    SettingsPage(title = downloadPageTitle(page), onBack = onBack, onReset = if (page == "storage") null else ({ vm.resetPage(page) }), changed = page in settings.changedPages()) {
         if (page == "video") {
         SectionLabel("Video")
         SettingsCard {
@@ -409,7 +410,45 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         Caption("Playlistda nomlar takrorlanmasligi uçun oxiriga [id] qöşiladi. Özgariş keyingi yuklaşlarga taʼsir qiladi")
         }
         if (page == "comfort") {
-        SectionLabel("Qulaylik")
+        SectionLabel("Bildirişnoma tugmasi")
+        SettingsCard {
+            SwitchRow(
+                icon = Icons.Rounded.ContentPaste,
+                title = "Bildirişnomada «Buferdan yuklaş» tugmasi",
+                subtitle = "Havolani nusxalang, panelni tuşirib tugmani bosing. Tezkor sozlamalarga ham plitka qöşişingiz mumkin",
+                checked = settings.clipShortcut,
+                onChange = vm::setClipShortcut,
+            )
+        }
+
+        NotificationsSection(vm)
+
+        NotificationsSection(vm)
+
+        CollapsibleSection("Tugaş signali", summary = settings.doneVibration.label, startExpanded = false) {
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val modes = uz.vohid.vport.data.DoneVibration.entries
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    modes.forEachIndexed { i, mode ->
+                        SegmentedButton(
+                            selected = settings.doneVibration == mode,
+                            onClick = {
+                                vm.setDoneVibration(mode)
+                                uz.vohid.vport.download.VibrationPlayer.play(context, mode)
+                            },
+                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            icon = {},
+                        ) { Text(mode.label, maxLines = 1) }
+                    }
+                }
+            }
+        }
+        }
+        Caption("Hamma yuklaşlar tugaganda telefon tebranadi. Tanlaganingizda namuna tebranadi")
+        }
+        if (page == "storage") {
+        SectionLabel("Batareya")
         SettingsCard {
             var unrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
             LifecycleResumeEffect(Unit) {
@@ -436,39 +475,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     }
                 },
             )
-            RowDivider()
-            SwitchRow(
-                icon = Icons.Rounded.ContentPaste,
-                title = "Bildirişnomada «Buferdan yuklaş» tugmasi",
-                subtitle = "Havolani nusxalang, panelni tuşirib tugmani bosing. Tezkor sozlamalarga ham plitka qöşişingiz mumkin",
-                checked = settings.clipShortcut,
-                onChange = vm::setClipShortcut,
-            )
         }
-
-        NotificationsSection(vm)
-
-        CollapsibleSection("Tugaş signali", summary = settings.doneVibration.label, startExpanded = false) {
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val modes = uz.vohid.vport.data.DoneVibration.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    modes.forEachIndexed { i, mode ->
-                        SegmentedButton(
-                            selected = settings.doneVibration == mode,
-                            onClick = {
-                                vm.setDoneVibration(mode)
-                                uz.vohid.vport.download.VibrationPlayer.play(context, mode)
-                            },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                            icon = {},
-                        ) { Text(mode.label, maxLines = 1) }
-                    }
-                }
-            }
-        }
-        }
-        Caption("Hamma yuklaşlar tugaganda telefon tebranadi. Tanlaganingizda namuna tebranadi")
 
         CollapsibleSection("Xotira", startExpanded = false) {
         SettingsCard {
@@ -514,7 +521,8 @@ internal fun downloadPageTitle(page: String) = when (page) {
     "video" -> "Video"
     "network" -> "Tarmoq va tezlik"
     "links" -> "Havolalar va fayl nomi"
-    else -> "Bildirişnomalar va xotira"
+    "storage" -> "Xotira va batareya"
+    else -> "Bildirişnomalar"
 }
 
 /** «Yuklash» bo'limining bosh sahifasi: har bir mavzu alohida ichki sahifada. */
@@ -528,7 +536,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
         uz.vohid.vport.data.NetworkMode.WIFI -> "Faqat Wi‑Fi"
         uz.vohid.vport.data.NetworkMode.MOBILE -> "Faqat mobil"
     }
-    SettingsPage(title = "Yuklaş", onBack = onBack) {
+    SettingsPage(title = "Yuklaş va xotira", onBack = onBack) {
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Movie,
@@ -561,6 +569,13 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
                 onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
                 changed = "links" in settings.changedPages(),
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Storage,
+                title = "Xotira va batareya",
+                subtitle = "Band joy · keş · batareya",
+                onClick = { onNavigate(SettingsRoutes.DL_STORAGE) },
             )
         }
     }

@@ -360,6 +360,7 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             composable(SettingsRoutes.DL_NETWORK) { DownloadSettingsScreen(settingsVm, "network") { nav.popBackStack() } }
             composable(SettingsRoutes.DL_LINKS) { DownloadSettingsScreen(settingsVm, "links") { nav.popBackStack() } }
             composable(SettingsRoutes.DL_COMFORT) { DownloadSettingsScreen(settingsVm, "comfort") { nav.popBackStack() } }
+            composable(SettingsRoutes.DL_STORAGE) { DownloadSettingsScreen(settingsVm, "storage") { nav.popBackStack() } }
             composable(SettingsRoutes.ABOUT) {
                 AboutScreen(
                     settingsVm,
