@@ -564,7 +564,7 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
         }
     }
     SettingsPage(title = "Musiqa", onBack = onBack, onReset = { vm.resetPage("music") }, changed = "music" in settings.changedPages()) {
-        SectionLabel("Sifat")
+        SectionLabel("Musiqa")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -585,26 +585,19 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                     }
                 }
             }
-        }
-        Caption("«Eng yaxşi» manbadagi eng yuqori sifatni oladi. Past bitrate fayl hajmini kamaytiradi")
-
-        SectionLabel("Muqova va maʼlumot")
-        SettingsCard {
+            RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.Image,
                 title = "Muqova rasmini joylaş",
-                subtitle = "Musiqa pleyerlarida albom rasmi körinadi. Nom va ijroçi har doim yoziladi",
+                subtitle = "Pleyerlarda albom rasmi körinadi",
                 checked = settings.musicCover,
                 onChange = vm::setMusicCover,
             )
-        }
-
-        SectionLabel("Saqlaş joyi")
-        SettingsCard {
+            RowDivider()
             val tree = settings.musicTreeUri
             ActionRow(
                 icon = Icons.Rounded.Folder,
-                title = "Musiqa papkasi",
+                title = "Saqlaş joyi",
                 subtitle = tree?.let { describeTree(Uri.parse(it)) }
                     ?: (settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"),
                 onClick = { pickFolder.launch(null) },
@@ -620,7 +613,6 @@ fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 )
             }
         }
-        Caption("Tanlanmasa, musiqa umumiy saqlaş joyiga tuşadi, u ham tanlanmagan bölsa Download/V-Port/Musiqa papkasiga")
     }
 }
 
