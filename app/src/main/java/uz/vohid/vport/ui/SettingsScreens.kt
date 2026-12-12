@@ -323,15 +323,15 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Memory,
-                title = "Ilğor",
-                subtitle = "yt-dlp ${engine.version ?: "versiya nomaʼlum"} · yuklaş tezligi",
+                title = "Yuklovçi va yangilaniş",
+                subtitle = "Yangilaş · muammolarni tekşiriş · xato jurnali",
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
                 changed = "engine" in changedPages,
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Info,
-                title = "Yordam va haqida",
+                title = "Ilova haqida",
                 subtitle = "Versiya ${BuildConfig.VERSION_NAME} · yangilanişlar",
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )

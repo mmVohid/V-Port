@@ -86,13 +86,13 @@ internal val SETTINGS_GUIDE = listOf(
         SettingsRoutes.PRIVACY,
     ),
     GuideSection(
-        Icons.Rounded.Memory, "Ilğor",
+        Icons.Rounded.Memory, "Yuklovçi va yangilaniş",
         "Yuklab beradigan dvigatellar: yt-dlp (video, musiqa) va gallery-dl (rasm). Biror narsa yuklanmasa, avval şu yerda yangilang.",
         listOf("yt-dlp va gallery-dl versiyasi, yangilaş", "Yuklaş tezligi (tezlaştiriş)", "Yangilaniş kanali, qöşimça buyruqlar", "Muammolarni tekşiriş va xato jurnali"),
         SettingsRoutes.ENGINE,
     ),
     GuideSection(
-        Icons.Rounded.Info, "Yordam va haqida",
+        Icons.Rounded.Info, "Ilova haqida",
         "Ilova versiyasi, yangiliklar va yangilanişlar.",
         listOf("Yangi versiya borligini tekşiriş", "Özgarişlar tarixi", "Oçiq manba litsenziyalari"),
         SettingsRoutes.ABOUT,

@@ -164,7 +164,8 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
     val photo by vm.photoEngine.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.loadPhotoVersion() }
 
-    SettingsPage(title = "Ilğor", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+    SettingsPage(title = "Yuklovçi va yangilaniş", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+        Caption("Video yoki rasm yuklanmasa, avval şularni yangilang: saytlar tez-tez özgaradi")
         SettingsCard {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -174,9 +175,9 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
                     RowIcon(Icons.Rounded.Memory)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("yt-dlp", style = MaterialTheme.typography.titleMedium)
+                        Text("Video yuklovçisi", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Versiya: ${engine.version ?: "…"}",
+                            text = "yt-dlp · versiya: ${engine.version ?: "…"}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -222,7 +223,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
                     RowIcon(Icons.Rounded.Image)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("gallery-dl", style = MaterialTheme.typography.titleMedium)
+                        Text("Rasm yuklovçisi", style = MaterialTheme.typography.titleMedium)
                         Text(
                             text = "Rasm yuklovchisi · versiya: ${photo.version ?: "…"}",
                             style = MaterialTheme.typography.bodyMedium,

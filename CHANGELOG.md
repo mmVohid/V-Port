@@ -6,11 +6,11 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 
 ### Sozlamalar ixçamlaştirildi
 
-- **Rasm yuklovçisi «Ilğor»da.** gallery-dl versiyasi körinadi va «Yangilaş» tugmasi bilan yangilanadi. Yangi versiya işlamasa, avvalgisi özi qaytariladi
+- **Rasm yuklovçisi «Yuklovçi va yangilaniş»da.** gallery-dl versiyasi körinadi va «Yangilaş» tugmasi bilan yangilanadi. Yangi versiya işlamasa, avvalgisi özi qaytariladi
 - **Akkauntlar olib taşlandi.** Maxfiylikdan Cookies bölimi (login, fayl import) olib taşlandi: oçiq postlar akkauntsiz yuklanadi
 - **Bildirişnomalar sodda.** Xabar tugmalari va tezlik qatori bitta «Batafsil xabar» tumbleriga birlashdi
-- **«Ilğor»da mutaxassislar bölimi.** Qöşimça argumentlar va jonli log bitta yiğiladigan bölimda; Maxfiylikdagi matnlar ikki qatorga qisqardi
-- **«Yordam va haqida» ixçam.** Statistika, muallif va aloqa qatorlari olib taşlandi. «Muammolarni tekşiriş» endi «Ilğor»da
+- **«Yuklovçi va yangilaniş»da mutaxassislar bölimi.** Qöşimça argumentlar va jonli log bitta yiğiladigan bölimda; Maxfiylikdagi matnlar ikki qatorga qisqardi
+- **«Ilova haqida» ixçam.** Statistika, muallif va aloqa qatorlari olib taşlandi. «Muammolarni tekşiriş» endi «Yuklovçi va yangilaniş»da
 
 ### Yangi özbek alifbosi
 
@@ -27,7 +27,7 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 - **Sana böyiça guruhlaş.** Bugun / Keça / Avvalroq. Saralaş va «Tugaganlarni tozalaş» bitta ⋮ menyuga köçdi
 - **Xato kartasi ixçam.** Havola örniga sayt nomi, «Qayta» tugmasi va ⋮ menyusi
 - **Takror yuklaşdan ogohlantiriş.** Rasm postlari uçun ham; tezkor yuklaşda avval yuklangan havola takrorlanmaydi
-- **Sozlamalar soddalaşdi.** 11 bölim örniga 6 ta: Bildirişnomalar, Taşqi köriniş, Yuklaş va xotira, Maxfiylik va qulf, Ilğor, Yordam va haqida. Pleer sahifasi olib taşlandi (pleerning özida bor), texnik sozlamalar «Ilğor»ga, ortiqça bildirişnoma sozlamalari bitta «Qöşimça»ga yiğildi
+- **Sozlamalar soddalaşdi.** 11 bölim örniga 6 ta: Bildirişnomalar, Taşqi köriniş, Yuklaş va xotira, Maxfiylik va qulf, Yuklovçi va yangilaniş, Ilova haqida. Pleer sahifasi olib taşlandi (pleerning özida bor), texnik sozlamalar «Ilğor»ga, ortiqça bildirişnoma sozlamalari bitta «Qöşimça»ga yiğildi
 - **Şaffofroq maxfiylik.** Cookies ixtiyoriy ekani va nima olinişi aniq yozildi
 - **Dvigatelni tekşiriş.** Sozlamalar → Muammolarni tekşiriş bölimida rasm dvigateli işlayaptimi yöqmi körinadi
 
