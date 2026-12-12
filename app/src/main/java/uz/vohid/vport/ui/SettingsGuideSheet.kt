@@ -1,5 +1,8 @@
 package uz.vohid.vport.ui
 
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,46 +58,37 @@ internal val SETTINGS_GUIDE = listOf(
     GuideSection(
         Icons.Rounded.Notifications, "Bildirişnomalar",
         "Yuklaş tugaganda yoki xato bölganda qanday xabar kelişi.",
-        listOf("Tugaş va xatolik xabarlari", "«Buferdan yuklaş» tugmasi", "Tebraniş va jim soatlar"),
+        listOf("Tugaş va xato xabarlari", "Jim soatlar", "Tebraniş"),
         SettingsRoutes.DL_COMFORT,
     ),
     GuideSection(
         Icons.Rounded.Palette, "Taşqi köriniş",
         "Ilova qanday körinişi.",
-        listOf("Yoruğ yoki qoronği tema", "Asosiy rang", "AMOLED: töq qora fon"),
+        listOf("Tema", "Asosiy rang", "AMOLED"),
         SettingsRoutes.APPEARANCE,
     ),
     GuideSection(
         Icons.Rounded.Download, "Yuklaş va xotira",
         "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanişi, hamda band joy.",
-        listOf(
-            "Video va musiqa: sifat, muqova, papkalar",
-            "Tarmoq, tezlik va batareya",
-            "Köp havola va playlist",
-            "Fayl nomi, band joy, keşni tozalaş",
-        ),
+        listOf("Video va musiqa", "Tarmoq va tezlik", "Havolalar", "Fayllar va xotira"),
         SettingsRoutes.DOWNLOAD,
     ),
     GuideSection(
         Icons.Rounded.Shield, "Maxfiylik va qulf",
         "Yuklaşlaringizni yaşiriş va qulflaş.",
-        listOf(
-            "Inkognito: tarix saqlanmaydi",
-            "Yuklaşlarni barmoq izi yoki ekran qulfi bilan yopiş",
-            "Akkaunt kerak emas: oçiq postlar akkauntsiz yuklanadi",
-        ),
+        listOf("Inkognito", "Qulf", "Tarix"),
         SettingsRoutes.PRIVACY,
     ),
     GuideSection(
         Icons.Rounded.Memory, "Yuklovçi va yangilaniş",
         "Yuklab beradigan dvigatellar: yt-dlp (video, musiqa) va gallery-dl (rasm). Biror narsa yuklanmasa, avval şu yerda yangilang.",
-        listOf("yt-dlp va gallery-dl versiyasi, yangilaş", "Yangilaniş kanali, qöşimça buyruqlar", "Muammolarni tekşiriş va xato jurnali"),
+        listOf("Video va rasm yuklovçisini yangilaş", "Muammolarni tekşiriş"),
         SettingsRoutes.ENGINE,
     ),
     GuideSection(
         Icons.Rounded.Info, "Ilova haqida",
         "Ilova versiyasi, yangiliklar va yangilanişlar.",
-        listOf("Yangi versiya borligini tekşiriş", "Özgarişlar tarixi", "Oçiq manba litsenziyalari"),
+        listOf("Yangilanişlar", "Özgarişlar tarixi", "Litsenziyalar"),
         SettingsRoutes.ABOUT,
     ),
 )
@@ -120,51 +114,68 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                     modifier = Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp)
-                        .padding(top = 8.dp, bottom = 28.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                        .padding(horizontal = 16.dp)
+                        .padding(top = 4.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        "Har bir bölim nima uçun ekanini bilib oling. «Oçiş» ni bossangiz, şu bölimga ötasiz. Xohlagan narsani yuqoridagi qidiruvdan ham topasiz.",
+                        "Bölimni bossangiz, şu yerga ötasiz. Qidiruv ham bor.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
                     )
-            SETTINGS_GUIDE.forEach { s ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(20.dp))
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            Modifier.size(40.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(s.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(22.dp))
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainer),
+                    ) {
+                        SETTINGS_GUIDE.forEachIndexed { i, sec ->
+                            if (i > 0) {
+                                androidx.compose.material3.HorizontalDivider(
+                                    modifier = Modifier.padding(start = 72.dp, end = 16.dp),
+                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                )
+                            }
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { onOpen(sec.route) }
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(
+                                    Modifier.size(40.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(sec.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(22.dp))
+                                }
+                                Spacer(Modifier.width(16.dp))
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(sec.title, style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        sec.inside.joinToString(" · "),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 2,
+                                    )
+                                }
+                                Icon(
+                                    Icons.Rounded.ChevronRight,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
-                        Spacer(Modifier.width(12.dp))
-                        Text(s.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { onOpen(s.route) }) { Text("Oçiş") }
                     }
-                    Text(s.purpose, style = MaterialTheme.typography.bodyMedium)
-                    s.inside.forEach { line ->
-                        Row {
-                            Text("•", color = MaterialTheme.colorScheme.primary)
-                            Spacer(Modifier.width(8.dp))
-                            Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
+                    Text(
+                        "Çalkaşib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytariş» yordam beradi.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
                 }
             }
-            Text(
-                "Maslahat: hamma narsa çalkaşib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytariş» tugmasi bilan boşlanğiç holatga qaytasiz.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
         }
     }
 }
