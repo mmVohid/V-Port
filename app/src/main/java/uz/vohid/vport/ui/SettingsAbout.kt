@@ -283,14 +283,6 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 },
             )
             RowDivider()
-            SwitchRow(
-                icon = Icons.Rounded.Notifications,
-                title = "Yangi versiya haqida xabar",
-                subtitle = "Reliz çiqqanda boş sahifada bildiriladi",
-                checked = settings.updateCheck,
-                onChange = vm::setUpdateCheck,
-            )
-            RowDivider()
             ActionRow(
                 icon = Icons.Rounded.History,
                 title = "Özgarişlar va versiyalar",

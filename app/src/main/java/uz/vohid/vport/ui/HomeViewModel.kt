@@ -121,7 +121,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         .map { s ->
             val v = s.latestVersion
             val u = s.latestUrl
-            if (s.updateCheck && v != null && u != null && v != s.dismissedVersion &&
+            if (v != null && u != null && v != s.dismissedVersion &&
                 UpdateChecker.isNewer(v, BuildConfig.VERSION_NAME)
             ) UpdateUi(v, u) else null
         }
@@ -171,7 +171,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         // Yangi versiyani tekshirish: ko'pi bilan 6 soatda bir marta, xato bo'lsa jim o'tadi
         viewModelScope.launch {
             val s = settings.settings.first()
-            if (s.updateCheck && System.currentTimeMillis() - s.lastUpdateCheck > UPDATE_INTERVAL_MS) {
+            if (System.currentTimeMillis() - s.lastUpdateCheck > UPDATE_INTERVAL_MS) {
                 when (val r = UpdateChecker.check(s.latestEtag)) {
                     is UpdateChecker.Result.Fresh -> r.release?.let { settings.setLatestRelease(it.version, it.url, r.etag) }
                     UpdateChecker.Result.NotModified -> settings.touchUpdateCheck()
