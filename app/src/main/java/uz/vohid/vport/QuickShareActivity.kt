@@ -8,14 +8,13 @@ import uz.vohid.vport.data.MediaFormat
 import uz.vohid.vport.download.DownloadManager
 
 /**
- * Ulashish menyusidagi "Tezkor video yuklash" varianti. Ekran ko'rsatmaydi:
- * havolani oladi, orqa fonda video (MP4) yuklashni boshlaydi va darhol yopiladi.
- * Sozlamadagi tur bu yerda hisobga olinmaydi: tanlov ulashish menyusining o'zida qilinadi.
+ * Ulashish menyusidagi "Tezkor yuklash" varianti. Ekran ko'rsatmaydi: havolani oladi, turini o'zi
+ * aniqlaydi (video bo'lsa MP4, rasm post bo'lsa barcha rasmlar), orqa fonda yuklaydi va darhol yopiladi.
  */
 class QuickShareActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        handleQuickShare(MediaFormat.MP4)
+        handleQuickShare(null)
     }
 }
 
@@ -29,16 +28,27 @@ class QuickShareAudioActivity : ComponentActivity() {
 
 private val URL_REGEX = Regex("""https?://\S+""")
 
-private fun ComponentActivity.handleQuickShare(format: MediaFormat) {
+private fun ComponentActivity.handleQuickShare(format: MediaFormat?) {
     val text = if (intent?.action == Intent.ACTION_SEND) intent.getStringExtra(Intent.EXTRA_TEXT) else null
     val url = text?.let { URL_REGEX.find(it)?.value }
     if (url == null) {
         Toast.makeText(this, "Havola topilmadi", Toast.LENGTH_SHORT).show()
     } else {
-        DownloadManager.quickDownload(url, format)
+        // Ekransiz rejimda so'rab bo'lmaydi: avval yuklangan havola takrorlanmaydi
+        val seen = if (format == null) {
+            DownloadManager.isDuplicate(url, MediaFormat.MP4) || DownloadManager.isDuplicate(url, MediaFormat.PHOTO)
+        } else {
+            DownloadManager.isDuplicate(url, format)
+        }
+        if (seen) {
+            Toast.makeText(this, "Allaqaçon yuklangan. Qayta yuklaş uçun ilovani oçing", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        DownloadManager.quickDownload(url, format ?: MediaFormat.MP4, auto = format == null)
         Toast.makeText(
             this,
-            if (format == MediaFormat.MP3) "Musiqa yuklash boshlandi" else "Video yuklash boshlandi",
+            if (format == MediaFormat.MP3) "Musiqa yuklaş boşlandi" else "Yuklaş boşlandi",
             Toast.LENGTH_SHORT,
         ).show()
     }

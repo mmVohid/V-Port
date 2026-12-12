@@ -31,6 +31,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -69,26 +71,26 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
                 Column {
                     androidx.compose.material3.TextButton(onClick = {
                         copyErrorLog(context, engine.version)
-                        android.widget.Toast.makeText(context, "Jurnal nusxalandi. Chatga yopishtiring", android.widget.Toast.LENGTH_LONG).show()
+                        android.widget.Toast.makeText(context, "Jurnal nusxalandi. Çatga yopiştiring", android.widget.Toast.LENGTH_LONG).show()
                         showLog = false
                         openExternal(context, "https://t.me/mmvohidbot")
-                    }) { Text("Telegramda yuborish") }
+                    }) { Text("Telegramda yuboriş") }
                     androidx.compose.material3.TextButton(onClick = {
                         copyErrorLog(context, engine.version)
                         android.widget.Toast.makeText(context, "Jurnal nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
                         showLog = false
-                    }) { Text("Nusxalash") }
+                    }) { Text("Nusxalaş") }
                     androidx.compose.material3.TextButton(onClick = {
                         uz.vohid.vport.download.ErrorLog.clear()
                         android.widget.Toast.makeText(context, "Jurnal tozalandi", android.widget.Toast.LENGTH_SHORT).show()
                         showLog = false
-                    }) { Text("Tozalash") }
+                    }) { Text("Tozalaş") }
                 }
             },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text("Yopish") } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { showLog = false }) { Text("Yopiş") } },
         )
     }
-    SettingsPage(title = "Muammolarni tekshirish", onBack = onBack) {
+    SettingsPage(title = "Muammolarni tekşiriş", onBack = onBack) {
         Text(
             if (problems == 0) "Hammasi joyida" else "$problems ta muammo topildi",
             style = MaterialTheme.typography.titleMedium,
@@ -119,28 +121,31 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
                 }
             }
         }
-        Caption("Tuzatgach ortga qaytsangiz, ro'yxat avtomatik yangilanadi.")
+        Caption("Tuzatgaç ortga qaytsangiz, röyxat avtomatik yangilanadi.")
+
+        SectionLabel("Rasm dvigateli")
+        PhotoEngineCard()
 
         SectionLabel("Yordam va aloqa")
         SettingsCard {
             ActionRow(
                 icon = Icons.AutoMirrored.Rounded.MenuBook,
-                title = "Foydalanish qo'llanmasi",
-                subtitle = "Havola qo'shish, yuklash, akkauntlar va boshqalar",
+                title = "Foydalaniş qöllanmasi",
+                subtitle = "Havola qöşiş, yuklaş, akkauntlar va boşqalar",
                 onClick = onOpenGuide,
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Help,
-                title = "Ko'p so'raladigan savollar",
+                title = "Köp söraladigan savollar",
                 subtitle = "Yuklanmasa, sifat, muqova, fayllar qayerda",
                 onClick = onOpenFaq,
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.BugReport,
-                title = "Muammo haqida xabar berish",
-                subtitle = "Xatolik yoki taklifni Issues bo'limiga yuboring",
+                title = "Muammo haqida xabar beriş",
+                subtitle = "Xatolik yoki taklifni Issues bölimiga yuboring",
                 onClick = { openUrl(context, "$REPO_URL/issues/new/choose") },
                 trailing = { OpenInNewIcon() },
             )
@@ -148,7 +153,7 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
             ActionRow(
                 icon = Icons.Rounded.ContentCopy,
                 title = "Xato jurnali",
-                subtitle = "Telegramda yuborish, nusxalash yoki tozalash",
+                subtitle = "Telegramda yuboriş, nusxalaş yoki tozalaş",
                 onClick = { showLog = true },
             )
         }
@@ -172,11 +177,11 @@ private fun runChecks(context: Context, saveTree: String?, engineVersion: String
     val engineFailed = engineDone && VPortApp.engineReady.isCancelled
     val errors = uz.vohid.vport.download.ErrorLog.read().isNotBlank()
     return listOf(
-        Check("Internet", online, if (online) "Ulanish bor" else "Internet yo'q: Wi-Fi yoki mobil tarmoqni yoqing"),
+        Check("Internet", online, if (online) "Ulaniş bor" else "Internet yöq: Wi-Fi yoki mobil tarmoqni yoqing"),
         Check(
-            "Bildirishnoma ruxsati", notif,
-            if (notif) "Yoqilgan" else "O'chiq: yuklash tugashi haqida xabar kelmaydi",
-            "Yoqish",
+            "Bildirişnoma ruxsati", notif,
+            if (notif) "Yoqilgan" else "Öçiq: yuklaş tugaşi haqida xabar kelmaydi",
+            "Yoqiş",
         ) {
             context.startActivity(
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -185,26 +190,69 @@ private fun runChecks(context: Context, saveTree: String?, engineVersion: String
             )
         },
         Check(
-            "Batareya cheklovisiz ishlash", battery,
-            if (battery) "Ruxsat berilgan" else "Cheklangan: tizim yuklashni fonda to'xtatib qo'yishi mumkin",
-            "Ruxsat berish",
+            "Batareya çeklovisiz işlaş", battery,
+            if (battery) "Ruxsat berilgan" else "Çeklangan: tizim yuklaşni fonda töxtatib qöyişi mumkin",
+            "Ruxsat beriş",
         ) { requestBatteryUnrestricted(context) },
         Check(
-            "Bo'sh joy", freeMb < 0 || freeMb >= 300,
-            if (freeMb < 0) "Aniqlab bo'lmadi" else if (freeMb >= 300) "$freeMb MB bo'sh" else "Faqat $freeMb MB qoldi: joy bo'shating",
+            "Böş joy", freeMb < 0 || freeMb >= 300,
+            if (freeMb < 0) "Aniqlab bölmadi" else if (freeMb >= 300) "$freeMb MB böş" else "Faqat $freeMb MB qoldi: joy böşating",
         ),
         Check(
-            "Saqlash papkasi", treeOk,
-            if (saveTree == null) "Standart: Download/V-Port" else if (treeOk) "Tanlangan papkaga yozish mumkin" else "Papkaga ruxsat yo'qolgan: Sozlamalar › Video da qayta tanlang",
+            "Saqlaş papkasi", treeOk,
+            if (saveTree == null) "Standart: Download/V-Port" else if (treeOk) "Tanlangan papkaga yoziş mumkin" else "Papkaga ruxsat yöqolgan: Sozlamalar › Video da qayta tanlang",
         ),
         Check(
-            "Yuklovchi dvigatel", engineDone && !engineFailed,
+            "Yuklovçi dvigatel", engineDone && !engineFailed,
             when {
-                engineFailed -> "Ishga tushmadi: ilovani qayta oching yoki qayta o'rnating"
+                engineFailed -> "Işga tuşmadi: ilovani qayta oçing yoki qayta örnating"
                 engineDone -> "Tayyor${engineVersion?.let { " · yt-dlp $it" } ?: ""}"
-                else -> "Tayyorlanmoqda… (birinchi yuklashda ishga tushadi)"
+                else -> "Tayyorlanmoqda… (birinçi yuklaşda işga tuşadi)"
             },
         ),
-        Check("Xato jurnali", !errors, if (errors) "Jurnalda xatolar bor: Ilova haqida › Xato jurnali" else "Xatolar yo'q"),
+        Check("Xato jurnali", !errors, if (errors) "Jurnalda xatolar bor: Ilova haqida › Xato jurnali" else "Xatolar yöq"),
     )
+}
+
+/** Rasm/karusel yuklash dvigateli (gallery-dl) telefonda ishlayaptimi: bir bosishda sinab ko'riladi. */
+@Composable
+private fun PhotoEngineCard() {
+    val scope = rememberCoroutineScope()
+    var running by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
+    SettingsCard {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val ok = result?.first
+            Icon(
+                if (ok == false) Icons.Rounded.Warning else Icons.Rounded.CheckCircle,
+                contentDescription = null,
+                tint = when (ok) {
+                    false -> MaterialTheme.colorScheme.error
+                    true -> MaterialTheme.colorScheme.primary
+                    null -> MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                modifier = Modifier.size(24.dp),
+            )
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Rasm yuklaş dvigateli", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    result?.second ?: "TikTok, Instagram va Pinterest rasmlari uçun. Işlaşini tekşiring",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            TextButton(onClick = {
+                if (running) return@TextButton
+                running = true
+                scope.launch {
+                    result = uz.vohid.vport.download.PhotoEngine.selfTest()
+                    running = false
+                }
+            }) { Text(if (running) "Tekşirilmoqda…" else "Tekşiriş") }
+        }
+    }
 }

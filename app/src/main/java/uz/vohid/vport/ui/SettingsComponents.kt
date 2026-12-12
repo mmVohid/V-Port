@@ -270,20 +270,20 @@ internal fun SettingsPage(
     extraActions: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scroll = TopAppBarDefaults.pinnedScrollBehavior()
     var confirmReset by remember { mutableStateOf(false) }
     if (confirmReset && onReset != null) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmReset = false },
             title = { Text("Standartga qaytarilsinmi?") },
-            text = { Text("Shu sahifadagi sozlamalar boshlang'ich holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.") },
+            text = { Text("Şu sahifadagi sozlamalar boşlanğiç holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.") },
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
                     confirmReset = false
                     onReset()
-                }) { Text("Qaytarish") }
+                }) { Text("Qaytariş") }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text("Bekor qilish") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text("Bekor qiliş") } },
         )
     }
     val side = adaptiveSidePadding()
@@ -293,8 +293,8 @@ internal fun SettingsPage(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(title) },
+            androidx.compose.material3.TopAppBar(
+                title = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
@@ -305,12 +305,12 @@ internal fun SettingsPage(
                     if (onReset != null) {
                         IconButton(onClick = { confirmReset = true }) {
                             androidx.compose.material3.BadgedBox(badge = { if (changed) androidx.compose.material3.Badge() }) {
-                                Icon(Icons.Rounded.RestartAlt, contentDescription = "Standartga qaytarish")
+                                Icon(Icons.Rounded.RestartAlt, contentDescription = "Standartga qaytariş")
                             }
                         }
                     }
                 },
-                colors = TopAppBarDefaults.largeTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
                     scrolledContainerColor = Color.Transparent,
                 ),
@@ -570,7 +570,7 @@ internal fun CollapsibleSection(
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.Button, onClickLabel = if (expanded) "Yig'ish" else "Ochish") { expanded = !expanded },
+                .clickable(role = Role.Button, onClickLabel = if (expanded) "Yiğiş" else "Oçiş") { expanded = !expanded },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(1f)) { SectionLabel(title) }

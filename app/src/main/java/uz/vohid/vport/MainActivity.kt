@@ -67,19 +67,16 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import uz.vohid.vport.download.DownloadManager
 import uz.vohid.vport.download.ErrorAction
-import uz.vohid.vport.ui.CookiesScreen
 import uz.vohid.vport.ui.PlayerPip
 import uz.vohid.vport.ui.PlayerScreen
 import uz.vohid.vport.ui.DownloadsScreen
 import uz.vohid.vport.ui.GuideScreen
 import uz.vohid.vport.ui.PrivacyScreen
-import uz.vohid.vport.ui.LoginWebScreen
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import uz.vohid.vport.ui.AboutScreen
 import uz.vohid.vport.ui.AppearanceScreen
 import uz.vohid.vport.ui.DownloadSettingsScreen
-import uz.vohid.vport.ui.MusicSettingsScreen
 import uz.vohid.vport.ui.DownloadHubScreen
 import uz.vohid.vport.ui.EngineScreen
 import uz.vohid.vport.ui.HomeScreen
@@ -150,24 +147,24 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
         onDismissRequest = {},
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-        title = { Text("Boshlashdan oldin") },
+        title = { Text("Boşlaşdan oldin") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 PermissionRow(
                     icon = Icons.Rounded.SystemUpdate,
-                    title = "yt-dlp yangilash",
-                    text = "Sayt o'zgarganda video yuklanishi uchun yuklovchi (yt-dlp) kuniga bir marta " +
-                        "avtomatik yangilanadi (internet sarflaydi). Sozlamalardan o'chirish mumkin.",
+                    title = "yt-dlp yangilaş",
+                    text = "Sayt özgarganda video yuklanişi uçun yuklovçi (yt-dlp) kuniga bir marta " +
+                        "avtomatik yangilanadi (internet sarflaydi). Sozlamalardan öçiriş mumkin.",
                 )
                 PermissionRow(
                     icon = Icons.Rounded.Cookie,
-                    title = "Cookie'larni avtomatik boshqarish",
-                    text = "Instagram kabi saytlar uchun kirish belgilari avtomatik olinadi va yangilab turiladi. " +
-                        "Parol saqlanmaydi, ma'lumot telefoningizda qoladi.",
+                    title = "Cookieʼlarni avtomatik boşqariş",
+                    text = "Instagram kabi saytlar uçun kiriş belgilari avtomatik olinadi va yangilab turiladi. " +
+                        "Parol saqlanmaydi, maʼlumot telefoningizda qoladi.",
                 )
             }
         },
-        confirmButton = { Button(onClick = onAccept) { Text("Ruxsat berish") } },
+        confirmButton = { Button(onClick = onAccept) { Text("Ruxsat beriş") } },
         dismissButton = { TextButton(onClick = onSkip) { Text("Hozir emas") } },
     )
 }
@@ -288,7 +285,6 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                     onOpenSettings = { nav.navigate(SettingsRoutes.MAIN) },
                     onErrorAction = { action ->
                         when (action) {
-                            ErrorAction.OPEN_COOKIES -> nav.navigate(SettingsRoutes.COOKIES)
                             ErrorAction.UPDATE_ENGINE -> nav.navigate(SettingsRoutes.ENGINE)
                             else -> Unit
                         }
@@ -307,15 +303,18 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                         snackbar = snackbar,
                         onErrorAction = { action, id ->
                             when (action) {
-                                ErrorAction.OPEN_COOKIES -> nav.navigate(SettingsRoutes.COOKIES)
                                 ErrorAction.UPDATE_ENGINE -> nav.navigate(SettingsRoutes.ENGINE)
                                 ErrorAction.BEST_QUALITY -> DownloadManager.retry(id, uz.vohid.vport.data.Quality.BEST)
                                 ErrorAction.NONE -> Unit
                             }
                         },
                         onPlay = { id ->
-                            val isMusic = DownloadManager.items.value.firstOrNull { it.id == id }?.format == uz.vohid.vport.data.MediaFormat.MP3
-                            nav.navigate(if (isMusic) "music/$id" else "player/$id")
+                            val item = DownloadManager.items.value.firstOrNull { it.id == id }
+                            when {
+                                item?.format == uz.vohid.vport.data.MediaFormat.PHOTO -> uz.vohid.vport.ui.openFile(context, item)
+                                item?.format == uz.vohid.vport.data.MediaFormat.MP3 -> nav.navigate("music/$id")
+                                else -> nav.navigate("player/$id")
+                            }
                         },
                         onBack = { nav.popBackStack() },
                     )
@@ -336,7 +335,7 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             }
             composable(SettingsRoutes.APPEARANCE) { AppearanceScreen(settingsVm) { nav.popBackStack() } }
             composable(SettingsRoutes.ENGINE) {
-                EngineScreen(settingsVm, onOpenLog = { nav.navigate(SettingsRoutes.ENGINE_LOG) }) { nav.popBackStack() }
+                EngineScreen(settingsVm, onOpenLog = { nav.navigate(SettingsRoutes.ENGINE_LOG) }, onOpenDiagnostics = { nav.navigate(SettingsRoutes.DIAG) }) { nav.popBackStack() }
             }
             composable(SettingsRoutes.FAQ) { uz.vohid.vport.ui.FaqScreen { nav.popBackStack() } }
             composable(SettingsRoutes.LICENSES) { uz.vohid.vport.ui.LicensesScreen { nav.popBackStack() } }
@@ -352,13 +351,10 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                 DownloadHubScreen(settingsVm, onNavigate = { nav.navigate(it) }) { nav.popBackStack() }
             }
             composable(SettingsRoutes.DL_VIDEO) { DownloadSettingsScreen(settingsVm, "video") { nav.popBackStack() } }
-            composable(SettingsRoutes.DL_MUSIC) { MusicSettingsScreen(settingsVm) { nav.popBackStack() } }
             composable(SettingsRoutes.DL_NETWORK) { DownloadSettingsScreen(settingsVm, "network") { nav.popBackStack() } }
             composable(SettingsRoutes.DL_LINKS) { DownloadSettingsScreen(settingsVm, "links") { nav.popBackStack() } }
             composable(SettingsRoutes.DL_COMFORT) { DownloadSettingsScreen(settingsVm, "comfort") { nav.popBackStack() } }
-            composable(SettingsRoutes.PLAYER) {
-                uz.vohid.vport.ui.PlayerSettingsScreen(settingsVm) { nav.popBackStack() }
-            }
+            composable(SettingsRoutes.DL_STORAGE) { DownloadSettingsScreen(settingsVm, "storage") { nav.popBackStack() } }
             composable(SettingsRoutes.ABOUT) {
                 AboutScreen(
                     settingsVm,
@@ -368,24 +364,10 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             composable(SettingsRoutes.PRIVACY) {
                 PrivacyScreen(
                     settingsVm,
-                    onOpenCookies = { nav.navigate(SettingsRoutes.COOKIES) },
                     onBack = { nav.popBackStack() },
                 )
             }
             composable(SettingsRoutes.GUIDE) { GuideScreen { nav.popBackStack() } }
-            composable(SettingsRoutes.COOKIES) {
-                CookiesScreen(
-                    vm = settingsVm,
-                    onOpenLogin = { nav.navigate(SettingsRoutes.login(it)) },
-                    onBack = { nav.popBackStack() },
-                )
-            }
-            composable(
-                SettingsRoutes.LOGIN,
-                arguments = listOf(navArgument("url") { type = NavType.StringType }),
-            ) { entry ->
-                LoginWebScreen(startUrl = entry.arguments?.getString("url").orEmpty()) { nav.popBackStack() }
-            }
         }
         if (miniVisible) {
             val onHome = route == HOME

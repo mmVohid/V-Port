@@ -74,6 +74,18 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material.icons.rounded.LibraryMusic
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import uz.vohid.vport.data.PhotoInfo
+import uz.vohid.vport.data.PhotoItem
+import uz.vohid.vport.data.PhotoKind
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -150,10 +162,12 @@ fun HomeScreen(
     if (ui.duplicate) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = vm::dismissDuplicate,
-            title = { Text("Bu video avval yuklangan") },
-            text = { Text("Shu havola ilgari yuklab olingan. Yana yuklaysizmi?") },
-            confirmButton = { TextButton(onClick = { vm.download(force = true) }) { Text("Yana yuklash") } },
-            dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text("Bekor qilish") } },
+            title = { Text(if (ui.photo != null) "Bu post avval yuklangan" else "Bu video avval yuklangan") },
+            text = { Text("Şu havola ilgari yuklab olingan. Yana yuklaysizmi?") },
+            confirmButton = {
+                TextButton(onClick = { if (ui.photo != null) vm.downloadPhoto(force = true) else vm.download(force = true) }) { Text("Yana yuklaş") }
+            },
+            dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text("Bekor qiliş") } },
         )
     }
     // Faqat faol yuklashlar id ro'yxati kuzatiladi: progress o'zgarganda butun sahifa emas, faqat o'sha qator qayta chiziladi
@@ -162,23 +176,27 @@ fun HomeScreen(
             .map { list -> list.filter { it.isActive }.map { it.id } }
             .distinctUntilChanged()
     }.collectAsStateWithLifecycle(initialValue = emptyList())
-    // Pastdagi Video / Musiqa tugmalaridagi faol yuklashlar soni
+    // Pastdagi Rasm / Musiqa / Video tugmalaridagi faol yuklashlar soni (video, musiqa, rasm)
     val activeByType by remember {
         DownloadManager.items
             .map { list ->
                 val active = list.filter { it.isActive }
-                active.count { it.format == uz.vohid.vport.data.MediaFormat.MP4 } to active.count { it.format == uz.vohid.vport.data.MediaFormat.MP3 }
+                Triple(
+                    active.count { it.format == uz.vohid.vport.data.MediaFormat.MP4 },
+                    active.count { it.format == uz.vohid.vport.data.MediaFormat.MP3 },
+                    active.count { it.format == uz.vohid.vport.data.MediaFormat.PHOTO },
+                )
             }
             .distinctUntilChanged()
-    }.collectAsStateWithLifecycle(initialValue = 0 to 0)
+    }.collectAsStateWithLifecycle(initialValue = Triple(0, 0, 0))
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val focus = LocalFocusManager.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Ma'lumot kelganda klaviatura yopiladi: "Yuklash" tugmasi va sifat tanlovi ko'rinib qoladi
-    LaunchedEffect(ui.info != null) {
-        if (ui.info != null) {
+    LaunchedEffect(ui.info != null || ui.photo != null) {
+        if (ui.info != null || ui.photo != null) {
             keyboard?.hide()
             focus.clearFocus()
         }
@@ -193,7 +211,7 @@ fun HomeScreen(
     val pasteFromClipboard: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         if (!vm.onPaste(clipboard.getText()?.text.orEmpty())) {
-            scope.launch { snackbar.showSnackbar("Buferda havola yo'q") }
+            scope.launch { snackbar.showSnackbar("Buferda havola yöq") }
         }
     }
     LaunchedEffect(Unit) { vm.events.collect { snackbar.showSnackbar(it) } }
@@ -278,7 +296,7 @@ fun HomeScreen(
                     trailingIcon = if (ui.url.isNotEmpty()) {
                         {
                             IconButton(onClick = { vm.onUrlChange("") }) {
-                                Icon(Icons.Rounded.Close, contentDescription = "Tozalash")
+                                Icon(Icons.Rounded.Close, contentDescription = "Tozalaş")
                             }
                         }
                     } else {
@@ -339,10 +357,39 @@ fun HomeScreen(
                 }
             }
 
+            ui.photo?.let { photo ->
+                item(key = "photo-header") {
+                    PhotoHeader(
+                        photo = photo,
+                        selected = ui.photoSelected.size,
+                        onCancel = { vm.onUrlChange("") },
+                        onAll = { vm.setAllPhotos(true) },
+                        onNone = { vm.setAllPhotos(false) },
+                    )
+                }
+                val rows = photo.items.chunked(PHOTO_COLUMNS)
+                items(rows.size, key = { "photo-row-$it" }, contentType = { "photo-row" }) { i ->
+                    PhotoRow(
+                        row = rows[i],
+                        selected = ui.photoSelected,
+                        onToggle = vm::togglePhoto,
+                        modifier = Modifier.animateItem(),
+                    )
+                }
+                item(key = "photo-note") {
+                    Text(
+                        text = "Rasmlar asl sifatida galereyadagi V-Port albomiga saqlanadi. Boşqalarning rasmlarini ruxsatsiz qayta joylamang.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
+            }
+
             if (activeIds.isNotEmpty()) {
                 item(key = "active-header") {
                     Text(
-                        text = "Faol yuklashlar",
+                        text = "Faol yuklaşlar",
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 4.dp, top = 12.dp),
                     )
@@ -350,7 +397,7 @@ fun HomeScreen(
                 items(activeIds, key = { it }, contentType = { "download" }) { id ->
                     ActiveDownloadRow(id = id, modifier = Modifier.animateItem())
                 }
-            } else if (ui.info == null && !ui.fetching && ui.error == null) {
+            } else if (ui.info == null && ui.photo == null && !ui.fetching && ui.error == null) {
                 item(key = "empty") { EmptyState() }
             }
         }
@@ -362,27 +409,35 @@ fun HomeScreen(
         ) {
             FloatingBar(
                 onPaste = pasteFromClipboard,
+                onPhotos = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.PHOTO) },
                 onVideos = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP4) },
                 onMusic = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP3) },
                 videoActive = activeByType.first,
                 musicActive = activeByType.second,
+                photoActive = activeByType.third,
                 downloadLabel = run {
                     val bulk = ui.bulk
                     val info = ui.info
                     when {
+                        ui.photo != null -> "Rasmlarni yuklaş (${ui.photoSelected.size})"
                         bulk != null ->
-                            if (bulk.selectable) "Tanlanganlarni yuklash (${bulk.selected.size})" else "${bulk.urls.size} ta havolani yuklash"
+                            if (bulk.selectable) "Tanlanganlarni yuklaş (${bulk.selected.size})" else "${bulk.urls.size} ta havolani yuklaş"
                         info != null ->
-                            if (info.isPlaylist) "Playlistni yuklash (${ui.selectedEntries?.size ?: info.entryCount})" else if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) "MP3 yuklash" else "Videoni yuklash"
+                            if (info.isPlaylist) "Playlistni yuklaş (${ui.selectedEntries?.size ?: info.entryCount})" else if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) "MP3 yuklaş" else "Videoni yuklaş"
                         else -> null
                     }
                 },
-                downloadEnabled = (ui.bulk?.selected?.isNotEmpty() ?: true) && ui.selectedEntries?.isEmpty() != true,
+                downloadEnabled = (ui.bulk?.selected?.isNotEmpty() ?: true) && ui.selectedEntries?.isEmpty() != true &&
+                    (ui.photo == null || ui.photoSelected.isNotEmpty()),
                 onDownload = {
                     focus.clearFocus()
                     keyboard?.hide()
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    if (ui.bulk != null) vm.downloadBulk() else vm.download()
+                    when {
+                        ui.bulk != null -> vm.downloadBulk()
+                        ui.photo != null -> vm.downloadPhoto()
+                        else -> vm.download()
+                    }
                 },
             )
         }
@@ -405,7 +460,7 @@ private fun SkeletonInfo() {
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer { alpha = pulse }
-            .semantics { contentDescription = "Ma'lumot olinmoqda" },
+            .semantics { contentDescription = "Maʼlumot olinmoqda" },
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Card(
@@ -500,7 +555,7 @@ private fun ErrorCard(message: String, detail: String?, url: String, onRetry: ()
                     TextButton(onClick = {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString("$url\n$detail"))
                         Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
-                    }) { Text("Nusxalash") }
+                    }) { Text("Nusxalaş") }
                 }
             }
         }
@@ -586,7 +641,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
             }
             if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) {
                 Text(
-                    text = "Faqat ovoz (MP3) · eng yaxshi sifat",
+                    text = "Faqat ovoz (MP3) · eng yaxşi sifat",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -619,9 +674,9 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Faqat bir qismini yuklash", style = MaterialTheme.typography.bodyLarge)
+                        Text("Faqat bir qismini yuklaş", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Boshlanish va tugash vaqtini o'zingiz belgilang",
+                            "Boşlaniş va tugaş vaqtini özingiz belgilang",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -633,7 +688,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                         OutlinedTextField(
                             value = ui.sectionStart,
                             onValueChange = vm::setSectionStart,
-                            label = { Text("Boshlanish") },
+                            label = { Text("Boşlaniş") },
                             placeholder = { Text("0:00") },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
@@ -641,14 +696,14 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                         OutlinedTextField(
                             value = ui.sectionEnd,
                             onValueChange = vm::setSectionEnd,
-                            label = { Text("Tugash") },
+                            label = { Text("Tugaş") },
                             placeholder = { Text(TimeRange.format(info.durationSec ?: 0L)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
                         )
                     }
                     Text(
-                        "Video uzunligi ${TimeRange.format(info.durationSec ?: 0L)}. Vaqt 1:20 yoki 1:02:03 ko'rinishida yoziladi",
+                        "Video uzunligi ${TimeRange.format(info.durationSec ?: 0L)}. Vaqt 1:20 yoki 1:02:03 körinişida yoziladi",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -666,7 +721,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Videolarni tanlash", style = MaterialTheme.typography.bodyLarge)
+                        Text("Videolarni tanlaş", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             text = if (picked == null) "Hammasi (${info.entryCount})" else "${picked.size} / ${info.entryCount} tanlangan",
                             style = MaterialTheme.typography.bodySmall,
@@ -683,9 +738,9 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Yuklanganlarini o'tkazib yuborish", style = MaterialTheme.typography.bodyLarge)
+                        Text("Yuklanganlarini ötkazib yuboriş", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Avval yuklangan videolar qayta tushmaydi, faqat yangilari",
+                            "Avval yuklangan videolar qayta tuşmaydi, faqat yangilari",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -700,9 +755,9 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Butun playlistni yuklash", style = MaterialTheme.typography.bodyLarge)
+                        Text("Butun playlistni yuklaş", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Havola playlist ichidagi videoga tegishli",
+                            "Havola playlist içidagi videoga tegişli",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -745,7 +800,7 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
                 ) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(scheme.error))
                     Spacer(Modifier.width(8.dp))
-                    Text("Yuklovchi xatosi", style = MaterialTheme.typography.labelLarge)
+                    Text("Yuklovçi xatosi", style = MaterialTheme.typography.labelLarge)
                 }
                 Spacer(Modifier.width(10.dp))
             }
@@ -769,10 +824,12 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
 @Composable
 private fun FloatingBar(
     onPaste: () -> Unit,
+    onPhotos: () -> Unit,
     onVideos: () -> Unit,
     onMusic: () -> Unit,
     videoActive: Int,
     musicActive: Int,
+    photoActive: Int,
     /** null bo'lsa — oddiy panel; bo'lmasa asosiy tugma "yuklash" ga aylanadi. */
     downloadLabel: String?,
     downloadEnabled: Boolean,
@@ -782,6 +839,7 @@ private fun FloatingBar(
     val downloadSource = remember { MutableInteractionSource() }
     val setSource = remember { MutableInteractionSource() }
     val dlSource = remember { MutableInteractionSource() }
+    val photoSource = remember { MutableInteractionSource() }
     val side = adaptiveSidePadding()
     Row(
         modifier = Modifier
@@ -805,7 +863,12 @@ private fun FloatingBar(
                 ) {
                     Icon(Icons.Rounded.ContentPaste, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Havolani joylash", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    Text(
+                        "Joylaş",
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             } else {
                 Button(
@@ -825,25 +888,36 @@ private fun FloatingBar(
         }
         if (downloadLabel == null) {
             FilledTonalIconButton(
+                onClick = onPhotos,
+                interactionSource = photoSource,
+                modifier = Modifier
+                    .size(48.dp)
+                    .pressScale(photoSource),
+            ) {
+                BadgedBox(badge = { if (photoActive > 0) Badge { Text("$photoActive") } }) {
+                    Icon(Icons.Rounded.PhotoLibrary, contentDescription = "Rasm yuklaşlari")
+                }
+            }
+            FilledTonalIconButton(
                 onClick = onMusic,
                 interactionSource = dlSource,
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(48.dp)
                     .pressScale(dlSource),
             ) {
                 BadgedBox(badge = { if (musicActive > 0) Badge { Text("$musicActive") } }) {
-                    Icon(Icons.Rounded.LibraryMusic, contentDescription = "Musiqa yuklashlari")
+                    Icon(Icons.Rounded.LibraryMusic, contentDescription = "Musiqa yuklaşlari")
                 }
             }
             FilledTonalIconButton(
                 onClick = onVideos,
                 interactionSource = setSource,
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(48.dp)
                     .pressScale(setSource),
             ) {
                 BadgedBox(badge = { if (videoActive > 0) Badge { Text("$videoActive") } }) {
-                    Icon(Icons.Rounded.VideoLibrary, contentDescription = "Video yuklashlari")
+                    Icon(Icons.Rounded.VideoLibrary, contentDescription = "Video yuklaşlari")
                 }
             }
         }
@@ -897,8 +971,8 @@ private fun UpdateBanner(version: String, onDownload: () -> Unit, onDismiss: () 
                 Text("Yangi versiya bor", style = MaterialTheme.typography.titleSmall)
                 Text("v$version", style = MaterialTheme.typography.bodySmall)
             }
-            TextButton(onClick = onDownload) { Text("Yuklab olish") }
-            IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = "Yopish") }
+            TextButton(onClick = onDownload) { Text("Yuklab oliş") }
+            IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = "Yopiş") }
         }
     }
 }
@@ -923,17 +997,17 @@ private fun BulkHeader(bulk: BulkUi, onCancel: () -> Unit, onAll: () -> Unit, on
                 Column(Modifier.weight(1f)) {
                     Text("${bulk.urls.size} ta havola topildi", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = if (bulk.selectable) "Kerakli havolalarni belgilang" else "Hammasi navbatga qo'shiladi",
+                        text = if (bulk.selectable) "Kerakli havolalarni belgilang" else "Hammasi navbatga qöşiladi",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                TextButton(onClick = onCancel) { Text("Bekor qilish") }
+                TextButton(onClick = onCancel) { Text("Bekor qiliş") }
             }
             if (bulk.selectable) {
                 Row {
                     TextButton(onClick = onAll) { Text("Hammasi") }
-                    TextButton(onClick = onNone) { Text("Hech biri") }
+                    TextButton(onClick = onNone) { Text("Heç biri") }
                 }
             }
         }
@@ -998,7 +1072,7 @@ private fun PlaylistPickerSheet(
             }
             Row(Modifier.padding(horizontal = 12.dp)) {
                 TextButton(onClick = { selected = entries.map { it.index }.toSet() }) { Text("Hammasi") }
-                TextButton(onClick = { selected = emptySet() }) { Text("Hech biri") }
+                TextButton(onClick = { selected = emptySet() }) { Text("Heç biri") }
             }
             LazyColumn(Modifier.weight(1f, fill = false)) {
                 items(entries, key = { it.index }, contentType = { "entry" }) { e ->
@@ -1047,6 +1121,139 @@ private fun PlaylistPickerSheet(
     }
 }
 
+private const val PHOTO_COLUMNS = 3
+
+/** Rasm posti sarlavhasi: nechta fayl topilgani va hammasini belgilash/bekor qilish. */
+@Composable
+private fun PhotoHeader(photo: PhotoInfo, selected: Int, onCancel: () -> Unit, onAll: () -> Unit, onNone: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
+        shape = RoundedCornerShape(20.dp),
+        colors = glassCardColors(),
+    ) {
+        Column(Modifier.padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = photo.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    val audio = photo.items.count { it.kind == PhotoKind.AUDIO }
+                    val parts = listOfNotNull(
+                        photo.uploader,
+                        "${photo.imageCount} ta rasm".takeIf { photo.imageCount > 0 },
+                        "musiqa bor".takeIf { audio > 0 },
+                    )
+                    Text(
+                        text = parts.joinToString(" · ").ifBlank { "Fayllar topildi" },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                TextButton(onClick = onCancel) { Text("Bekor qiliş") }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onAll) { Text("Hammasi") }
+                TextButton(onClick = onNone) { Text("Heç biri") }
+                Spacer(Modifier.weight(1f))
+                Text(
+                    text = "$selected/${photo.items.size} tanlandi",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(end = 8.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PhotoRow(row: List<PhotoItem>, selected: Set<Int>, onToggle: (Int) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        row.forEach { item ->
+            PhotoCell(
+                item = item,
+                checked = item.index in selected,
+                onToggle = { onToggle(item.index) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+        // Oxirgi qator to'lmasa, kataklar bir xil kenglikda qoladi
+        repeat(PHOTO_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+    }
+}
+
+/** Bitta rasm (yoki musiqa/video) katagi: bosilganda belgilanadi. */
+@Composable
+private fun PhotoCell(item: PhotoItem, checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(14.dp)
+    val context = LocalContext.current
+    val label = when (item.kind) {
+        PhotoKind.IMAGE -> "Rasm ${item.index}"
+        PhotoKind.AUDIO -> "Musiqa"
+        PhotoKind.VIDEO -> "Video ${item.index}"
+    }
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .clip(shape)
+            .background(scheme.surfaceContainerHighest)
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (item.kind == PhotoKind.IMAGE) {
+            AsyncImage(
+                model = ImageRequest.Builder(context)
+                    .data(item.url)
+                    .apply { item.referer?.let { addHeader("Referer", it) } }
+                    .crossfade(true)
+                    .build(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Icon(
+                    imageVector = if (item.kind == PhotoKind.AUDIO) Icons.Rounded.MusicNote else Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    tint = scheme.onSurfaceVariant,
+                    modifier = Modifier.size(32.dp),
+                )
+                Text(
+                    text = if (item.kind == PhotoKind.AUDIO) "Musiqa" else "Video",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (checked) {
+            Box(Modifier.fillMaxSize().border(3.dp, scheme.primary, shape))
+        }
+        // Belgi: tanlanganda ichida galochka bor (faqat rangga tayanmaydi)
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(8.dp)
+                .size(24.dp)
+                .clip(CircleShape)
+                .background(if (checked) scheme.primary else Color.Black.copy(alpha = 0.35f))
+                .border(1.5.dp, if (checked) scheme.primary else Color.White, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checked) {
+                Icon(Icons.Rounded.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(16.dp))
+            }
+        }
+    }
+}
+
 @Composable
 private fun EmptyState() {
     Column(
@@ -1064,9 +1271,9 @@ private fun EmptyState() {
             filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
         )
         Spacer(Modifier.height(4.dp))
-        Text("Havola qo'shing", style = MaterialTheme.typography.titleMedium)
+        Text("Havola qöşing", style = MaterialTheme.typography.titleMedium)
         Text(
-            text = "Havolani nusxalang va pastdagi tugmani bosing yoki boshqa ilovadan «Ulashish» orqali yuboring",
+            text = "Havolani nusxalang va pastdagi tugmani bosing yoki boşqa ilovadan «Ulaşiş» orqali yuboring",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp),
@@ -1081,11 +1288,11 @@ internal fun shareFile(context: android.content.Context, item: DownloadItem) {
         .setType(item.mime ?: "video/*")
         .putExtra(Intent.EXTRA_STREAM, uri)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    val chooser = Intent.createChooser(send, "Ulashish").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val chooser = Intent.createChooser(send, "Ulaşiş").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     try {
         context.startActivity(chooser)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "Ulashish uchun ilova topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Ulaşiş uçun ilova topilmadi", Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1093,7 +1300,7 @@ internal fun shareFile(context: android.content.Context, item: DownloadItem) {
 internal fun shareFiles(context: android.content.Context, items: List<DownloadItem>) {
     val uris = items.mapNotNull { it.savedUri?.let(Uri::parse) }
     if (uris.isEmpty()) {
-        Toast.makeText(context, "Ulashish uchun fayl yo'q", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Ulaşiş uçun fayl yöq", Toast.LENGTH_SHORT).show()
         return
     }
     val kinds = items.mapNotNull { it.mime?.substringBefore('/') }.distinct()
@@ -1103,11 +1310,11 @@ internal fun shareFiles(context: android.content.Context, items: List<DownloadIt
     } else {
         Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
     }.setType(type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    val chooser = Intent.createChooser(send, "Ulashish").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val chooser = Intent.createChooser(send, "Ulaşiş").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     try {
         context.startActivity(chooser)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "Ulashish uchun ilova topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Ulaşiş uçun ilova topilmadi", Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -1119,6 +1326,6 @@ internal fun openFile(context: android.content.Context, item: DownloadItem) {
     try {
         context.startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "Faylni ochadigan ilova topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, "Faylni oçadigan ilova topilmadi", Toast.LENGTH_SHORT).show()
     }
 }

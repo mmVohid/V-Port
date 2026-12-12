@@ -249,7 +249,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
             }
 
             if (failed) {
-                PlayerMessage("Videoni ijro etib bo'lmadi", "Boshqa ilovada ochish") { openFile(context, item) }
+                PlayerMessage("Videoni ijro etib bölmadi", "Boşqa ilovada oçiş") { openFile(context, item) }
             } else {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
@@ -355,7 +355,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                     IconButton(onClick = { forceLandscape = !forceLandscape }) {
                         Icon(
                             Icons.Rounded.ScreenRotation,
-                            contentDescription = "To'liq ekran (gorizontal)",
+                            contentDescription = "Töliq ekran (gorizontal)",
                             tint = if (forceLandscape) MaterialTheme.colorScheme.primary else Color.White,
                         )
                     }

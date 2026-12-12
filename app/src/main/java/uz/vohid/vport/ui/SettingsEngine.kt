@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlaylistAddCheck
 import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Close
@@ -155,71 +156,58 @@ import uz.vohid.vport.download.DEFAULT_FOLDER
 import uz.vohid.vport.download.describeTree
 import uz.vohid.vport.download.formatBytes
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Unit) {
+fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics: () -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
+    val photo by vm.photoEngine.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.loadPhotoVersion() }
 
-    SettingsPage(title = "Yuklovchi", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+    SettingsPage(title = "Yuklovçi va yangilaniş", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+        Caption("Video yoki rasm yuklanmasa, avval şularni yangilang: saytlar tez-tez özgaradi")
         SettingsCard {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RowIcon(Icons.Rounded.Memory)
-                    Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("yt-dlp", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = "Versiya: ${engine.version ?: "…"}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-                engine.message?.let {
-                    Text(
-                        text = it,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = if (engine.messageOk) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.error
-                        },
-                    )
-                }
-                if (engine.updating) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        LinearProgressIndicator(Modifier.fillMaxWidth())
-                        Text(
-                            "Yangilanmoqda…",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                } else {
-                    FilledTonalButton(onClick = vm::updateEngine, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text("Yangilash")
-                    }
-                }
-            }
-        }
-
-        SectionLabel("Yangilanish")
-        SettingsCard {
+            LoaderRow(
+                icon = Icons.Rounded.Memory,
+                title = "Video yuklovçisi",
+                subtitle = "yt-dlp · ${engine.version ?: "…"}",
+                updating = engine.updating,
+                message = engine.message,
+                messageOk = engine.messageOk,
+                onUpdate = vm::updateEngine,
+            )
+            RowDivider()
+            LoaderRow(
+                icon = Icons.Rounded.Image,
+                title = "Rasm yuklovçisi",
+                subtitle = "gallery-dl · ${photo.version ?: "…"}",
+                updating = photo.updating,
+                message = photo.message,
+                messageOk = photo.messageOk,
+                onUpdate = vm::updatePhotoEngine,
+            )
+            RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.Autorenew,
-                title = "Avtomatik yangilash",
+                title = "Avtomatik yangilaş",
                 subtitle = "Kuniga bir marta, internet sarflaydi",
                 checked = settings.autoUpdateYtdlp,
                 onChange = vm::setAutoUpdate,
             )
-            RowDivider()
         }
-        CollapsibleSection("Yangilanish kanali", summary = settings.ytdlpChannel.label, startExpanded = false) {
+
+        Spacer(Modifier.height(12.dp))
+        SettingsCard {
+            ActionRow(
+                icon = Icons.Rounded.Build,
+                title = "Muammolarni tekşiriş",
+                subtitle = "Ruxsatlar, internet, xotira, xato jurnali",
+                onClick = onOpenDiagnostics,
+            )
+        }
+
+        CollapsibleSection("Qöşimça", summary = settings.ytdlpChannel.label, startExpanded = false) {
+        SectionLabel("Yangilaniş kanali")
         SettingsCard {
             uz.vohid.vport.data.EngineChannel.entries.forEachIndexed { i, c ->
                 if (i > 0) RowDivider()
@@ -237,24 +225,21 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     onClick = { confirmRollback = true },
                     enabled = !engine.updating,
                     modifier = Modifier.padding(horizontal = 8.dp),
-                ) { Text("Oldingi versiyaga qaytish ($prev)") }
+                ) { Text("Oldingi versiyaga qaytiş ($prev)") }
                 if (confirmRollback) {
                     androidx.compose.material3.AlertDialog(
                         onDismissRequest = { confirmRollback = false },
-                        title = { Text("Oldingi versiyaga qaytish") },
-                        text = { Text("Yuklovchi $prev versiyasiga qaytariladi. Yangi versiya yuklashni buzgan bo'lsa shu yordam beradi. Avtomatik yangilash keyingi kunga qadar o'tkazib yuboriladi.") },
+                        title = { Text("Oldingi versiyaga qaytiş") },
+                        text = { Text("Yuklovçi $prev versiyasiga qaytariladi. Yangi versiya yuklaşni buzgan bölsa şu yordam beradi. Avtomatik yangilaş keyingi kunga qadar ötkazib yuboriladi.") },
                         confirmButton = {
-                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text("Qaytarish") }
+                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text("Qaytariş") }
                         },
-                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text("Bekor qilish") } },
+                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text("Bekor qiliş") } },
                     )
                 }
             }
         }
-        }
-        Caption("Kanalni almashtirgandan keyin tepadagi «Yangilash» ni bosing. Sayt o'zgarib video yuklanmay qolsa, avval yuklovchini (yt-dlp) yangilang")
-
-        CollapsibleSection("Qo'shimcha argumentlar", startExpanded = false) {
+        SectionLabel("Qöşimça argumentlar")
         SettingsCard {
             var text by remember { mutableStateOf(settings.extraArgs) }
             LaunchedEffect(settings.extraArgs) { text = settings.extraArgs }
@@ -269,7 +254,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     isError = blockedArgs.isNotEmpty(),
                     supportingText = {
                         Text(
-                            if (blockedArgs.isNotEmpty()) "Ruxsat etilmagan: ${blockedArgs.joinToString(" ")}" else "Har yuklashga oxirida qo'shiladi",
+                            if (blockedArgs.isNotEmpty()) "Ruxsat etilmagan: ${blockedArgs.joinToString(" ")}" else "Har yuklaşga oxirida qöşiladi",
                         )
                     },
                     minLines = 2,
@@ -279,21 +264,64 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     onClick = { vm.setExtraArgs(text) },
                     enabled = text.trim() != settings.extraArgs && blockedArgs.isEmpty(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text("Saqlash") }
+                ) { Text("Saqlaş") }
             }
         }
-        }
-        Caption("Faqat mutaxassislar uchun: yt-dlp'ga qo'shimcha buyruq yozish. Noto'g'ri yozilsa yuklash buziladi, shunda ↺ bilan tozalang.")
+        Caption("Notöğri yozilsa yuklaş buziladi, şunda ↺ bilan tozalang.")
 
-        CollapsibleSection("Jonli log", startExpanded = false) {
+        SectionLabel("Jonli log")
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Code,
-                title = "yt-dlp chiqishini ko'rish",
-                subtitle = "Yuklash paytida dvigatel yozgan qatorlar",
+                title = "yt-dlp çiqişini köriş",
+                subtitle = "Yuklaş paytida dvigatel yozgan qatorlar",
                 onClick = onOpenLog,
             )
         }
+        }
+    }
+}
+
+/** Yuklovçi qatori: nom, versiya va ixcham «Yangilaş» tugmasi. */
+@Composable
+private fun LoaderRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String,
+    updating: Boolean,
+    message: String?,
+    messageOk: Boolean,
+    onUpdate: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RowIcon(icon)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.width(8.dp))
+            if (updating) {
+                androidx.compose.material3.CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+            } else {
+                FilledTonalButton(onClick = onUpdate, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Yangilaş")
+                }
+            }
+        }
+        if (updating) {
+            Text("Yangilanmoqda…", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (message != null) {
+            Text(
+                message,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (messageOk) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            )
         }
     }
 }

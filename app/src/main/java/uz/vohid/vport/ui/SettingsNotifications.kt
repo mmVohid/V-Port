@@ -183,18 +183,17 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
         ) openNotificationSettings()
     }
 
-    SectionLabel("Bildirishnomalar")
     run {
         SettingsCard {
             // Android ilovaga tizim ruxsatini o'zi qaytarib olishga ruxsat bermaydi, shuning uchun
             // "o'chirish" ilova ichida (natija xabarlarini to'xtatish) bajariladi, tizim sozlamalari ochilmaydi.
             SwitchRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Bildirishnoma ruxsati",
+                title = "Bildirişnoma ruxsati",
                 subtitle = when {
-                    !enabled -> "Tizimda o'chirilgan. Yoqish uchun bosing"
-                    settings.notifyOnDone -> "Yuklash tugaganda xabar chiqadi"
-                    else -> "O'chirilgan: natija xabari chiqmaydi"
+                    !enabled -> "Tizimda öçirilgan. Yoqiş uçun bosing"
+                    settings.notifyOnDone -> "Yuklaş tugaganda xabar çiqadi"
+                    else -> "Öçirilgan: natija xabari çiqmaydi"
                 },
                 checked = enabled && settings.notifyOnDone,
                 onChange = { want ->
@@ -212,7 +211,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             SwitchRow(
                 icon = Icons.Rounded.ErrorOutline,
                 title = "Xatolik haqida xabar",
-                subtitle = if (settings.notifyOnError) "Yuklab bo'lmasa, sababi bilan xabar chiqadi" else "Xato xabarlari chiqmaydi, holat Yuklashlar sahifasida ko'rinadi",
+                subtitle = if (settings.notifyOnError) "Yuklab bölmasa, sababi bilan" else "Xato xabarlari çiqmaydi",
                 checked = enabled && settings.notifyOnError,
                 onChange = { want ->
                     vm.setNotifyOnError(want)
@@ -220,75 +219,49 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 },
             )
             RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.Notifications,
-                title = "Tizim sozlamalari",
-                subtitle = "Kanallar, muhimlik va qulf ekrani ko'rinishi",
-                onClick = { openNotificationSettings() },
-            )
-        }
-
-        CollapsibleSection("Tovush", startExpanded = false) {
-        SettingsCard {
-            SoundRow("Tugash tovushi", settings.doneSound, uz.vohid.vport.notify.ResultChannels.KIND_DONE, vm::setDoneSound)
-            RowDivider()
-            SoundRow("Xato tovushi", settings.errorSound, uz.vohid.vport.notify.ResultChannels.KIND_ERROR, vm::setErrorSound)
-        }
-        }
-        Caption("Tizim ro'yxatidan melodiya tanlanadi. Jim soatlarda tovush chalinmaydi")
-
-        CollapsibleSection("Jim soatlar", summary = if (settings.quietEnabled) "${uz.vohid.vport.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.vport.notify.QuietHours.format(settings.quietEnd)}" else "O'chiq", startExpanded = false) {
-        SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Bedtime,
                 title = "Jim soatlar",
                 subtitle = if (settings.quietEnabled) {
-                    "${uz.vohid.vport.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.vport.notify.QuietHours.format(settings.quietEnd)} oralig'ida xabarlar tovushsiz va tebranishsiz keladi"
+                    "${uz.vohid.vport.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.vport.notify.QuietHours.format(settings.quietEnd)} oraliğida tovuşsiz"
                 } else {
-                    "Masalan tunda xabarlar uyg'otmasligi uchun"
+                    "Tunda xabarlar uyğotmasligi uçun"
                 },
                 checked = settings.quietEnabled,
                 onChange = vm::setQuietEnabled,
             )
             if (settings.quietEnabled) {
                 RowDivider()
-                QuietTimeRow("Boshlanishi", settings.quietStart, vm::setQuietStart)
+                QuietTimeRow("Boşlanişi", settings.quietStart, vm::setQuietStart)
                 RowDivider()
-                QuietTimeRow("Tugashi", settings.quietEnd, vm::setQuietEnd)
+                QuietTimeRow("Tugaşi", settings.quietEnd, vm::setQuietEnd)
             }
-        }
-        }
-
-        CollapsibleSection("Xabar ko'rinishi", startExpanded = false) {
-        SettingsCard {
-            SwitchRow(
-                title = "Hamma tugaganda bitta xabar",
-                subtitle = if (settings.notifySummary) "Navbat tugaganda umumiy xabar chiqadi" else "Har video tugashi bilan alohida xabar chiqadi",
-                checked = settings.notifySummary,
-                onChange = vm::setNotifySummary,
-            )
             RowDivider()
             SwitchRow(
-                title = "Jarayon xabarida tugmalar",
-                subtitle = "«Pauza» va «Bekor qilish». Pauzadan keyin «Davom etish» xabari chiqadi",
-                checked = settings.notifyProgressActions,
-                onChange = vm::setNotifyProgressActions,
+                icon = Icons.Rounded.ContentPaste,
+                title = "«Buferdan yuklaş» tugmasi",
+                subtitle = "Bildirişnoma panelida havolani bir bosişda yuklaydi",
+                checked = settings.clipShortcut,
+                onChange = vm::setClipShortcut,
             )
             RowDivider()
-            SwitchRow(
-                title = "Tugash xabarida tugmalar",
-                subtitle = "Yuklangan faylni «Ochish» va «Ulashish»",
-                checked = settings.notifyResultActions,
-                onChange = vm::setNotifyResultActions,
-            )
-            RowDivider()
-            SwitchRow(
-                title = "Tezlik va qolgan vaqt",
-                subtitle = "Yuklash xabarida tezlik va qolgan vaqt yoziladi",
-                checked = settings.notifyDetail,
-                onChange = vm::setNotifyDetail,
-            )
-        }
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Tugaş tebranişi", style = MaterialTheme.typography.bodyLarge)
+                val modes = uz.vohid.vport.data.DoneVibration.entries
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    modes.forEachIndexed { i, mode ->
+                        SegmentedButton(
+                            selected = settings.doneVibration == mode,
+                            onClick = {
+                                vm.setDoneVibration(mode)
+                                uz.vohid.vport.download.VibrationPlayer.play(context, mode)
+                            },
+                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            icon = {},
+                        ) { Text(mode.label, maxLines = 1) }
+                    }
+                }
+            }
         }
     }
 }
@@ -308,7 +281,7 @@ internal fun QuietTimeRow(title: String, minutes: Int, onPick: (Int) -> Unit) {
 
 internal fun soundLabel(context: android.content.Context, value: String): String = when (value) {
     "" -> "Tizim standarti"
-    "none" -> "Tovushsiz"
+    "none" -> "Tovuşsiz"
     else -> runCatching {
         android.media.RingtoneManager.getRingtone(context, Uri.parse(value)).getTitle(context)
     }.getOrNull() ?: "Tanlangan melodiya"
@@ -358,4 +331,3 @@ internal fun SoundRow(title: String, value: String, kind: String, onPick: (Strin
     )
 }
 
-// ======================= Pleer =======================

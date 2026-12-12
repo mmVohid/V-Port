@@ -50,12 +50,12 @@ fun EngineLogScreen(onBack: () -> Unit) {
                 context.getSystemService(ClipboardManager::class.java)
                     .setPrimaryClip(ClipData.newPlainText("yt-dlp log", lines.joinToString("\n")))
                 Toast.makeText(context, "Log nusxalandi", Toast.LENGTH_SHORT).show()
-            }) { Icon(Icons.Rounded.ContentCopy, contentDescription = "Nusxalash") }
-            IconButton(onClick = EngineLog::clear) { Icon(Icons.Rounded.DeleteSweep, contentDescription = "Tozalash") }
+            }) { Icon(Icons.Rounded.ContentCopy, contentDescription = "Nusxalaş") }
+            IconButton(onClick = EngineLog::clear) { Icon(Icons.Rounded.DeleteSweep, contentDescription = "Tozalaş") }
         }
         if (lines.isEmpty()) {
             Text(
-                "Hozircha log yo'q. Yuklashni boshlang: yt-dlp qatorlari shu yerda ko'rinadi.",
+                "Hozirça log yöq. Yuklaşni boşlang: yt-dlp qatorlari şu yerda körinadi.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(24.dp),

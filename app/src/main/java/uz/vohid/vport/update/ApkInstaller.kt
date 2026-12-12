@@ -44,7 +44,7 @@ object ApkInstaller {
         job = scope.launch {
             _state.value = runCatching { download(app) }.fold(
                 onSuccess = { State.Ready(it) },
-                onFailure = { State.Failed(it.message ?: "Yuklab bo'lmadi") },
+                onFailure = { State.Failed(it.message ?: "Yuklab bölmadi") },
             )
         }
     }
@@ -87,12 +87,12 @@ object ApkInstaller {
             }
             if (part.length() < MIN_BYTES || (total > 0 && part.length() != total)) {
                 part.delete()
-                throw IllegalStateException("Fayl to'liq yuklanmadi")
+                throw IllegalStateException("Fayl töliq yuklanmadi")
             }
         } finally {
             conn.disconnect()
         }
-        if (!part.renameTo(target)) throw IllegalStateException("Faylni saqlab bo'lmadi")
+        if (!part.renameTo(target)) throw IllegalStateException("Faylni saqlab bölmadi")
         verify(app, target)
         return target
     }
@@ -106,14 +106,14 @@ object ApkInstaller {
             ?: throw IllegalStateException("APK fayli buzuq")
         if (archive.packageName != app.packageName) {
             file.delete()
-            throw IllegalStateException("Bu boshqa ilovaning fayli")
+            throw IllegalStateException("Bu boşqa ilovaning fayli")
         }
         val newSigs = archive.signingInfo?.apkContentsSigners?.map { sha(it.toByteArray()) }.orEmpty()
         val ownSigs = pm.getPackageInfo(app.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
             .signingInfo?.apkContentsSigners?.map { sha(it.toByteArray()) }.orEmpty()
         if (newSigs.isEmpty() || newSigs.intersect(ownSigs.toSet()).isEmpty()) {
             file.delete()
-            throw IllegalStateException("Imzo mos kelmadi: shu qurilmadagi versiya boshqa kalit bilan imzolangan. Yuklab olish sahifasidan o'rnating")
+            throw IllegalStateException("Imzo mos kelmadi: şu qurilmadagi versiya boşqa kalit bilan imzolangan. Yuklab oliş sahifasidan örnating")
         }
     }
 

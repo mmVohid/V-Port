@@ -31,6 +31,14 @@ data class EngineUi(
     val messageOk: Boolean = true,
 )
 
+/** Rasm yuklovchisi (gallery-dl) holati. */
+data class PhotoEngineUi(
+    val version: String? = null,
+    val updating: Boolean = false,
+    val message: String? = null,
+    val messageOk: Boolean = true,
+)
+
 /** "Yangilanishni tekshirish" holati (Ilova haqida sahifasi). */
 data class UpdateCheckUi(val checking: Boolean = false, val message: String? = null)
 
@@ -48,6 +56,9 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _engine = MutableStateFlow(EngineUi())
     val engine: StateFlow<EngineUi> = _engine.asStateFlow()
+
+    private val _photo = MutableStateFlow(PhotoEngineUi())
+    val photoEngine: StateFlow<PhotoEngineUi> = _photo.asStateFlow()
 
     private val _cache = MutableStateFlow(CacheUi())
     val cache: StateFlow<CacheUi> = _cache.asStateFlow()
@@ -83,6 +94,12 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun setNotifyProgressActions(on: Boolean) = viewModelScope.launch { repo.setNotifyProgressActions(on) }
     fun setNotifyResultActions(on: Boolean) = viewModelScope.launch { repo.setNotifyResultActions(on) }
     fun setNotifyDetail(on: Boolean) = viewModelScope.launch { repo.setNotifyDetail(on) }
+    /** «Batafsil xabar»: tugmalar va tezlik qatori birga yoqiladi yoki öçiriladi. */
+    fun setNotifyRich(on: Boolean) = viewModelScope.launch {
+        repo.setNotifyProgressActions(on)
+        repo.setNotifyResultActions(on)
+        repo.setNotifyDetail(on)
+    }
     fun setPlayerSpeed(v: Float) = viewModelScope.launch { repo.setPlayerSpeed(v) }
     fun setPlayerRepeat(v: Int) = viewModelScope.launch { repo.setPlayerRepeat(v) }
     fun setPlayerShuffle(on: Boolean) = viewModelScope.launch { repo.setPlayerShuffle(on) }
@@ -103,7 +120,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             val done = uz.vohid.vport.download.DownloadManager.items.value
                 .filter { it.status == uz.vohid.vport.download.Status.DONE && it.savedUri != null && !it.playlist }
             val music = done.filter { it.format == uz.vohid.vport.data.MediaFormat.MP3 }.sumOf { size(it.savedUri!!) }
-            val video = done.filter { it.format != uz.vohid.vport.data.MediaFormat.MP3 }.sumOf { size(it.savedUri!!) }
+            val video = done.filter { it.format == uz.vohid.vport.data.MediaFormat.MP4 }.sumOf { size(it.savedUri!!) }
             _storage.value = StorageUi(video, music)
         }
     }
@@ -137,14 +154,14 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             }
             val current = uz.vohid.vport.BuildConfig.VERSION_NAME
             val message = when {
-                latest == null -> "Tekshirib bo'lmadi. Internetni tekshiring"
+                latest == null -> "Tekşirib bölmadi. Internetni tekşiring"
                 else -> {
                     when {
                         uz.vohid.vport.update.UpdateChecker.isNewer(latest.version, current) ->
                             "Yangi versiya bor: v${latest.version}"
                         uz.vohid.vport.update.UpdateChecker.parseVersion(current) == null ->
                             "Sinov versiyasi. Oxirgi reliz: v${latest.version}"
-                        else -> "Eng so'nggi versiya o'rnatilgan"
+                        else -> "Eng sönggi versiya örnatilgan"
                     }
                 }
             }
@@ -202,7 +219,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun clearCache() {
         if (_cache.value.busy) return
         if (DownloadManager.items.value.any { it.isActive }) {
-            _cache.update { it.copy(message = "Yuklash davom etayotganda keshni tozalab bo'lmaydi") }
+            _cache.update { it.copy(message = "Yuklaş davom etayotganda keşni tozalab bölmaydi") }
             return
         }
         _cache.update { it.copy(busy = true, message = null) }
@@ -232,7 +249,24 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                     YoutubeDL.getInstance().version(getApplication())
                 }.getOrNull()
             }
-            _engine.update { it.copy(version = v ?: "noma'lum") }
+            _engine.update { it.copy(version = v ?: "nomaʼlum") }
+        }
+    }
+
+    fun loadPhotoVersion() {
+        viewModelScope.launch {
+            val v = runCatching { uz.vohid.vport.download.PhotoUpdater.currentVersion() }.getOrNull()
+            _photo.update { it.copy(version = v ?: "nomaʼlum") }
+        }
+    }
+
+    fun updatePhotoEngine() {
+        if (_photo.value.updating) return
+        _photo.update { it.copy(updating = true, message = null) }
+        viewModelScope.launch {
+            val (msg, ok, _) = uz.vohid.vport.download.PhotoUpdater.update()
+            _photo.update { it.copy(updating = false, message = msg, messageOk = ok) }
+            loadPhotoVersion()
         }
     }
 

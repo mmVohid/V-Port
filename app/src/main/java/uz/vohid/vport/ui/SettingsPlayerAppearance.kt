@@ -155,65 +155,13 @@ import uz.vohid.vport.download.DEFAULT_FOLDER
 import uz.vohid.vport.download.describeTree
 import uz.vohid.vport.download.formatBytes
 
-@Composable
-fun PlayerSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
-    val settings by vm.settings.collectAsStateWithLifecycle()
-    SettingsPage(title = "Pleer", onBack = onBack, onReset = { vm.resetPage("player") }, changed = "player" in settings.changedPages()) {
-        SectionLabel("Standart tezlik")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val speeds = uz.vohid.vport.data.PLAYER_SPEEDS
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    speeds.forEachIndexed { i, sp ->
-                        SegmentedButton(
-                            selected = settings.playerSpeed == sp,
-                            onClick = { vm.setPlayerSpeed(sp) },
-                            shape = SegmentedButtonDefaults.itemShape(i, speeds.size),
-                            icon = {},
-                        ) { Text("${sp}x", maxLines = 1) }
-                    }
-                }
-            }
-        }
-        Caption("Yangi musiqa navbati boshlanganda shu tezlik qo'llanadi. Pleerning o'zida ham o'zgartirsa bo'ladi")
-
-        SectionLabel("Takrorlash")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val modes = listOf(0 to "O'chiq", 2 to "Hammasi", 1 to "Bitta")
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    modes.forEachIndexed { i, (value, label) ->
-                        SegmentedButton(
-                            selected = settings.playerRepeat == value,
-                            onClick = { vm.setPlayerRepeat(value) },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                            icon = {},
-                        ) { Text(label, maxLines = 1) }
-                    }
-                }
-            }
-        }
-
-        SectionLabel("Tartib")
-        SettingsCard {
-            SwitchRow(
-                icon = Icons.Rounded.Shuffle,
-                title = "Aralashtirib chalish",
-                subtitle = "Yangi navbat boshlanganda treklar tasodifiy tartibda chalinadi",
-                checked = settings.playerShuffle,
-                onChange = vm::setPlayerShuffle,
-            )
-        }
-    }
-}
-
 // ======================= Ko'rinish =======================
 
 @Composable
 fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Tashqi ko'rinish", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
+    SettingsPage(title = "Taşqi köriniş", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Rang mavzusi", style = MaterialTheme.typography.titleMedium)
@@ -229,9 +177,9 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 }
                 Text(
                     text = when (settings.themeMode) {
-                        ThemeMode.SYSTEM -> "Telefon sozlamasiga qarab avtomatik o'zgaradi"
-                        ThemeMode.LIGHT -> "Doim yorug' ko'rinish"
-                        ThemeMode.DARK -> "Doim qorong'i ko'rinish"
+                        ThemeMode.SYSTEM -> "Telefon sozlamasiga qarab avtomatik özgaradi"
+                        ThemeMode.LIGHT -> "Doim yoruğ köriniş"
+                        ThemeMode.DARK -> "Doim qoronği köriniş"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -258,14 +206,14 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 )
             }
         }
-        Caption("Tugmalar, jarayon chiziqlari va belgilar shu rangda ko'rinadi")
+        Caption("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi")
 
-        SectionLabel("Qorong'i rejim")
+        SectionLabel("Qoronği rejim")
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.DarkMode,
                 title = "Toza qora (AMOLED)",
-                subtitle = "Qorong'i rejimda fon sof qora bo'ladi. OLED ekranda batareya tejaydi",
+                subtitle = "Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi",
                 checked = settings.amoled,
                 onChange = vm::setAmoled,
             )

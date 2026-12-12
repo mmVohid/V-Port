@@ -152,6 +152,14 @@ object DownloadManager {
 
     // ---------- Ommaviy API ----------
 
+    /** Shu havola shu turda avval muvaffaqiyatli yuklanganmi (tugagan va fayli bor yozuv). */
+    fun isDuplicate(rawUrl: String, format: MediaFormat): Boolean {
+        val key = UrlCleaner.key(rawUrl)
+        return _items.value.any {
+            it.status == Status.DONE && it.savedUri != null && it.format == format && UrlCleaner.key(it.url) == key
+        }
+    }
+
     fun enqueue(item: DownloadItem) {
         _items.update { listOf(item) + it }
         persist()
@@ -161,9 +169,10 @@ object DownloadManager {
 
     /**
      * "Tezkor yuklash": havola ulashilganda ilova ochilmasdan, sozlamalardagi standart
-     * tur/sifat bilan orqa fonda yuklashni boshlaydi.
+     * tur/sifat bilan orqa fonda yuklashni boshlaydi. [auto] bo'lsa: video bo'lsa video (MP4),
+     * rasm post bo'lsa barcha rasmlar yuklanadi.
      */
-    fun quickDownload(rawUrl: String, format: MediaFormat? = null) {
+    fun quickDownload(rawUrl: String, format: MediaFormat? = null, auto: Boolean = false) {
         val url = UrlCleaner.clean(rawUrl)
         val id = UUID.randomUUID().toString()
         scope.launch {
@@ -178,30 +187,71 @@ object DownloadManager {
                 format = format ?: s.format,
                 playlist = false,
                 incognito = s.incognito,
-                detail = "Ma'lumot olinmoqda…",
+                detail = "Maʼlumot olinmoqda…",
             )
             _items.update { listOf(item) + it }
             persist()
             startService()
             try {
                 val noPlaylist = url.contains("v=") && url.contains("list=")
-                // processId = id: shu id bilan "Bekor qilish" ma'lumot olishni ham to'xtatadi
-                val info = infoGate.withPermit {
-                    if (get(id)?.status == Status.CANCELED) return@launch
-                    InfoFetcher.fetch(
-                        url, noPlaylist, processId = id,
-                        cancelled = { get(id)?.status == Status.CANCELED },
-                    )
+                var info: uz.vohid.vport.data.MediaInfo? = null
+                var photo: uz.vohid.vport.data.PhotoInfo? = null
+                if (auto && PhotoEngine.isPhotoOnly(url)) {
+                    photo = infoGate.withPermit {
+                        if (get(id)?.status == Status.CANCELED) return@launch
+                        PhotoEngine.fetch(url, cancelled = { get(id)?.status == Status.CANCELED })
+                    }
+                } else {
+                    try {
+                        // processId = id: shu id bilan "Bekor qilish" ma'lumot olishni ham to'xtatadi
+                        info = infoGate.withPermit {
+                            if (get(id)?.status == Status.CANCELED) return@launch
+                            InfoFetcher.fetch(
+                                url, noPlaylist, processId = id,
+                                cancelled = { get(id)?.status == Status.CANCELED },
+                            )
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        // Avtomatik rejim: video topilmasa, post rasm bo'lishi mumkin
+                        if (!auto || !PhotoEngine.mayHavePhotos(url)) throw e
+                        photo = try {
+                            infoGate.withPermit {
+                                if (get(id)?.status == Status.CANCELED) return@launch
+                                PhotoEngine.fetch(url, cancelled = { get(id)?.status == Status.CANCELED })
+                            }
+                        } catch (pe: CancellationException) {
+                            throw pe
+                        } catch (pe: Throwable) {
+                            throw if (e.message.orEmpty().contains("no video", ignoreCase = true)) pe else e
+                        }
+                    }
                 }
                 if (get(id)?.status == Status.CANCELED) return@launch
-                mutate(id) {
-                    it.copy(
-                        title = info.title,
-                        thumbnail = info.thumbnail,
-                        uploader = info.uploader,
-                        playlist = info.isPlaylist,
-                        detail = "",
-                    )
+                val ph = photo
+                val mi = info
+                if (ph != null) {
+                    mutate(id) {
+                        it.copy(
+                            title = ph.title,
+                            thumbnail = ph.thumbnail,
+                            uploader = ph.uploader,
+                            format = MediaFormat.PHOTO,
+                            playlist = ph.items.size > 1,
+                            detail = "",
+                        )
+                    }
+                } else if (mi != null) {
+                    mutate(id) {
+                        it.copy(
+                            title = mi.title,
+                            thumbnail = mi.thumbnail,
+                            uploader = mi.uploader,
+                            playlist = mi.isPlaylist,
+                            detail = "",
+                        )
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -376,7 +426,7 @@ object DownloadManager {
         if (item.status == Status.CANCELED) return
 
         netWaiting.remove(id)
-        mutate(id) { it.copy(status = Status.RUNNING, progress = 0f, detail = "Boshlanmoqda…", error = null) }
+        mutate(id) { it.copy(status = Status.RUNNING, progress = 0f, detail = "Boşlanmoqda…", error = null) }
         val dir = File(app.getExternalFilesDir(null) ?: app.filesDir, "tmp/$id")
         var skipped = 0 // playlistda yodda bor bo'lgani uchun o'tkazib yuborilgan videolar
 
@@ -399,7 +449,7 @@ object DownloadManager {
             // yt-dlp eskirgan bo'lsa (sayt o'zgargan), dvigatel yangilanib bir marta qayta uriniladi
             EngineUpdater.healing(cancelled = { get(id)?.status == Status.CANCELED }) {
                 dir.mkdirs()
-                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) "Qism tayyorlanmoqda…" else "Boshlanmoqda…") }
+                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) "Qism tayyorlanmoqda…" else "Boşlanmoqda…") }
 
                 var index = 1
                 var total = 1
@@ -448,10 +498,15 @@ object DownloadManager {
 
             mutate(id) { it.copy(detail = "Saqlanmoqda…", progress = 1f) }
             val music = item.format == MediaFormat.MP3
-            // Musiqa: alohida papka, bo'lmasa umumiy papka; standartda Download/V-Port/Musiqa
-            val treeUri = if (music) (s.musicTreeUri ?: s.saveTreeUri) else s.saveTreeUri
-            val defaultFolder = if (music) "$DEFAULT_FOLDER/Musiqa" else DEFAULT_FOLDER
-            val saved = if (treeUri != null) saveToTree(dir, Uri.parse(treeUri)) else saveToDownloads(dir, defaultFolder)
+            val photo = item.format == MediaFormat.PHOTO
+            // Musiqa: alohida papka, bo'lmasa umumiy papka; standartda Download/V-Port/Musiqa. Rasmlar galereyaga tushadi.
+            val treeUri = if (photo) null else if (music) (s.musicTreeUri ?: s.saveTreeUri) else s.saveTreeUri
+            val defaultFolder = if (photo) PHOTO_FOLDER else if (music) "$DEFAULT_FOLDER/Musiqa" else DEFAULT_FOLDER
+            val saved = when {
+                photo -> saveToGallery(dir)
+                treeUri != null -> saveToTree(dir, Uri.parse(treeUri))
+                else -> saveToDownloads(dir, defaultFolder)
+            }
             if (saved.isEmpty()) {
                 // Playlistdagi hamma video avval yuklangan: xato emas, shunchaki yangisi yo'q
                 if (item.playlist && item.skipDownloaded && !item.incognito && skipped > 0) {
@@ -460,7 +515,7 @@ object DownloadManager {
                         it.copy(
                             status = Status.DONE,
                             progress = 1f,
-                            detail = "Yangi video yo'q: $skipped ta video avval yuklangan",
+                            detail = "Yangi video yöq: $skipped ta video avval yuklangan",
                             savedUri = null, mime = null, savedTo = null,
                         )
                     }
@@ -476,8 +531,10 @@ object DownloadManager {
                     progress = 1f,
                     detail = listOfNotNull(
                         if (saved.size > 1) "${saved.size} ta fayl" else null,
-                        if (skipped > 0) "$skipped ta o'tkazildi" else null,
+                        if (skipped > 0) "$skipped ta ötkazildi" else null,
                     ).joinToString(" · "),
+                    // Rasmlar: kichik rasm sifatida saqlangan faylning o'zi ko'rsatiladi (tashqi havola ochilmay qolishi mumkin)
+                    thumbnail = if (photo && saved.first().second.startsWith("image/")) saved.first().first else it.thumbnail,
                     savedUri = saved.first().first,
                     mime = saved.first().second,
                     savedTo = if (treeUri != null) describeTree(Uri.parse(treeUri)) else defaultFolder,
@@ -506,7 +563,24 @@ object DownloadManager {
         }
     }
 
+    /** Rasm posti: gallery-dl plagini orqali; fayllar asl holatida (qayta kodlanmaydi) yuklanadi. */
+    private fun buildPhotoRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
+        YoutubeDLRequest("vportphoto:${item.url}").apply {
+            addOption("-o", "${dir.absolutePath}/%(title).60s [%(id)s].%(ext)s")
+            s.speedLimit.arg?.let { addOption("--limit-rate", it) }
+            addOption("--no-mtime")
+            addOption("--no-warnings")
+            addOption("--retries", "5")
+            addOption("--socket-timeout", "20")
+            addOption("--yes-playlist")
+            item.playlistItems?.let { addOption("--playlist-items", it) }
+            PhotoEngine.applyPlugin(this, item.url)
+        }
+
     private fun buildRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
+        if (item.format == MediaFormat.PHOTO) buildPhotoRequest(item, dir, s) else buildVideoRequest(item, dir, s)
+
+    private fun buildVideoRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
         YoutubeDLRequest(item.url).apply {
             // Playlistda bir xil sarlavhalar bir-birini bosib ketmasligi uchun shablonda [id] bo'lmasa, qo'shiladi
             val base = FileNameBuilder.patternFor(s.fileNameTemplate, s.customFileName)
@@ -563,8 +637,10 @@ object DownloadManager {
             }
         }
 
-    private fun listResultFiles(dir: File): List<File> {
-        val skip = setOf("part", "ytdl", "temp", "tmp", "json", "jpg", "jpeg", "png", "webp", "vtt", "srt")
+    private fun listResultFiles(dir: File, photo: Boolean = false): List<File> {
+        // Video/musiqada rasmlar muqova (thumbnail) bo'lgani uchun o'tkaziladi; rasm postida esa ular asosiy natija
+        val skip = if (photo) setOf("part", "ytdl", "temp", "tmp", "json", "vtt", "srt")
+        else setOf("part", "ytdl", "temp", "tmp", "json", "jpg", "jpeg", "png", "webp", "vtt", "srt")
         return dir.listFiles { f -> f.isFile && f.extension.lowercase() !in skip }
             ?.sortedBy { it.name }
             .orEmpty()
@@ -581,28 +657,54 @@ object DownloadManager {
         return listResultFiles(dir).map { file ->
             val mime = mimeOf(file)
             val target = DocumentsContract.createDocument(resolver, parent, mime, file.name)
-                ?: throw IllegalStateException("Tanlangan papkaga yozib bo'lmadi. Papkani qayta tanlang")
+                ?: throw IllegalStateException("Tanlangan papkaga yozib bölmadi. Papkani qayta tanlang")
             copyFast(file, target)
             target.toString() to mime
         }
     }
 
     /** Vaqtinchalik papkadagi tayyor fayllarni MediaStore orqali Download/V-Port ga ko'chiradi. */
-    private fun saveToDownloads(dir: File, folder: String = DEFAULT_FOLDER): List<Pair<String, String>> {
+    private fun saveToDownloads(dir: File, folder: String = DEFAULT_FOLDER): List<Pair<String, String>> =
+        listResultFiles(dir).map { file -> insertIntoDownloads(file, folder) }
+
+    private fun insertIntoDownloads(file: File, folder: String): Pair<String, String> {
         val resolver = app.contentResolver
-        return listResultFiles(dir).map { file ->
+        val mime = mimeOf(file)
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, file.name)
+            put(MediaStore.Downloads.MIME_TYPE, mime)
+            put(MediaStore.Downloads.RELATIVE_PATH, folder)
+            put(MediaStore.Downloads.IS_PENDING, 1)
+        }
+        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+            ?: throw IllegalStateException("Faylni saqlab bölmadi")
+        copyFast(file, uri)
+        resolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
+        return uri.toString() to mime
+    }
+
+    /** Rasmlar galereyadagi Pictures/V-Port albomiga (asl holatda) tushadi; musiqa va video Download/V-Port ga. */
+    private fun saveToGallery(dir: File): List<Pair<String, String>> {
+        val resolver = app.contentResolver
+        return listResultFiles(dir, photo = true).map { file ->
             val mime = mimeOf(file)
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, file.name)
-                put(MediaStore.Downloads.MIME_TYPE, mime)
-                put(MediaStore.Downloads.RELATIVE_PATH, folder)
-                put(MediaStore.Downloads.IS_PENDING, 1)
+            when {
+                mime.startsWith("image/") -> {
+                    val values = ContentValues().apply {
+                        put(MediaStore.Images.Media.DISPLAY_NAME, file.name)
+                        put(MediaStore.Images.Media.MIME_TYPE, mime)
+                        put(MediaStore.Images.Media.RELATIVE_PATH, PHOTO_FOLDER)
+                        put(MediaStore.Images.Media.IS_PENDING, 1)
+                    }
+                    val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                        ?: throw IllegalStateException("Rasmni galereyaga saqlab bölmadi")
+                    copyFast(file, uri)
+                    resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
+                    uri.toString() to mime
+                }
+                mime.startsWith("audio/") -> insertIntoDownloads(file, "$DEFAULT_FOLDER/Musiqa")
+                else -> insertIntoDownloads(file, DEFAULT_FOLDER)
             }
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                ?: throw IllegalStateException("Faylni saqlab bo'lmadi")
-            copyFast(file, uri)
-            resolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-            uri.toString() to mime
         }
     }
 
@@ -632,6 +734,6 @@ object DownloadManager {
         // Zaxira yo'l: katta bufer bilan oddiy nusxa
         resolver.openOutputStream(target, "wt")?.use { out ->
             file.inputStream().use { it.copyTo(out, 1 shl 20) }
-        } ?: throw IllegalStateException("Faylni yozib bo'lmadi")
+        } ?: throw IllegalStateException("Faylni yozib bölmadi")
     }
 }

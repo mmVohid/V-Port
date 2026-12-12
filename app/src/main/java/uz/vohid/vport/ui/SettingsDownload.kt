@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Movie
@@ -174,12 +175,23 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         }
     }
 
+    val pickMusicFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            }
+            vm.setMusicTree(uri.toString())
+        }
+    }
+
     val cache by vm.cache.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refreshCache() }
 
-    SettingsPage(title = downloadPageTitle(page), onBack = onBack, onReset = { vm.resetPage(page) }, changed = page in settings.changedPages()) {
+    SettingsPage(title = downloadPageTitle(page), onBack = onBack, onReset = { vm.resetPage(page); if (page == "video") vm.resetPage("music") }, changed = page in settings.changedPages() || (page == "video" && "music" in settings.changedPages())) {
         if (page == "video") {
-        SectionLabel("Video")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -201,10 +213,49 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 }
             }
             RowDivider()
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RowIcon(Icons.Rounded.MusicNote)
+                    Spacer(Modifier.width(16.dp))
+                    Text("MP3 sifati", style = MaterialTheme.typography.bodyLarge)
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    uz.vohid.vport.data.MusicQuality.entries.forEach { q ->
+                        FilterChip(
+                            selected = settings.musicQuality == q,
+                            onClick = { vm.setMusicQuality(q) },
+                            label = { Text(q.label) },
+                        )
+                    }
+                }
+            }
+            RowDivider()
+            SwitchRow(
+                icon = Icons.Rounded.Image,
+                title = "Muqova rasmini joylaş",
+                subtitle = "Pleyerlarda albom rasmi körinadi",
+                checked = settings.musicCover,
+                onChange = vm::setMusicCover,
+            )
+            RowDivider()
+            SwitchRow(
+                icon = Icons.Rounded.ContentCut,
+                title = "Aniq kesiş",
+                subtitle = if (settings.preciseCut) "Qism aniq kesiladi, lekin sekinroq" else "Tez, lekin kesiş joyi bir neça soniyaga farq qilişi mumkin",
+                checked = settings.preciseCut,
+                onChange = vm::setPreciseCut,
+            )
+        }
+
+        SectionLabel("Saqlaş joyi")
+        SettingsCard {
             val treeUri = settings.saveTreeUri
             ActionRow(
                 icon = Icons.Rounded.Folder,
-                title = "Saqlash joyi",
+                title = "Video papkasi",
                 subtitle = treeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER,
                 onClick = { pickFolder.launch(null) },
             )
@@ -212,28 +263,31 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 RowDivider()
                 ActionRow(
                     icon = Icons.Rounded.RestartAlt,
-                    title = "Standart papkaga qaytarish",
+                    title = "Video: standart papkaga qaytariş",
                     subtitle = DEFAULT_FOLDER,
                     onClick = { vm.setSaveTree(null) },
                     trailing = null,
                 )
             }
-        }
-
-        CollapsibleSection("Qismni yuklash", summary = if (settings.preciseCut) "Aniq" else "Tez", startExpanded = false) {
-        SettingsCard {
-            SwitchRow(
-                icon = Icons.Rounded.ContentCut,
-                title = "Aniq kesish",
-                subtitle = if (settings.preciseCut) {
-                    "Qism aniq kesiladi, lekin ancha sekin bo'ladi"
-                } else {
-                    "Tez, lekin boshlanish va tugash joyi bir necha soniyaga farq qilishi mumkin"
-                },
-                checked = settings.preciseCut,
-                onChange = vm::setPreciseCut,
+            RowDivider()
+            val musicTree = settings.musicTreeUri
+            ActionRow(
+                icon = Icons.Rounded.Folder,
+                title = "Musiqa papkasi",
+                subtitle = musicTree?.let { describeTree(Uri.parse(it)) }
+                    ?: (treeUri?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"),
+                onClick = { pickMusicFolder.launch(null) },
             )
-        }
+            if (musicTree != null) {
+                RowDivider()
+                ActionRow(
+                    icon = Icons.Rounded.RestartAlt,
+                    title = "Musiqa: standart joyga qaytariş",
+                    subtitle = "$DEFAULT_FOLDER/Musiqa",
+                    onClick = { vm.setMusicTree(null) },
+                    trailing = null,
+                )
+            }
         }
         }
         if (page == "network") {
@@ -268,14 +322,14 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
 
-        CollapsibleSection("Tezlik", summary = settings.speedLimit.label, startExpanded = false) {
+        SectionLabel("Tezlik")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.Layers)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Bir vaqtda yuklashlar", style = MaterialTheme.typography.bodyLarge)
+                        Text("Bir vaqtda yuklaşlar", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             "Qolganlari navbatda kutadi",
                             style = MaterialTheme.typography.bodySmall,
@@ -301,9 +355,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Speed)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Tezlik chegarasi", style = MaterialTheme.typography.bodyLarge)
+                        Text("Tezlik çegarasi", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Har bir yuklash uchun alohida",
+                            "Har bir yuklaş uçun alohida",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -328,9 +382,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Bolt)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Tezlashtirish", style = MaterialTheme.typography.bodyLarge)
+                        Text("Tezlaştiriş", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Video bir necha bo'lakda bir vaqtda tushadi: ko'p bo'lsa tezroq",
+                            "Video bölaklab tuşadi. Faqat video va musiqaga",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -348,11 +402,34 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 }
             }
         }
+
+        SectionLabel("Fon rejimi")
+        SettingsCard {
+            var unrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
+            LifecycleResumeEffect(Unit) {
+                unrestricted = isBatteryUnrestricted(context)
+                onPauseOrDispose { }
+            }
+            SwitchRow(
+                icon = Icons.Rounded.BatteryChargingFull,
+                title = "Batareya çeklovisiz işlaş",
+                subtitle = if (unrestricted) "Yoqilgan" else "Ekran öçiq paytda yuklaş uzilmasligi uçun",
+                checked = unrestricted,
+                onChange = { want ->
+                    if (want) {
+                        requestBatteryUnrestricted(context)
+                    } else {
+                        // Android ilovaga cheklovni o'zi qaytarishga ruxsat bermaydi: tizim ro'yxati ochiladi
+                        runCatching {
+                            context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                        }
+                    }
+                },
+            )
         }
-        Caption("Tez internetda katta videolar tezroq tushadi. Juda ko'p qilsangiz, sayt vaqtincha to'sib qo'yishi mumkin. Xato chiqsa, 4 ga qaytaring")
         }
         if (page == "links") {
-        SectionLabel("Ko'p havola")
+        SectionLabel("Köp havola")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val bulkModes = uz.vohid.vport.data.BulkMode.entries
@@ -373,48 +450,50 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 )
             }
         }
-        Caption("Bir nechta havola birdan joylanganda (yoki nusxalanganda) qanday ishlashi")
 
-        CollapsibleSection("Playlist", startExpanded = false) {
+        SectionLabel("Playlist")
         SettingsCard {
             val appContext = LocalContext.current.applicationContext
             var archived by remember { mutableStateOf(uz.vohid.vport.download.PlaylistArchive.count(appContext)) }
             var confirmClear by remember { mutableStateOf(false) }
             SwitchRow(
                 icon = Icons.Rounded.PlaylistAddCheck,
-                title = "Yuklanganlarini o'tkazib yuborish",
-                subtitle = "Playlist qayta yuklanganda faqat yangi videolar tushadi",
+                title = "Yuklanganlarini ötkazib yuboriş",
+                subtitle = "Playlist qayta yuklanganda faqat yangi videolar tuşadi",
                 checked = settings.skipDownloaded,
                 onChange = vm::setSkipDownloaded,
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
-                title = "Yuklangan videolar ro'yxatini tozalash",
-                subtitle = if (archived == 0) "Hozircha bo'sh" else "$archived ta video ro'yxatda",
+                title = "Yuklangan videolar röyxatini tozalaş",
+                subtitle = if (archived == 0) "Hozirça böş" else "$archived ta video röyxatda",
                 onClick = { if (archived > 0) confirmClear = true },
                 trailing = null,
             )
             if (confirmClear) {
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirmClear = false },
-                    title = { Text("Ro'yxat tozalansinmi?") },
-                    text = { Text("Playlistlar keyingi yuklashda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar o'chmaydi.") },
+                    title = { Text("Röyxat tozalansinmi?") },
+                    text = { Text("Playlistlar keyingi yuklaşda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar öçmaydi.") },
                     confirmButton = {
                         TextButton(onClick = {
                             uz.vohid.vport.download.PlaylistArchive.clear(appContext)
                             archived = 0
                             confirmClear = false
-                        }) { Text("Tozalash") }
+                        }) { Text("Tozalaş") }
                     },
-                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Bekor qilish") } },
+                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Bekor qiliş") } },
                 )
             }
         }
-        }
-        Caption("Playlistdagi videolar qaysi havola orqali kelganidan qat'i nazar, bir marta yuklangani yodda qoladi. Inkognito rejimida yodlanmaydi")
 
-        CollapsibleSection("Fayl nomi", summary = settings.fileNameTemplate.label, startExpanded = false) {
+        }
+        if (page == "comfort") {
+        NotificationsSection(vm)
+        }
+        if (page == "storage") {
+        SectionLabel("Fayl nomi")
         SettingsCard {
             uz.vohid.vport.data.FileNameTemplate.entries.forEachIndexed { i, t ->
                 if (i > 0) RowDivider()
@@ -430,91 +509,22 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 CustomNameEditor(settings.customFileName, vm::setCustomFileName)
             }
         }
-        }
-        Caption("Playlistda nomlar takrorlanmasligi uchun oxiriga [id] qo'shiladi. O'zgarish keyingi yuklashlarga ta'sir qiladi")
-        }
-        if (page == "comfort") {
-        SectionLabel("Qulaylik")
-        SettingsCard {
-            var unrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
-            LifecycleResumeEffect(Unit) {
-                unrestricted = isBatteryUnrestricted(context)
-                onPauseOrDispose { }
-            }
-            SwitchRow(
-                icon = Icons.Rounded.BatteryChargingFull,
-                title = "Batareya cheklovisiz ishlash",
-                subtitle = if (unrestricted) {
-                    "Yoqilgan. O'chirish uchun tizim ro'yxatidan «Optimallashtirish»ni tanlang"
-                } else {
-                    "Ekran o'chiq paytda yuklash uzilib qolmasligi uchun yoqing"
-                },
-                checked = unrestricted,
-                onChange = { want ->
-                    if (want) {
-                        requestBatteryUnrestricted(context)
-                    } else {
-                        // Android ilovaga cheklovni o'zi qaytarishga ruxsat bermaydi: tizim ro'yxati ochiladi
-                        runCatching {
-                            context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
-                        }
-                    }
-                },
-            )
-            RowDivider()
-            SwitchRow(
-                icon = Icons.Rounded.ContentPaste,
-                title = "Bildirishnomada «Buferdan yuklash» tugmasi",
-                subtitle = "Havolani nusxalang, panelni tushirib tugmani bosing. Tezkor sozlamalarga ham plitka qo'shishingiz mumkin",
-                checked = settings.clipShortcut,
-                onChange = vm::setClipShortcut,
-            )
-        }
-
-        NotificationsSection(vm)
-
-        CollapsibleSection("Tugash signali", summary = settings.doneVibration.label, startExpanded = false) {
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val modes = uz.vohid.vport.data.DoneVibration.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    modes.forEachIndexed { i, mode ->
-                        SegmentedButton(
-                            selected = settings.doneVibration == mode,
-                            onClick = {
-                                vm.setDoneVibration(mode)
-                                uz.vohid.vport.download.VibrationPlayer.play(context, mode)
-                            },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                            icon = {},
-                        ) { Text(mode.label, maxLines = 1) }
-                    }
-                }
-            }
-        }
-        }
-        Caption("Hamma yuklashlar tugaganda telefon tebranadi. Tanlaganingizda namuna tebranadi")
-
-        CollapsibleSection("Xotira", startExpanded = false) {
+        Caption("Playlistda nomlar takrorlanmasligi uçun oxiriga [id] qöşiladi. Özgariş keyingi yuklaşlarga taʼsir qiladi")
+        SectionLabel("Xotira")
         SettingsCard {
             val storage by vm.storage.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { vm.refreshStorage() }
             InfoRow("Video fayllar", storage.video?.let { formatBytes(it) } ?: "Hisoblanmoqda…")
             RowDivider()
             InfoRow("Musiqa fayllari", storage.music?.let { formatBytes(it) } ?: "Hisoblanmoqda…")
-        }
-        }
-        Caption("Faqat tarixda turgan yuklashlar hisoblanadi. Katta fayllarni Yuklashlar sahifasida tanlab o'chirishingiz mumkin")
-
-        CollapsibleSection("Kesh", startExpanded = false) {
-        SettingsCard {
+            RowDivider()
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
-                title = "Keshni tozalash",
+                title = "Keşni tozalaş",
                 subtitle = when {
                     cache.busy -> "Tozalanmoqda…"
                     cache.message != null -> cache.message.orEmpty()
-                    else -> "Vaqtinchalik fayllar o'chadi, yuklab olingan videolar saqlanib qoladi"
+                    else -> "Yuklab olingan fayllar saqlanib qoladi"
                 },
                 onClick = vm::clearCache,
                 trailing = {
@@ -531,15 +541,15 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             )
         }
         }
-        }
     }
 }
 
 internal fun downloadPageTitle(page: String) = when (page) {
-    "video" -> "Video"
+    "video" -> "Video va musiqa"
     "network" -> "Tarmoq va tezlik"
-    "links" -> "Havolalar va fayl nomi"
-    else -> "Bildirishnomalar va xotira"
+    "links" -> "Havolalar va playlist"
+    "storage" -> "Fayllar va xotira"
+    else -> "Bildirişnomalar"
 }
 
 /** «Yuklash» bo'limining bosh sahifasi: har bir mavzu alohida ichki sahifada. */
@@ -547,31 +557,21 @@ internal fun downloadPageTitle(page: String) = when (page) {
 fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val videoFolder = settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER
-    val musicFolder = (settings.musicTreeUri ?: settings.saveTreeUri)?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"
     val networkShort = when (settings.networkMode) {
         uz.vohid.vport.data.NetworkMode.ANY -> "Hammasi"
         uz.vohid.vport.data.NetworkMode.WIFI -> "Faqat Wi‑Fi"
         uz.vohid.vport.data.NetworkMode.MOBILE -> "Faqat mobil"
     }
-    SettingsPage(title = "Yuklash", onBack = onBack) {
+    SettingsPage(title = "Yuklaş va xotira", onBack = onBack) {
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Movie,
-                title = "Video",
-                subtitle = "MP4 · ${settings.defaultQuality.label} · $videoFolder",
+                title = "Video va musiqa",
+                subtitle = "${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $videoFolder",
                 onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
-                changed = "video" in settings.changedPages(),
+                changed = "video" in settings.changedPages() || "music" in settings.changedPages(),
             )
             CategoryDivider()
-            CategoryRow(
-                icon = Icons.Rounded.MusicNote,
-                title = "Musiqa",
-                subtitle = "MP3 · ${settings.musicQuality.label} · $musicFolder",
-                onClick = { onNavigate(SettingsRoutes.DL_MUSIC) },
-                changed = "music" in settings.changedPages(),
-            )
-        }
-        CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Speed,
                 title = "Tarmoq va tezlik",
@@ -582,99 +582,20 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Link,
-                title = "Havolalar va fayl nomi",
-                subtitle = "${settings.bulkMode.label} · ${settings.fileNameTemplate.label}",
+                title = "Havolalar va playlist",
+                subtitle = "${settings.bulkMode.label} · playlist",
                 onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
                 changed = "links" in settings.changedPages(),
             )
-        }
-        CategoryGroup {
+            CategoryDivider()
             CategoryRow(
-                icon = Icons.Rounded.Tune,
-                title = "Bildirishnomalar va xotira",
-                subtitle = "Batareya · bildirishnomalar · signal · kesh",
-                onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
-                changed = "comfort" in settings.changedPages(),
+                icon = Icons.Rounded.Storage,
+                title = "Fayllar va xotira",
+                subtitle = "Fayl nomi · band joy · keş",
+                onClick = { onNavigate(SettingsRoutes.DL_STORAGE) },
+                changed = "storage" in settings.changedPages(),
             )
         }
-    }
-}
-
-/** Musiqa (MP3) sozlamalari: sifat, muqova va alohida papka. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun MusicSettingsScreen(vm: SettingsViewModel, onBack: () -> Unit) {
-    val settings by vm.settings.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) {
-            runCatching {
-                context.contentResolver.takePersistableUriPermission(
-                    uri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
-                )
-            }
-            vm.setMusicTree(uri.toString())
-        }
-    }
-    SettingsPage(title = "Musiqa", onBack = onBack, onReset = { vm.resetPage("music") }, changed = "music" in settings.changedPages()) {
-        SectionLabel("Sifat")
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RowIcon(Icons.Rounded.MusicNote)
-                    Spacer(Modifier.width(16.dp))
-                    Text("MP3 sifati", style = MaterialTheme.typography.bodyLarge)
-                }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    uz.vohid.vport.data.MusicQuality.entries.forEach { q ->
-                        FilterChip(
-                            selected = settings.musicQuality == q,
-                            onClick = { vm.setMusicQuality(q) },
-                            label = { Text(q.label) },
-                        )
-                    }
-                }
-            }
-        }
-        Caption("«Eng yaxshi» manbadagi eng yuqori sifatni oladi. Past bitrate fayl hajmini kamaytiradi")
-
-        SectionLabel("Muqova va ma'lumot")
-        SettingsCard {
-            SwitchRow(
-                icon = Icons.Rounded.Image,
-                title = "Muqova rasmini joylash",
-                subtitle = "Musiqa pleyerlarida albom rasmi ko'rinadi. Nom va ijrochi har doim yoziladi",
-                checked = settings.musicCover,
-                onChange = vm::setMusicCover,
-            )
-        }
-
-        SectionLabel("Saqlash joyi")
-        SettingsCard {
-            val tree = settings.musicTreeUri
-            ActionRow(
-                icon = Icons.Rounded.Folder,
-                title = "Musiqa papkasi",
-                subtitle = tree?.let { describeTree(Uri.parse(it)) }
-                    ?: (settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"),
-                onClick = { pickFolder.launch(null) },
-            )
-            if (tree != null) {
-                RowDivider()
-                ActionRow(
-                    icon = Icons.Rounded.RestartAlt,
-                    title = "Standart joyga qaytarish",
-                    subtitle = "$DEFAULT_FOLDER/Musiqa",
-                    onClick = { vm.setMusicTree(null) },
-                    trailing = null,
-                )
-            }
-        }
-        Caption("Tanlanmasa, musiqa umumiy saqlash joyiga tushadi, u ham tanlanmagan bo'lsa Download/V-Port/Musiqa papkasiga")
     }
 }
 
@@ -694,14 +615,14 @@ internal fun CustomNameEditor(saved: String, onSave: (String) -> Unit) {
             onValueChange = { text = it.take(max) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            label = { Text("Shablon") },
+            label = { Text("Şablon") },
             placeholder = { Text("{uploader} - {title}") },
             isError = check is uz.vohid.vport.download.FileNameBuilder.Check.Bad,
             supportingText = {
                 Text(
                     when (check) {
                         is uz.vohid.vport.download.FileNameBuilder.Check.Bad -> check.reason
-                        else -> "Ko'rinishi: ${preview.orEmpty()}"
+                        else -> "Körinişi: ${preview.orEmpty()}"
                     },
                 )
             },
@@ -721,6 +642,6 @@ internal fun CustomNameEditor(saved: String, onSave: (String) -> Unit) {
             onClick = { onSave(text) },
             enabled = check is uz.vohid.vport.download.FileNameBuilder.Check.Ok && text.trim() != saved,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) { Text("Saqlash") }
+        ) { Text("Saqlaş") }
     }
 }

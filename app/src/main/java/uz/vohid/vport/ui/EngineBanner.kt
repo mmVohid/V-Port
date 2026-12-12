@@ -68,8 +68,8 @@ fun EngineBanner(
                     when (state.phase) {
                         BannerPhase.UPDATING -> "Yangilanmoqda…"
                         BannerPhase.DONE -> "Yangilandi"
-                        BannerPhase.FAILED -> "Yangilab bo'lmadi"
-                        else -> "Yuklovchini yangilang"
+                        BannerPhase.FAILED -> "Yangilab bölmadi"
+                        else -> "Yuklovçini yangilang"
                     },
                     style = MaterialTheme.typography.titleSmall,
                     color = onContainer,
@@ -77,10 +77,10 @@ fun EngineBanner(
                 )
                 Text(
                     when (state.phase) {
-                        BannerPhase.UPDATING -> "Bir necha soniya kuting"
-                        BannerPhase.DONE -> "Endi yuklash barqarorroq ishlaydi"
-                        BannerPhase.FAILED -> state.message.ifBlank { "Internetni tekshirib qayta urinib ko'ring" }
-                        else -> "Yuklash barqaror va sifatli bo'lishi uchun"
+                        BannerPhase.UPDATING -> "Bir neça soniya kuting"
+                        BannerPhase.DONE -> "Endi yuklaş barqarorroq işlaydi"
+                        BannerPhase.FAILED -> state.message.ifBlank { "Internetni tekşirib qayta urinib köring" }
+                        else -> "Yuklaş barqaror va sifatli bölişi uçun"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = onContainer.copy(alpha = 0.85f),
@@ -94,10 +94,10 @@ fun EngineBanner(
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = onAccent),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp),
                 ) {
-                    Text(if (state.phase == BannerPhase.FAILED) "Qayta" else "Yangilash", maxLines = 1)
+                    Text(if (state.phase == BannerPhase.FAILED) "Qayta" else "Yangilaş", maxLines = 1)
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Yopish", tint = onContainer)
+                    Icon(Icons.Rounded.Close, contentDescription = "Yopiş", tint = onContainer)
                 }
             }
         }

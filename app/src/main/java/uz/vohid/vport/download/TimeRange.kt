@@ -25,12 +25,12 @@ object TimeRange {
      * [duration] ma'lum bo'lsa, tugash undan oshmasligi kerak.
      */
     fun validate(start: Long?, end: Long?, duration: Long?): String? = when {
-        start == null -> "Boshlanish vaqti noto'g'ri. Masalan: 1:20"
-        end == null -> "Tugash vaqti noto'g'ri. Masalan: 3:45"
-        end <= start -> "Tugash vaqti boshlanishdan keyin bo'lishi kerak"
-        end - start < 1 -> "Qism kamida 1 soniya bo'lsin"
-        duration != null && start >= duration -> "Boshlanish video uzunligidan oshib ketdi (${format(duration)})"
-        duration != null && end > duration -> "Tugash video uzunligidan oshib ketdi (${format(duration)})"
+        start == null -> "Boşlaniş vaqti notöğri. Masalan: 1:20"
+        end == null -> "Tugaş vaqti notöğri. Masalan: 3:45"
+        end <= start -> "Tugaş vaqti boşlanişdan keyin bölişi kerak"
+        end - start < 1 -> "Qism kamida 1 soniya bölsin"
+        duration != null && start >= duration -> "Boşlaniş video uzunligidan oşib ketdi (${format(duration)})"
+        duration != null && end > duration -> "Tugaş video uzunligidan oşib ketdi (${format(duration)})"
         else -> null
     }
 }

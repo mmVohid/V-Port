@@ -155,200 +155,18 @@ import uz.vohid.vport.download.DEFAULT_FOLDER
 import uz.vohid.vport.download.describeTree
 import uz.vohid.vport.download.formatBytes
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun CookiesScreen(vm: SettingsViewModel, onOpenLogin: (String) -> Unit, onBack: () -> Unit) {
-    val settings by vm.settings.collectAsStateWithLifecycle()
-    var refresh by remember { mutableStateOf(0) }
-    LifecycleResumeEffect(Unit) {
-        refresh++
-        onPauseOrDispose { }
-    }
-    val count = remember(refresh) { CookieStore.count() }
-    val domains = remember(refresh) { CookieStore.domains() }
-    var custom by remember { mutableStateOf("") }
-    var confirmClear by remember { mutableStateOf(false) }
-
-    SettingsPage(title = "Cookies", onBack = onBack) {
-        Text(
-            "Ba'zi saytlar (masalan Instagram) akkauntsiz video bermaydi. Saytga shu yerda kirsangiz, " +
-                "ilova sizning nomingizdan yuklaydi. Parol saqlanmaydi, faqat kirish belgisi (cookie).",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 4.dp),
-        )
-        SettingsCard {
-            SwitchRow(
-                title = "Avtomatik boshqarish",
-                subtitle = "Instagram kabi saytlar uchun kirish belgilari (cookie) avtomatik olinadi va yangilab turiladi",
-                checked = settings.autoCookies,
-                onChange = vm::setAutoCookies,
-            )
-        }
-        SettingsCard {
-            InfoRow(
-                "Saqlangan cookie",
-                if (count == 0) "Hozircha yo'q" else "$count ta · ${domains.joinToString(", ")}",
-            )
-        }
-
-        SectionLabel("Saytga kirish")
-        SettingsCard {
-            FlowRow(
-                modifier = Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                CookieStore.quickSites.forEach { site ->
-                    FilterChip(selected = false, onClick = { onOpenLogin(site.url) }, label = { Text(site.name) })
-                }
-            }
-            androidx.compose.material3.OutlinedTextField(
-                value = custom,
-                onValueChange = { custom = it },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                singleLine = true,
-                label = { Text("Boshqa sayt manzili") },
-                placeholder = { Text("example.com") },
-            )
-            FilledTonalButton(
-                onClick = {
-                    val t = custom.trim()
-                    if (t.isNotEmpty()) onOpenLogin(if (t.startsWith("http")) t else "https://$t")
-                },
-                modifier = Modifier.padding(16.dp),
-            ) { Text("Ochish") }
-        }
-
-        SectionLabel("Fayldan import")
-        SettingsCard {
-            val context = LocalContext.current
-            val scope = androidx.compose.runtime.rememberCoroutineScope()
-            var importMsg by remember { mutableStateOf<String?>(null) }
-            var importing by remember { mutableStateOf(false) }
-            val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-                if (uri != null) {
-                    importing = true
-                    scope.launch {
-                        importMsg = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                            CookieStore.importFrom(context, uri)
-                        }
-                        importing = false
-                        refresh++
-                    }
-                }
-            }
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    "Brauzer kengaytmasidan (masalan «Get cookies.txt») saqlangan cookies.txt faylini tanlang. " +
-                        "Mavjud cookie'lar o'chmaydi, yangilari qo'shiladi.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                FilledTonalButton(
-                    onClick = { pick.launch(arrayOf("*/*")) },
-                    enabled = !importing,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text(if (importing) "O'qilmoqda…" else "cookies.txt tanlash") }
-                importMsg?.let {
-                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
-        Caption("Cookie fayli akkauntingizga kirish imkonini beradi: uni hech kimga bermang. Ilova uni faqat shu telefonda, o'z yopiq xotirasida saqlaydi va faqat mos saytlar uchun ishlatadi.")
-
-        if (count > 0) {
-            SettingsCard {
-                TextButton(
-                    onClick = { confirmClear = true },
-                    modifier = Modifier.padding(horizontal = 8.dp),
-                ) { Text("Barcha cookie'larni tozalash", color = MaterialTheme.colorScheme.error) }
-            }
-        }
-    }
-
-    if (confirmClear) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { confirmClear = false },
-            title = { Text("Cookie'larni tozalash") },
-            text = { Text("Barcha saytlardan chiqiladi. Kerak bo'lsa, qayta kirasiz.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    CookieStore.clear()
-                    refresh++
-                    confirmClear = false
-                }) { Text("Tozalash", color = MaterialTheme.colorScheme.error) }
-            },
-            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Bekor qilish") } },
-        )
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun LoginWebScreen(startUrl: String, onDone: () -> Unit) {
-    var failed by remember { mutableStateOf(false) }
-    val webRef = remember { arrayOfNulls<android.webkit.WebView>(1) }
-    Scaffold(
-        containerColor = Color.Transparent,
-        topBar = {
-            TopAppBar(
-                title = { Text(Uri.parse(startUrl).host.orEmpty()) },
-                navigationIcon = {
-                    IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
-                    }
-                },
-                actions = {
-                    TextButton(onClick = {
-                        val current = webRef[0]?.url ?: startUrl
-                        if (CookieStore.saveFromWebView(current)) onDone() else failed = true
-                    }) { Text("Tayyor") }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
-            )
-        },
-    ) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            if (failed) {
-                Text(
-                    "Hali kirilmagan ko'rinadi. Avval saytga kiring, so'ng \"Tayyor\" ni bosing.",
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(16.dp, 4.dp),
-                )
-            }
-            androidx.compose.ui.viewinterop.AndroidView(
-                modifier = Modifier.fillMaxSize(),
-                factory = { ctx ->
-                    android.webkit.WebView(ctx).apply {
-                        settings.javaScriptEnabled = true
-                        settings.domStorageEnabled = true
-                        val cm = android.webkit.CookieManager.getInstance()
-                        cm.setAcceptCookie(true)
-                        cm.setAcceptThirdPartyCookies(this, true)
-                        webViewClient = android.webkit.WebViewClient()
-                        webRef[0] = this
-                        loadUrl(startUrl)
-                    }
-                },
-                onRelease = { webRef[0] = null; it.destroy() },
-            )
-        }
-    }
-}
-
 // ======================= Maxfiylik =======================
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -> Unit) {
+fun PrivacyScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     SettingsPage(title = "Maxfiylik", onBack = onBack) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.VisibilityOff,
                 title = "Inkognito",
-                subtitle = "Yuklashlar tarixga saqlanmaydi",
+                subtitle = "Yuklaşlar tarixga saqlanmaydi",
                 checked = settings.incognito,
                 onChange = vm::setIncognito,
             )
@@ -360,24 +178,24 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Lock,
-                title = "Yuklashlarni qulflash",
+                title = "Yuklaşlarni qulflaş",
                 subtitle = if (lockAvailable) {
-                    "Video va Musiqa yuklashlari sahifasi barmoq izi yoki ekran qulfi bilan ochiladi"
+                    "Video va Musiqa yuklaşlari sahifasi barmoq izi yoki ekran qulfi bilan oçiladi"
                 } else {
-                    "Telefonda ekran qulfi (PIN, grafik kalit yoki barmoq izi) o'rnatilmagan"
+                    "Telefonda ekran qulfi (PIN, grafik kalit yoki barmoq izi) örnatilmagan"
                 },
                 checked = settings.lockDownloads && lockAvailable,
                 onChange = { on ->
                     if (!lockAvailable) return@SwitchRow
                     // Yoqishdan oldin tasdiqlanadi, shunda o'zingiz qulfdan chiqib qolmaysiz
-                    AppLock.authenticate(lockContext, if (on) "Qulfni yoqish" else "Qulfni o'chirish") {
+                    AppLock.authenticate(lockContext, if (on) "Qulfni yoqiş" else "Qulfni öçiriş") {
                         vm.setLockDownloads(on)
                         if (on) AppLock.unlock()
                     }
                 },
             )
         }
-        Caption("Ilova fonga ketsa, qulf qayta yopiladi. Bosh ekrandagi faol yuklashlar ro'yxati qulflanmaydi.")
+        Caption("Ilova fonga ketsa, qulf qayta yopiladi. Boş ekrandagi faol yuklaşlar röyxati qulflanmaydi.")
 
         SectionLabel("Tarix")
         SettingsCard {
@@ -385,7 +203,7 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.History)
                     Spacer(Modifier.width(16.dp))
-                    Text("Yuklashlar tarixini saqlash", style = MaterialTheme.typography.bodyLarge)
+                    Text("Yuklaşlar tarixini saqlaş", style = MaterialTheme.typography.bodyLarge)
                 }
                 val options = uz.vohid.vport.data.Retention.entries
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -400,27 +218,7 @@ fun PrivacyScreen(vm: SettingsViewModel, onOpenCookies: () -> Unit, onBack: () -
                 }
             }
         }
-        Caption("Faqat ro'yxatdagi eski yozuvlar o'chadi. Yuklangan videolar telefonda qoladi.")
-
-        SectionLabel("Akkauntlar")
-        SettingsCard {
-            ActionRow(
-                icon = Icons.Rounded.Public,
-                title = "Cookies",
-                subtitle = CookieStore.count().let { if (it == 0) "Hozircha yo'q" else "$it ta cookie saqlangan" },
-                onClick = onOpenCookies,
-            )
-        }
-        Caption("Login talab qiladigan saytlar (Instagram va boshqalar) uchun kirish")
-
-        SectionLabel("Dastur maxfiyligi")
-        SettingsCard {
-            InfoRow(Icons.Rounded.Shield, "Hisob va kuzatuv yo'q", "Ilova ro'yxatdan o'tishni so'ramaydi va foydalanishingizni kuzatmaydi")
-            RowDivider()
-            InfoRow(Icons.Rounded.History, "Tarix telefoningizda", "Yuklashlar tarixi va sozlamalar faqat shu qurilmada saqlanadi")
-            RowDivider()
-            InfoRow(Icons.Rounded.SystemUpdate, "Internet nima uchun", "Video saytlariga ulanish va (yoqilgan bo'lsa) yangi versiyani GitHub'dan tekshirish")
-        }
+        Caption("Faqat röyxatdagi eski yozuvlar öçadi. Yuklangan videolar telefonda qoladi.")
     }
 }
 
