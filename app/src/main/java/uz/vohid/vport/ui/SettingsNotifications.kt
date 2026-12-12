@@ -219,30 +219,6 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 },
             )
             RowDivider()
-            var more by remember { mutableStateOf(false) }
-            ActionRow(
-                icon = Icons.Rounded.Tune,
-                title = "Qöşimça sozlamalar",
-                subtitle = "Buferdan yuklaş, tovuş, jim soatlar, tebraniş",
-                onClick = { more = !more },
-                trailing = {
-                    Icon(
-                        if (more) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                        contentDescription = if (more) "Yiğiş" else "Ochish",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                },
-            )
-            if (more) {
-            RowDivider()
-            SwitchRow(
-                icon = Icons.Rounded.ContentPaste,
-                title = "«Buferdan yuklaş» tugmasi",
-                subtitle = "Bildirişnoma panelida havolani bir bosişda yuklaydi",
-                checked = settings.clipShortcut,
-                onChange = vm::setClipShortcut,
-            )
-            RowDivider()
             SoundRow("Tugaş tovuşi", settings.doneSound, uz.vohid.vport.notify.ResultChannels.KIND_DONE, vm::setDoneSound)
             RowDivider()
             SoundRow("Xato tovuşi", settings.errorSound, uz.vohid.vport.notify.ResultChannels.KIND_ERROR, vm::setErrorSound)
@@ -265,6 +241,14 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 QuietTimeRow("Tugaşi", settings.quietEnd, vm::setQuietEnd)
             }
             RowDivider()
+            SwitchRow(
+                icon = Icons.Rounded.ContentPaste,
+                title = "«Buferdan yuklaş» tugmasi",
+                subtitle = "Bildirişnoma panelida havolani bir bosişda yuklaydi",
+                checked = settings.clipShortcut,
+                onChange = vm::setClipShortcut,
+            )
+            RowDivider()
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Tugaş tebranişi", style = MaterialTheme.typography.bodyLarge)
                 val modes = uz.vohid.vport.data.DoneVibration.entries
@@ -281,7 +265,6 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                         ) { Text(mode.label, maxLines = 1) }
                     }
                 }
-            }
             }
         }
     }
