@@ -6,7 +6,6 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 
 ### Sozlamalar ixçamlaştirildi
 
-- **Tirik pingvin.** «Ilova haqida» tepasida pingvin yuradi, to'xtab salom beradi, bosilsa sakraydi. Tizimda animatsiyalar öçiq bölsa, joyida turadi
 - **Yangi versiya xabari doimiy yoqilgan.** Tumbler olib taşlandi
 - **Rasm yuklovçisi «Yuklovçi va yangilaniş»da.** gallery-dl versiyasi körinadi va «Yangilaş» tugmasi bilan yangilanadi. Yangi versiya işlamasa, avvalgisi özi qaytariladi
 - **Akkauntlar olib taşlandi.** Maxfiylikdan Cookies bölimi (login, fayl import) olib taşlandi: oçiq postlar akkauntsiz yuklanadi

@@ -207,7 +207,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
         )
     }
     SettingsPage(title = "Ilova haqida", onBack = onBack) {
-        // Tepa karta: tepada tirik pingvin, pastdagi yozuv bosilsa versiya tafsiloti ochiladi
+        // Tepa karta: yozuv bosilsa versiya tafsiloti ochiladi
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -215,21 +215,15 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onBack: () ->
                 .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            PenguinStage(Modifier.fillMaxWidth())
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(role = Role.Button) { showVersion = true }
-                    .padding(start = 24.dp, end = 24.dp, bottom = 20.dp, top = 4.dp),
+                    .padding(start = 24.dp, end = 24.dp, bottom = 24.dp, top = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text("V-Port", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                Text(
-                    "Video va musiqa yuklovçi",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
                 Text(
                     "Versiya ${BuildConfig.VERSION_NAME} · tafsilot",
                     style = MaterialTheme.typography.labelLarge,
