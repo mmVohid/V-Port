@@ -36,7 +36,6 @@ object SettingsIndex {
         SettingsEntry("Batareya çeklovisiz işlaş", "Yuklaş va xotira › Xotira va batareya", SettingsRoutes.DL_STORAGE, "batareya optimallaştiriş fon", section = "Batareya"),
         SettingsEntry("Bildirişnomada «Buferdan yuklaş»", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "bildirişnoma bufer tugma plitka"),
         SettingsEntry("Bildirişnomalar", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "xabar bildirişnoma ruxsat", section = "Bildirişnomalar"),
-        SettingsEntry("Bildirişnoma tovuşi", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "tovuş melodiya ovoz signal xabar"),
         SettingsEntry("Jim soatlar", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "jim tun uyqu bezovta qilmang tovuşsiz vaqt"),
         SettingsEntry("Tugaş signali (tebraniş)", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "vibratsiya tebraniş signal"),
         SettingsEntry("Keşni tozalaş", "Yuklaş va xotira › Xotira va batareya", SettingsRoutes.DL_STORAGE, "keş xotira tozalaş vaqtinçalik", section = "Keş"),

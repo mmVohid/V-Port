@@ -55,7 +55,7 @@ internal val SETTINGS_GUIDE = listOf(
     GuideSection(
         Icons.Rounded.Notifications, "Bildirişnomalar",
         "Yuklaş tugaganda yoki xato bölganda qanday xabar kelişi.",
-        listOf("Tugaş va xatolik xabarlari", "«Buferdan yuklaş» tugmasi", "Tovuş, tebraniş va jim soatlar"),
+        listOf("Tugaş va xatolik xabarlari", "«Buferdan yuklaş» tugmasi", "Tebraniş va jim soatlar"),
         SettingsRoutes.DL_COMFORT,
     ),
     GuideSection(

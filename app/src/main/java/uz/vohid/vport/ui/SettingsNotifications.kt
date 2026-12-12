@@ -219,10 +219,6 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 },
             )
             RowDivider()
-            SoundRow("Tugaş tovuşi", settings.doneSound, uz.vohid.vport.notify.ResultChannels.KIND_DONE, vm::setDoneSound)
-            RowDivider()
-            SoundRow("Xato tovuşi", settings.errorSound, uz.vohid.vport.notify.ResultChannels.KIND_ERROR, vm::setErrorSound)
-            RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.Bedtime,
                 title = "Jim soatlar",
