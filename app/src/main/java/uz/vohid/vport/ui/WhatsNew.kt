@@ -3,6 +3,9 @@ package uz.vohid.vport.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -362,151 +365,121 @@ fun NewsButton(hasNews: Boolean, onClick: () -> Unit, modifier: Modifier = Modif
     }
 }
 
-/** Elementlar birin-ketin yumshoq paydo bo'ladi (faqat bir marta, yengil). */
-@Composable
-private fun Modifier.softReveal(index: Int): Modifier {
-    val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { progress.animateTo(1f, tween(durationMillis = 420, delayMillis = 60 + index * 70)) }
-    return this.graphicsLayer {
-        alpha = progress.value
-        translationY = (1f - progress.value) * 24.dp.toPx()
-    }
+/** Uzun yozuvni qısqartiradi: birinçi gap, ko'pi bilan ~130 belgi. */
+private fun shortText(text: String): String {
+    val first = text.substringBefore(". ").trimEnd('.')
+    if (first.length <= 130) return first
+    return first.take(130).substringBeforeLast(' ') + "…"
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { onSeen() }
     val scheme = MaterialTheme.colorScheme
-    // To'liq ekranli oyna: pastga surib bo'lmaydi. ✕, «Tushunarli» yoki orqaga tugmasi yopadi.
+    // To'liq ekranli oyna: pastga surib bo'lmaydi. ✕ yoki orqaga tugmasi yopadi.
     androidx.compose.ui.window.Dialog(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-      androidx.compose.material3.Surface(modifier = Modifier.fillMaxSize(), color = scheme.surface) {
-        Column(Modifier.fillMaxSize()) {
-            // Yumshoq rangli sarlavha
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(scheme.primaryContainer.copy(alpha = 0.45f), Color.Transparent)))
-                    // Oyna to'liq ochilganda holat paneli (soat, batareya) ustiga chiqib ketmasligi uchun
-                    .statusBarsPadding()
-                    .padding(start = 24.dp, end = 16.dp, top = 16.dp, bottom = 12.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.size(52.dp).clip(RoundedCornerShape(18.dp)).background(scheme.primaryContainer),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(Icons.Rounded.Notifications, contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(28.dp))
-                    }
-                    Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text("Yangiliklar", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
-                        Text(
-                            "Ilovada nimalar özgardi",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onSurfaceVariant,
-                        )
-                    }
-                    Box(
-                        Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(scheme.onSurface.copy(alpha = 0.07f))
-                            .clickable(role = Role.Button, onClick = onDismiss),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            Icons.Rounded.Close,
-                            contentDescription = "Yopiş",
-                            tint = scheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp),
-                        )
+        androidx.compose.material3.Surface(modifier = Modifier.fillMaxSize(), color = scheme.surface) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+                Row(
+                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Yangiliklar", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    androidx.compose.material3.IconButton(onClick = onDismiss) {
+                        Icon(Icons.Rounded.Close, contentDescription = "Yopiş", tint = scheme.onSurfaceVariant)
                     }
                 }
-            }
-
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                itemsIndexed(Changelog.entries, key = { _, e -> e.id }, contentType = { _, _ -> "entry" }) { index, entry ->
-                    EntryCard(entry, isLatest = entry.id == Changelog.LATEST_ID, modifier = Modifier.softReveal(index))
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    itemsIndexed(Changelog.entries, key = { _, e -> e.id }, contentType = { _, _ -> "entry" }) { _, entry ->
+                        EntryCard(entry, isLatest = entry.id == Changelog.LATEST_ID)
+                    }
                 }
-            }
-
-            FilledTonalButton(
-                onClick = onDismiss,
-                shape = RoundedCornerShape(18.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .height(52.dp),
-            ) {
-                Text("Tuşunarli", style = MaterialTheme.typography.titleMedium)
             }
         }
-      }
     }
 }
 
 @Composable
 private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
+    // Faqat oxirgi versiya ochiq, eskilari yopiq
+    var open by remember { mutableStateOf(isLatest) }
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .glass(RoundedCornerShape(24.dp), tintAlpha = 0.6f)
-            .padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .clip(RoundedCornerShape(20.dp))
+            .background(scheme.surfaceContainer)
+            .animateContentSize(),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(role = Role.Button) { open = !open }
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(Modifier.weight(1f)) {
-                Text(entry.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                entry.date?.let {
-                    Text(it, style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(entry.title, style = MaterialTheme.typography.titleMedium)
+                    if (isLatest) {
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            "Yangi",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onPrimaryContainer,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(scheme.primaryContainer)
+                                .padding(horizontal = 8.dp, vertical = 2.dp),
+                        )
+                    }
                 }
-            }
-            if (isLatest) {
-                Spacer(Modifier.width(10.dp))
                 Text(
-                    "Yangi",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = scheme.onPrimaryContainer,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(scheme.primaryContainer)
-                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                    listOfNotNull(entry.date, "${entry.items.size} ta özgariş").joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
                 )
             }
+            Icon(
+                if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                contentDescription = if (open) "Yopiş" else "Oçiş",
+                tint = scheme.onSurfaceVariant,
+            )
         }
-        // Uzun yozuvlarda dastlab bir nechta band ko'rinadi, qolganini "Hammasini ko'rish" ochadi
-        var expanded by remember { mutableStateOf(false) }
-        val limit = 5
-        val shown = if (expanded || entry.items.size <= limit + 1) entry.items else entry.items.take(limit)
-        shown.forEach { item ->
-            Row(verticalAlignment = Alignment.Top) {
-                Box(
-                    Modifier.size(40.dp).clip(RoundedCornerShape(14.dp)).background(scheme.primary.copy(alpha = 0.12f)),
-                    contentAlignment = Alignment.Center,
+        if (open) {
+            entry.items.forEach { item ->
+                var showText by remember { mutableStateOf(false) }
+                androidx.compose.material3.HorizontalDivider(
+                    modifier = Modifier.padding(start = 52.dp, end = 16.dp),
+                    color = scheme.outlineVariant.copy(alpha = 0.5f),
+                )
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { showText = !showText }
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
-                    Icon(item.icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(item.icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(16.dp))
+                        Text(item.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    }
+                    if (showText) {
+                        Text(
+                            shortText(item.text),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = scheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 36.dp, top = 4.dp),
+                        )
+                    }
                 }
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(item.title, style = MaterialTheme.typography.titleSmall)
-                    Spacer(Modifier.height(2.dp))
-                    Text(item.text, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
-                }
-            }
-        }
-        if (entry.items.size > limit + 1) {
-            androidx.compose.material3.TextButton(onClick = { expanded = !expanded }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text(if (expanded) "Kamroq körsatiş" else "Hammasini köriş (${entry.items.size})")
             }
         }
     }
