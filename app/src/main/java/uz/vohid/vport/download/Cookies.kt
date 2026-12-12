@@ -68,7 +68,20 @@ object CookieStore {
     }
 
     /** WebView'dagi shu saytning cookie'larini mavjudlariga qo'shadi. Cookie topilmasa false. */
-    fun saveFromWebView(pageUrl: String): Boolean {
+    /** Saytga haqiqatan kirilganini bildiradigan cookie nomi (mehmon cookie'lari bunday nomga ega emas). */
+    private val loginCookie = mapOf(
+        "instagram.com" to "sessionid",
+        "facebook.com" to "c_user",
+        "tiktok.com" to "sessionid",
+        "x.com" to "auth_token",
+        "twitter.com" to "auth_token",
+    )
+
+    /**
+     * [requireLogin] bo'lsa (foydalanuvchi "Tayyor" bosganda), mehmon cookie'lari yetmaydi:
+     * Instagram kabi saytlarda kirish cookie'si bo'lmasa false qaytadi va hech narsa saqlanmaydi.
+     */
+    fun saveFromWebView(pageUrl: String, requireLogin: Boolean = false): Boolean {
         val host = runCatching { Uri.parse(pageUrl).host }.getOrNull() ?: return false
         val base = baseDomain(host)
         val cm = CookieManager.getInstance()
@@ -88,6 +101,10 @@ object CookieStore {
             }
         }
         if (added == 0) return false
+        if (requireLogin) {
+            val need = loginCookie[base]
+            if (need != null && all.keys.none { it == ".$base|$need" }) return false
+        }
         file().writeText("# Netscape HTTP Cookie File\n" + all.values.joinToString("\n") + "\n")
         return true
     }

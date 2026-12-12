@@ -301,7 +301,7 @@ fun LoginWebScreen(startUrl: String, onDone: () -> Unit) {
                 actions = {
                     TextButton(onClick = {
                         val current = webRef[0]?.url ?: startUrl
-                        if (CookieStore.saveFromWebView(current)) onDone() else failed = true
+                        if (CookieStore.saveFromWebView(current, requireLogin = true)) onDone() else failed = true
                     }) { Text("Tayyor") }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -311,7 +311,7 @@ fun LoginWebScreen(startUrl: String, onDone: () -> Unit) {
         Column(Modifier.padding(pad).fillMaxSize()) {
             if (failed) {
                 Text(
-                    "Hali kirilmagan ko'rinadi. Avval saytga kiring, so'ng \"Tayyor\" ni bosing.",
+                    "Hali akkauntga kirilmagan ko'rinadi. Avval login va parolni kiriting (kod yoki tasdiq so'rasa, uni ham), so'ng \"Tayyor\" ni bosing.",
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(16.dp, 4.dp),
