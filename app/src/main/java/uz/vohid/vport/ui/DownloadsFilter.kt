@@ -6,10 +6,10 @@ import uz.vohid.vport.download.DownloadItem
 enum class SortMode(val label: String) {
     NEW("Yangilari avval"),
     OLD("Eskilari avval"),
-    NAME("Nomi bo'yicha"),
+    NAME("Nomi böyiça"),
 }
 
-private fun norm(s: String) = s.lowercase().replace(Regex("[\\u0027\\u2019\\u02BB\\u02BC\\u2018`]"), "")
+private fun norm(s: String) = uz.vohid.vport.UzAlphabet.fold(s)
 
 /** Sarlavha yoki muallif ichida qidiruv so'zlari (hammasi) bo'lsa mos keladi; bo'sh qidiruv hammasini o'tkazadi. */
 fun matchesQuery(item: DownloadItem, query: String): Boolean {
@@ -50,7 +50,7 @@ private fun dayDiff(ms: Long): Int {
 /** Ro'yxat guruhi: Bugun / Kecha / Avvalroq. */
 fun dayGroup(ms: Long): String = when (dayDiff(ms)) {
     0 -> "Bugun"
-    1 -> "Kecha"
+    1 -> "Keça"
     else -> "Avvalroq"
 }
 
@@ -61,7 +61,7 @@ fun shortDate(ms: Long): String {
     val c = cal(ms)
     return when (dayDiff(ms)) {
         0 -> "%02d:%02d".format(c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE))
-        1 -> "kecha"
+        1 -> "keça"
         else -> "${c.get(java.util.Calendar.DAY_OF_MONTH)} ${MONTHS[c.get(java.util.Calendar.MONTH)]}"
     }
 }

@@ -161,11 +161,11 @@ internal fun deviceInfo(engineVersion: String?): String = buildString {
     appendLine("Android ${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})")
     appendLine("Qurilma: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
     appendLine("Arxitektura: ${android.os.Build.SUPPORTED_ABIS.firstOrNull() ?: "?"}")
-    append("yt-dlp: ${engineVersion ?: "noma'lum"}")
+    append("yt-dlp: ${engineVersion ?: "nomaʼlum"}")
 }
 
 internal fun copyErrorLog(context: android.content.Context, engineVersion: String?) {
-    val log = uz.vohid.vport.download.ErrorLog.read().ifBlank { "Xatolar yo'q" }
+    val log = uz.vohid.vport.download.ErrorLog.read().ifBlank { "Xatolar yöq" }
     context.getSystemService(android.content.ClipboardManager::class.java)
         .setPrimaryClip(android.content.ClipData.newPlainText("V-Port jurnal", deviceInfo(engineVersion) + "\n\n" + log))
 }
@@ -205,9 +205,9 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
                         .setPrimaryClip(android.content.ClipData.newPlainText("V-Port versiya", deviceInfo(engine.version)))
                     android.widget.Toast.makeText(context, "Nusxalandi", android.widget.Toast.LENGTH_SHORT).show()
                     showVersion = false
-                }) { Text("Nusxalash") }
+                }) { Text("Nusxalaş") }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text("Yopish") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { showVersion = false }) { Text("Yopiş") } },
         )
     }
     SettingsPage(title = "Ilova haqida", onBack = onBack) {
@@ -230,7 +230,7 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
             )
             Text("V-Port", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
             Text(
-                "Video va musiqa yuklovchi",
+                "Video va musiqa yuklovçi",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -269,34 +269,34 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
                     StatTile(musicCount, "musiqa yuklangan", Modifier.weight(1f))
                 }
             }
-            Caption("Yuklashlar tarixidagi tugagan fayllar. Tarixdan olib tashlangani hisoblanmaydi.")
+            Caption("Yuklaşlar tarixidagi tugagan fayllar. Tarixdan olib taşlangani hisoblanmaydi.")
         }
 
         SectionLabel("Yordam")
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Build,
-                title = "Muammolarni tekshirish",
-                subtitle = "Ruxsatlar, internet, xotira, xato jurnali, qo'llanma",
+                title = "Muammolarni tekşiriş",
+                subtitle = "Ruxsatlar, internet, xotira, xato jurnali, qöllanma",
                 onClick = onOpenDiagnostics,
             )
         }
 
-        SectionLabel("Yangilanishlar")
+        SectionLabel("Yangilanişlar")
         SettingsCard {
             val check by vm.updateCheck.collectAsStateWithLifecycle()
             ActionRow(
                 icon = Icons.Rounded.Notifications,
                 title = "Yangiliklar",
-                subtitle = if (hasNews) "Yangi xabar bor" else "Ilovada nimalar o'zgardi",
+                subtitle = if (hasNews) "Yangi xabar bor" else "Ilovada nimalar özgardi",
                 onClick = { showNews = true },
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Refresh,
-                title = "Yangilanishni tekshirish",
+                title = "Yangilanişni tekşiriş",
                 subtitle = when {
-                    check.checking -> "Tekshirilmoqda…"
+                    check.checking -> "Tekşirilmoqda…"
                     check.message != null -> check.message
                     else -> "Hozirgi versiya: ${BuildConfig.VERSION_NAME}"
                 },
@@ -311,47 +311,47 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
             SwitchRow(
                 icon = Icons.Rounded.Notifications,
                 title = "Yangi versiya haqida xabar",
-                subtitle = "Reliz chiqqanda bosh sahifada bildiriladi",
+                subtitle = "Reliz çiqqanda boş sahifada bildiriladi",
                 checked = settings.updateCheck,
                 onChange = vm::setUpdateCheck,
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.History,
-                title = "O'zgarishlar va versiyalar",
+                title = "Özgarişlar va versiyalar",
                 subtitle = "Har bir versiyada nima yangilangani",
                 onClick = { openUrl(context, "$REPO_URL/releases") },
                 trailing = { OpenInNewIcon() },
             )
         }
 
-        SectionLabel("Aloqa va qo'llab-quvvatlash")
+        SectionLabel("Aloqa va qöllab-quvvatlaş")
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Campaign,
                 title = "Telegram kanal",
-                subtitle = "Yangiliklar va yangilanishlar e'loni",
+                subtitle = "Yangiliklar va yangilanişlar eʼloni",
                 onClick = { openExternal(context, "https://t.me/Vohidbrend") },
                 trailing = null,
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Star,
-                title = "GitHub'da yulduzcha qo'yish",
-                subtitle = "Loyiha ko'proq odamga ko'rinishiga yordam beradi",
+                title = "GitHubʼda yulduzça qöyiş",
+                subtitle = "Loyiha köproq odamga körinişiga yordam beradi",
                 onClick = { openExternal(context, REPO_URL) },
                 trailing = null,
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Share,
-                title = "Ilovani ulashish",
-                subtitle = "Do'stlaringizga havolani yuboring",
+                title = "Ilovani ulaşiş",
+                subtitle = "Döstlaringizga havolani yuboring",
                 onClick = {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND)
                         .setType("text/plain")
-                        .putExtra(android.content.Intent.EXTRA_TEXT, "V-Port: video va musiqa yuklovchi\n$REPO_URL/releases/latest")
-                    runCatching { context.startActivity(android.content.Intent.createChooser(send, "Ulashish")) }
+                        .putExtra(android.content.Intent.EXTRA_TEXT, "V-Port: video va musiqa yuklovçi\n$REPO_URL/releases/latest")
+                    runCatching { context.startActivity(android.content.Intent.createChooser(send, "Ulaşiş")) }
                 },
                 trailing = null,
             )
@@ -366,22 +366,22 @@ fun AboutScreen(vm: SettingsViewModel, onOpenLicenses: () -> Unit, onOpenDiagnos
                 )
             }
         }
-        Caption("Ilova bepul va reklamasiz. Yordam ixtiyoriy: ulashish va yulduzcha ham katta hissa.")
+        Caption("Ilova bepul va reklamasiz. Yordam ixtiyoriy: ulaşiş va yulduzça ham katta hissa.")
 
         SectionLabel("Muallif va litsenziyalar")
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Info,
                 title = "Vohid",
-                subtitle = "Backend va Android dasturchi · GitHub",
+                subtitle = "Backend va Android dasturçi · GitHub",
                 onClick = { openExternal(context, "https://github.com/mmVohid") },
                 trailing = { OpenInNewIcon() },
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.Code,
-                title = "Ochiq manba litsenziyalari",
-                subtitle = "yt-dlp, FFmpeg, Media3 va boshqa kutubxonalar",
+                title = "Oçiq manba litsenziyalari",
+                subtitle = "yt-dlp, FFmpeg, Media3 va boşqa kutubxonalar",
                 onClick = onOpenLicenses,
             )
         }
@@ -418,7 +418,7 @@ fun LicensesScreen(onBack: () -> Unit) {
                 )
             }
         }
-        Caption("V-Port shu loyihalar asosida ishlaydi. To'liq litsenziya matnlari har bir loyihaning sahifasida.")
+        Caption("V-Port şu loyihalar asosida işlaydi. Töliq litsenziya matnlari har bir loyihaning sahifasida.")
     }
 }
 
@@ -445,27 +445,27 @@ internal fun openUrl(context: android.content.Context, url: String) {
 // ======================= Umumiy qismlar =======================
 
 internal val GUIDE = listOf(
-    "1. Yuklash" to "Havolani nusxalang va «Joylash» ni bosing, so'ng «Videoni yuklash». " +
-        "Yoki boshqa ilovada «Ulashish» → «V-Port».",
-    "2. Tezkor yuklash" to "Ulashishda «Tezkor yuklash» ni tanlasangiz, ilova ochilmasdan fonda yuklanadi: video bo'lsa MP4, rasm post bo'lsa barcha rasmlar. «Tezkor musiqa yuklash» MP3 yuklaydi. «Ilovani ochish» havolani ilovaga qo'yadi.",
-    "3. Yuklashlar" to "Pastdagi yuklashlar ikonkasi ro'yxatni ochadi. Bir vaqtda 2 ta video yuklanadi, qolganlari " +
-        "navbatda kutadi. Tugaganini chapga surib o'chirasiz.",
-    "4. Video ochilmasa" to "Instagram kabi saytlar uchun Maxfiylik → Cookies bo'limida saytga kiring.",
-    "5. Xato chiqsa" to "Yuklovchi bo'limida yt-dlp'ni yangilang. Hal bo'lmasa, xatodagi «Nusxalash» ni bosib yuboring.",
+    "1. Yuklaş" to "Havolani nusxalang va «Joylaş» ni bosing, söng «Videoni yuklaş». " +
+        "Yoki boşqa ilovada «Ulaşiş» → «V-Port».",
+    "2. Tezkor yuklaş" to "Ulaşişda «Tezkor yuklaş» ni tanlasangiz, ilova oçilmasdan fonda yuklanadi: video bölsa MP4, rasm post bölsa barça rasmlar. «Tezkor musiqa yuklaş» MP3 yuklaydi. «Ilovani oçiş» havolani ilovaga qöyadi.",
+    "3. Yuklaşlar" to "Pastdagi yuklaşlar ikonkasi röyxatni oçadi. Bir vaqtda 2 ta video yuklanadi, qolganlari " +
+        "navbatda kutadi. Tugaganini çapga surib öçirasiz.",
+    "4. Video oçilmasa" to "Instagram kabi saytlar uçun Maxfiylik → Cookies bölimida saytga kiring.",
+    "5. Xato çiqsa" to "Yuklovçi bölimida yt-dlpʼni yangilang. Hal bölmasa, xatodagi «Nusxalaş» ni bosib yuboring.",
 )
 
 @Composable
 fun GuideScreen(onBack: () -> Unit) {
-    SettingsPage(title = "Foydalanish qo'llanmasi", onBack = onBack) {
-        SectionLabel("Tez boshlash")
+    SettingsPage(title = "Foydalaniş qöllanmasi", onBack = onBack) {
+        SectionLabel("Tez boşlaş")
         SettingsCard {
             Row(
                 Modifier.fillMaxWidth().padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 QuickStep(1, Icons.Rounded.ContentCopy, "Havolani nusxalang")
-                QuickStep(2, Icons.Rounded.Link, "«Joylash» ni bosing")
-                QuickStep(3, Icons.Rounded.CloudDownload, "Yuklashni kuzating")
+                QuickStep(2, Icons.Rounded.Link, "«Joylaş» ni bosing")
+                QuickStep(3, Icons.Rounded.CloudDownload, "Yuklaşni kuzating")
             }
         }
         SectionLabel("Batafsil")
@@ -488,7 +488,7 @@ internal fun openExternal(context: android.content.Context, url: String) {
     val i = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
     runCatching { context.startActivity(i) }
-        .onFailure { android.widget.Toast.makeText(context, "Ochib bo'lmadi", android.widget.Toast.LENGTH_SHORT).show() }
+        .onFailure { android.widget.Toast.makeText(context, "Oçib bölmadi", android.widget.Toast.LENGTH_SHORT).show() }
 }
 
 /** GitHub Sponsors sahifasi tayyor bo'lgach shu yerga havola yoziladi (masalan, https://github.com/sponsors/<login>); bo'sh bo'lsa, tugma ko'rinmaydi. */
@@ -548,9 +548,9 @@ internal fun UpdateCard(
                 Text("Yuklanmoqda… ${(state.progress * 100).toInt()}%", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
             }
             is uz.vohid.vport.update.ApkInstaller.State.Ready -> {
-                FilledTonalButton(onClick = { onInstall(state.file) }, modifier = Modifier.fillMaxWidth()) { Text("O'rnatish") }
+                FilledTonalButton(onClick = { onInstall(state.file) }, modifier = Modifier.fillMaxWidth()) { Text("Örnatiş") }
                 Text(
-                    "Agar so'ralsa, «Noma'lum manbalardan o'rnatish» ruxsatini bering va ortga qaytib, yana «O'rnatish» ni bosing",
+                    "Agar söralsa, «Nomaʼlum manbalardan örnatiş» ruxsatini bering va ortga qaytib, yana «Örnatiş» ni bosing",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                 )
@@ -558,12 +558,12 @@ internal fun UpdateCard(
             is uz.vohid.vport.update.ApkInstaller.State.Failed -> {
                 Text(state.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(onClick = onRetry) { Text("Qayta urinish") }
-                    androidx.compose.material3.TextButton(onClick = onOpenPage) { Text("Sahifada ochish") }
+                    FilledTonalButton(onClick = onRetry) { Text("Qayta uriniş") }
+                    androidx.compose.material3.TextButton(onClick = onOpenPage) { Text("Sahifada oçiş") }
                 }
             }
             uz.vohid.vport.update.ApkInstaller.State.Idle -> {
-                FilledTonalButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Yuklab olish va o'rnatish") }
+                FilledTonalButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Yuklab oliş va örnatiş") }
                 androidx.compose.material3.TextButton(onClick = onOpenPage) { Text("Nima yangi (GitHub)") }
             }
         }
@@ -571,19 +571,19 @@ internal fun UpdateCard(
 }
 
 internal val FAQ_ITEMS = listOf(
-    "Nega video yuklanmadi?" to "Avval internetni va havola ochiq ekanini tekshiring. Keyin Sozlamalar › Yuklovchi bo'limida yt-dlp'ni yangilang: saytlar tez-tez o'zgaradi. Instagram kabi yoki yosh cheklovi bor videolar uchun Maxfiylik › Cookies orqali saytga kiring. Hal bo'lmasa, Sozlamalar › Muammolarni tekshirish › Xato jurnali orqali yuboring.",
-    "Qaysi sifatni tanlash kerak?" to "«Eng yaxshi» eng yuqori sifatni oladi, lekin fayl katta bo'ladi. Telefon uchun odatda 1080p yetarli. Mobil internetda trafikni tejash uchun 480p yoki 360p tanlang.",
-    "MP3 muqovasi qayerda?" to "Sozlamalar › Musiqa bo'limida «Muqova rasmi» yoqilgan bo'lsa, rasm MP3 fayliga joylanadi. Ilovaning musiqa pleerida u ko'rinadi; ba'zi boshqa pleerlar muqovani ko'rsatmasligi mumkin.",
-    "Yuklangan fayllar qayerda?" to "Videolar Download/V-Port papkasida, musiqa Download/V-Port/Musiqa papkasida. Sozlamalar › Yuklash bo'limida papkani o'zingiz tanlashingiz mumkin.",
-    "Playlistni qayta yuklasam nima bo'ladi?" to "«Yuklanganlarini o'tkazib yuborish» yoqilgan bo'lsa (odatda yoqiq), faqat yangi videolar yuklanadi. Bu inkognito rejimida ishlamaydi.",
-    "Videoning faqat bir qismini qanday yuklayman?" to "Havolani tekshirgach, «Faqat bir qismini yuklash» ni yoqing va boshlanish hamda tugash vaqtini 1:20 ko'rinishida yozing. Kesish joyi bir necha soniyaga farq qilishi mumkin; aniqroq kesish Sozlamalar › Video bo'limida yoqiladi (sekinroq).",
-    "Yuklash fonda to'xtab qoladi" to "Telefon ilovani fonda cheklashi mumkin. Sozlamalar › Muammolarni tekshirish bo'limida «Batareya cheklovisiz ishlash» ni ruxsat bering va bildirishnomalarni yoqing.",
-    "Yuklashlarimni qanday yashiraman?" to "Maxfiylik bo'limida «Inkognito» tarix saqlamaydi, «Yuklashlarni qulflash» esa Yuklashlar sahifasini barmoq izi yoki ekran qulfi bilan yopadi.",
+    "Nega video yuklanmadi?" to "Avval internetni va havola oçiq ekanini tekşiring. Keyin Sozlamalar › Yuklovçi bölimida yt-dlpʼni yangilang: saytlar tez-tez özgaradi. Instagram kabi yoki yoş çeklovi bor videolar uçun Maxfiylik › Cookies orqali saytga kiring. Hal bölmasa, Sozlamalar › Muammolarni tekşiriş › Xato jurnali orqali yuboring.",
+    "Qaysi sifatni tanlaş kerak?" to "«Eng yaxşi» eng yuqori sifatni oladi, lekin fayl katta böladi. Telefon uçun odatda 1080p yetarli. Mobil internetda trafikni tejaş uçun 480p yoki 360p tanlang.",
+    "MP3 muqovasi qayerda?" to "Sozlamalar › Musiqa bölimida «Muqova rasmi» yoqilgan bölsa, rasm MP3 fayliga joylanadi. Ilovaning musiqa pleerida u körinadi; baʼzi boşqa pleerlar muqovani körsatmasligi mumkin.",
+    "Yuklangan fayllar qayerda?" to "Videolar Download/V-Port papkasida, musiqa Download/V-Port/Musiqa papkasida. Sozlamalar › Yuklaş bölimida papkani özingiz tanlaşingiz mumkin.",
+    "Playlistni qayta yuklasam nima böladi?" to "«Yuklanganlarini ötkazib yuboriş» yoqilgan bölsa (odatda yoqiq), faqat yangi videolar yuklanadi. Bu inkognito rejimida işlamaydi.",
+    "Videoning faqat bir qismini qanday yuklayman?" to "Havolani tekşirgaç, «Faqat bir qismini yuklaş» ni yoqing va boşlaniş hamda tugaş vaqtini 1:20 körinişida yozing. Kesiş joyi bir neça soniyaga farq qilişi mumkin; aniqroq kesiş Sozlamalar › Video bölimida yoqiladi (sekinroq).",
+    "Yuklaş fonda töxtab qoladi" to "Telefon ilovani fonda çeklaşi mumkin. Sozlamalar › Muammolarni tekşiriş bölimida «Batareya çeklovisiz işlaş» ni ruxsat bering va bildirişnomalarni yoqing.",
+    "Yuklaşlarimni qanday yaşiraman?" to "Maxfiylik bölimida «Inkognito» tarix saqlamaydi, «Yuklaşlarni qulflaş» esa Yuklaşlar sahifasini barmoq izi yoki ekran qulfi bilan yopadi.",
 )
 
 @Composable
 fun FaqScreen(onBack: () -> Unit) {
-    SettingsPage(title = "Ko'p so'raladigan savollar", onBack = onBack) {
+    SettingsPage(title = "Köp söraladigan savollar", onBack = onBack) {
         FAQ_ITEMS.forEach { (q, a) ->
             var open by remember { mutableStateOf(false) }
             SettingsCard {
@@ -598,7 +598,7 @@ fun FaqScreen(onBack: () -> Unit) {
                         Text(q, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                         Icon(
                             if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                            contentDescription = if (open) "Yopish" else "Ochish",
+                            contentDescription = if (open) "Yopiş" else "Oçiş",
                             tint = MaterialTheme.colorScheme.outline,
                         )
                     }

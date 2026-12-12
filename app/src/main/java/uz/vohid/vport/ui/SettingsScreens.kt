@@ -222,7 +222,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 androidx.compose.material3.BadgedBox(badge = { if (unseen) androidx.compose.material3.Badge() }) {
                     Icon(
                         Icons.Rounded.Help,
-                        contentDescription = "Sozlamalar nima uchun? Tushuntirish",
+                        contentDescription = "Sozlamalar nima uçun? Tuşuntiriş",
                     )
                 }
             }
@@ -232,11 +232,11 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             value = query,
             onValueChange = { query = it },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Sozlamalardan qidirish") },
+            placeholder = { Text("Sozlamalardan qidiriş") },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalash") }
+                    IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalaş") }
                 }
             },
             singleLine = true,
@@ -246,7 +246,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         if (query.isNotBlank()) {
             if (results.isEmpty()) {
                 Text(
-                    text = "Hech narsa topilmadi",
+                    text = "Heç narsa topilmadi",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp),
@@ -280,7 +280,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             uz.vohid.vport.data.NetworkMode.MOBILE -> "Faqat mobil"
         }
         val privacySubtitle = buildString {
-            append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito o'chiq")
+            append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito öçiq")
             CookieStore.count().takeIf { it > 0 }?.let { append(" · akkauntlar ulangan") }
         }
         val changedPages = settings.changedPages()
@@ -289,7 +289,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Download,
-                title = "Yuklash",
+                title = "Yuklaş",
                 subtitle = "Video ${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $networkShort",
                 onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
                 changed = listOf("video", "music", "network", "links").any { it in changedPages },
@@ -297,7 +297,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Palette,
-                title = "Tashqi ko'rinish",
+                title = "Taşqi köriniş",
                 subtitle = buildString {
                     append(settings.themeMode.label)
                     append(" · ").append(settings.accent.label)
@@ -309,8 +309,8 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Bildirishnomalar va xotira",
-                subtitle = "Xabarlar · batareya · kesh",
+                title = "Bildirişnomalar va xotira",
+                subtitle = "Xabarlar · batareya · keş",
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
                 changed = "comfort" in changedPages,
             )
@@ -324,8 +324,8 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Memory,
-                title = "Ilg'or",
-                subtitle = "yt-dlp ${engine.version ?: "versiya noma'lum"} · yuklash tezligi",
+                title = "Ilğor",
+                subtitle = "yt-dlp ${engine.version ?: "versiya nomaʼlum"} · yuklaş tezligi",
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
                 changed = "engine" in changedPages,
             )
@@ -333,7 +333,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryRow(
                 icon = Icons.Rounded.Info,
                 title = "Yordam va haqida",
-                subtitle = "Muammolarni tekshirish · versiya ${BuildConfig.VERSION_NAME}",
+                subtitle = "Muammolarni tekşiriş · versiya ${BuildConfig.VERSION_NAME}",
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )
         }
@@ -342,16 +342,16 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             onClick = { confirmAll = true },
             enabled = changedPages.isNotEmpty(),
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Hamma sozlamalarni standartga qaytarish") }
+        ) { Text("Hamma sozlamalarni standartga qaytariş") }
         if (confirmAll) {
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { confirmAll = false },
                 title = { Text("Hammasi standartga qaytarilsinmi?") },
-                text = { Text("Yuklash, tashqi ko'rinish va yuklovchi sozlamalari boshlang'ich holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.") },
+                text = { Text("Yuklaş, taşqi köriniş va yuklovçi sozlamalari boşlanğiç holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.") },
                 confirmButton = {
-                    TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text("Qaytarish") }
+                    TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text("Qaytariş") }
                 },
-                dismissButton = { TextButton(onClick = { confirmAll = false }) { Text("Bekor qilish") } },
+                dismissButton = { TextButton(onClick = { confirmAll = false }) { Text("Bekor qiliş") } },
             )
         }
         }

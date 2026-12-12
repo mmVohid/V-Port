@@ -45,7 +45,7 @@ class VPortApp : Application() {
                 FFmpeg.getInstance().init(this@VPortApp)
                 engineReady.complete(Unit)
             } catch (e: Throwable) {
-                runCatching { uz.vohid.vport.download.ErrorLog.add("yt-dlp dvigateli ishga tushmadi", uz.vohid.vport.download.errorReport(e)) }
+                runCatching { uz.vohid.vport.download.ErrorLog.add("yt-dlp dvigateli işga tuşmadi", uz.vohid.vport.download.errorReport(e)) }
                 engineReady.completeExceptionally(e)
                 return@launch
             }
@@ -57,12 +57,12 @@ class VPortApp : Application() {
     private fun createChannels() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_PROGRESS, "Yuklash jarayoni", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL_PROGRESS, "Yuklaş jarayoni", NotificationManager.IMPORTANCE_LOW)
         )
         // Eski "done" kanali (oddiy muhimlik) o'chiriladi: yangisi ekranda banner bo'lib chiqadi (SMS kabi)
         nm.deleteNotificationChannel("done")
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_DONE, "Yuklash natijasi", NotificationManager.IMPORTANCE_HIGH)
+            NotificationChannel(CHANNEL_DONE, "Yuklaş natijasi", NotificationManager.IMPORTANCE_HIGH)
         )
         uz.vohid.vport.quick.QuickNotifications.createChannels(nm)
     }

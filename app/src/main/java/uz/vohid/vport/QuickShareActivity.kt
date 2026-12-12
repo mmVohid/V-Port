@@ -41,14 +41,14 @@ private fun ComponentActivity.handleQuickShare(format: MediaFormat?) {
             DownloadManager.isDuplicate(url, format)
         }
         if (seen) {
-            Toast.makeText(this, "Allaqachon yuklangan. Qayta yuklash uchun ilovani oching", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Allaqaçon yuklangan. Qayta yuklaş uçun ilovani oçing", Toast.LENGTH_LONG).show()
             finish()
             return
         }
         DownloadManager.quickDownload(url, format ?: MediaFormat.MP4, auto = format == null)
         Toast.makeText(
             this,
-            if (format == MediaFormat.MP3) "Musiqa yuklash boshlandi" else "Yuklash boshlandi",
+            if (format == MediaFormat.MP3) "Musiqa yuklaş boşlandi" else "Yuklaş boşlandi",
             Toast.LENGTH_SHORT,
         ).show()
     }

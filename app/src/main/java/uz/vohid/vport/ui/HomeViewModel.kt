@@ -257,7 +257,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         fresh.forEach { DownloadManager.quickDownload(it, format) }
         _ui.update { it.copy(format = settingsFormat) }
         _events.trySend(
-            if (fresh.isEmpty()) "Bu havolalar allaqachon yuklanmoqda" else "${fresh.size} ta havola navbatga qo'shildi",
+            if (fresh.isEmpty()) "Bu havolalar allaqaçon yuklanmoqda" else "${fresh.size} ta havola navbatga qöşildi",
         )
     }
 

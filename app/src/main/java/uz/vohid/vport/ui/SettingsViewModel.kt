@@ -137,14 +137,14 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             }
             val current = uz.vohid.vport.BuildConfig.VERSION_NAME
             val message = when {
-                latest == null -> "Tekshirib bo'lmadi. Internetni tekshiring"
+                latest == null -> "Tekşirib bölmadi. Internetni tekşiring"
                 else -> {
                     when {
                         uz.vohid.vport.update.UpdateChecker.isNewer(latest.version, current) ->
                             "Yangi versiya bor: v${latest.version}"
                         uz.vohid.vport.update.UpdateChecker.parseVersion(current) == null ->
                             "Sinov versiyasi. Oxirgi reliz: v${latest.version}"
-                        else -> "Eng so'nggi versiya o'rnatilgan"
+                        else -> "Eng sönggi versiya örnatilgan"
                     }
                 }
             }
@@ -202,7 +202,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun clearCache() {
         if (_cache.value.busy) return
         if (DownloadManager.items.value.any { it.isActive }) {
-            _cache.update { it.copy(message = "Yuklash davom etayotganda keshni tozalab bo'lmaydi") }
+            _cache.update { it.copy(message = "Yuklaş davom etayotganda keşni tozalab bölmaydi") }
             return
         }
         _cache.update { it.copy(busy = true, message = null) }
@@ -232,7 +232,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                     YoutubeDL.getInstance().version(getApplication())
                 }.getOrNull()
             }
-            _engine.update { it.copy(version = v ?: "noma'lum") }
+            _engine.update { it.copy(version = v ?: "nomaʼlum") }
         }
     }
 

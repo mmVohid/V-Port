@@ -32,16 +32,16 @@ fun describeTree(tree: android.net.Uri): String {
         ?: return tree.toString()
     val volume = docId.substringBefore(':')
     val path = docId.substringAfter(':', "")
-    val root = if (volume == "primary") "Ichki xotira" else "SD karta"
+    val root = if (volume == "primary") "Içki xotira" else "SD karta"
     return if (path.isEmpty()) root else "$root/$path"
 }
 
 /** Xatodan keyin foydalanuvchiga taklif qilinadigan harakat (tugma sifatida ko'rsatiladi). */
 enum class ErrorAction(val label: String) {
     NONE(""),
-    OPEN_COOKIES("Cookies'ni ochish"),
-    UPDATE_ENGINE("Yuklovchini yangilash"),
-    BEST_QUALITY("Eng yaxshi sifatda urinish"),
+    OPEN_COOKIES("Cookiesʼni oçiş"),
+    UPDATE_ENGINE("Yuklovçini yangilaş"),
+    BEST_QUALITY("Eng yaxşi sifatda uriniş"),
 }
 
 private class ErrorKind(val text: String, val action: ErrorAction = ErrorAction.NONE)
@@ -53,35 +53,35 @@ private fun classify(msg: String): ErrorKind? {
     val low = msg.lowercase()
     return when {
         isLoginError(msg) ->
-            ErrorKind("Bu post yopiq yoki sayt uni loginsiz bermadi. Ochiq postlar akkauntsiz yuklanadi; yopiq postlar uchun Sozlamalar → Maxfiylik → Cookies bo'limi ixtiyoriy", ErrorAction.OPEN_COOKIES)
-        "unsupported url" in low -> ErrorKind("Bu havola qo'llab-quvvatlanmaydi")
-        isNetworkText(low) -> ErrorKind("Internet aloqasini tekshiring")
-        "no space left" in low -> ErrorKind("Telefon xotirasi to'ldi. Joy bo'shatib qayta urinib ko'ring")
+            ErrorKind("Bu post yopiq yoki sayt uni loginsiz bermadi. Oçiq postlar akkauntsiz yuklanadi; yopiq postlar uçun Sozlamalar → Maxfiylik → Cookies bölimi ixtiyoriy", ErrorAction.OPEN_COOKIES)
+        "unsupported url" in low -> ErrorKind("Bu havola qöllab-quvvatlanmaydi")
+        isNetworkText(low) -> ErrorKind("Internet aloqasini tekşiring")
+        "no space left" in low -> ErrorKind("Telefon xotirasi töldi. Joy böşatib qayta urinib köring")
         "private video" in low || "this video is private" in low -> ErrorKind("Bu video yopiq (maxfiy)")
         "confirm your age" in low || "age-restricted" in low || "age restricted" in low ->
-            ErrorKind("Video yoshga cheklangan. Cookies orqali akkauntga kiring", ErrorAction.OPEN_COOKIES)
+            ErrorKind("Video yoşga çeklangan. Cookies orqali akkauntga kiring", ErrorAction.OPEN_COOKIES)
         "sign in to confirm" in low ->
-            ErrorKind("Sayt tasdiqlashni talab qilmoqda. Cookies'ni yoqing yoki yuklovchini yangilang", ErrorAction.OPEN_COOKIES)
+            ErrorKind("Sayt tasdiqlaşni talab qilmoqda. Cookiesʼni yoqing yoki yuklovçini yangilang", ErrorAction.OPEN_COOKIES)
         "not available in your country" in low || "geo" in low && "restrict" in low || "blocked it in your country" in low ->
-            ErrorKind("Bu video sizning mintaqangizda ko'rish uchun yopilgan")
+            ErrorKind("Bu video sizning mintaqangizda köriş uçun yopilgan")
         "members-only" in low || "members only" in low || "join this channel" in low ->
-            ErrorKind("Bu video faqat kanal a'zolari uchun")
-        DRM_WORD.containsMatchIn(low) -> ErrorKind("Video DRM bilan himoyalangan, uni yuklab bo'lmaydi")
+            ErrorKind("Bu video faqat kanal aʼzolari uçun")
+        DRM_WORD.containsMatchIn(low) -> ErrorKind("Video DRM bilan himoyalangan, uni yuklab bölmaydi")
         "requires payment" in low || "payment required" in low || "rent or buy" in low ->
             ErrorKind("Bu video pullik: avval sotib oling yoki ijaraga oling")
         "has been removed" in low || "been deleted" in low || "no longer available" in low || "video unavailable" in low ->
-            ErrorKind("Video o'chirilgan yoki mavjud emas")
+            ErrorKind("Video öçirilgan yoki mavjud emas")
         "copyright" in low -> ErrorKind("Mualliflik huquqi sababli video bloklangan")
-        "premieres in" in low || "this live event will begin" in low -> ErrorKind("Bu video hali boshlanmagan (premyera)")
-        "is live" in low || "live stream" in low -> ErrorKind("Jonli efirni yuklab bo'lmaydi")
+        "premieres in" in low || "this live event will begin" in low -> ErrorKind("Bu video hali boşlanmagan (premyera)")
+        "is live" in low || "live stream" in low -> ErrorKind("Jonli efirni yuklab bölmaydi")
         "http error 429" in low || "too many requests" in low ->
-            ErrorKind("Server ko'p so'rovdan to'xtatdi. Birozdan keyin qayta urinib ko'ring")
-        "http error 404" in low -> ErrorKind("Video topilmadi (404). Havolani tekshiring")
-        "http error 403" in low -> ErrorKind("Server ruxsat bermadi (403). Yuklovchini yangilab ko'ring", ErrorAction.UPDATE_ENGINE)
+            ErrorKind("Server köp sörovdan töxtatdi. Birozdan keyin qayta urinib köring")
+        "http error 404" in low -> ErrorKind("Video topilmadi (404). Havolani tekşiring")
+        "http error 403" in low -> ErrorKind("Server ruxsat bermadi (403). Yuklovçini yangilab köring", ErrorAction.UPDATE_ENGINE)
         "unable to extract" in low || "nsig extraction failed" in low || "signature extraction failed" in low ->
-            ErrorKind("Sayt o'zgargan bo'lishi mumkin. Yuklovchini yangilab ko'ring", ErrorAction.UPDATE_ENGINE)
+            ErrorKind("Sayt özgargan bölişi mumkin. Yuklovçini yangilab köring", ErrorAction.UPDATE_ENGINE)
         "requested format is not available" in low ->
-            ErrorKind("Tanlangan sifat mavjud emas. Boshqa sifatni tanlang", ErrorAction.BEST_QUALITY)
+            ErrorKind("Tanlangan sifat mavjud emas. Boşqa sifatni tanlang", ErrorAction.BEST_QUALITY)
         "not available" in low || "unavailable" in low -> ErrorKind("Video mavjud emas")
         else -> null
     }
@@ -99,7 +99,7 @@ fun friendlyError(e: Throwable): String {
         ?.trim()
         ?.take(140)
         ?.ifBlank { null }
-        ?: if (msg.isBlank()) "Yuklab bo'lmadi (${e.javaClass.simpleName})" else "Yuklab bo'lmadi"
+        ?: if (msg.isBlank()) "Yuklab bölmadi (${e.javaClass.simpleName})" else "Yuklab bölmadi"
 }
 
 /** Saqlangan texnik xato matniga qarab, xato yonida ko'rsatiladigan harakat. */

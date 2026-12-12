@@ -179,9 +179,9 @@ object CookieStore {
                 val n = input.read(chunk)
                 if (n < 0) break
                 buf.write(chunk, 0, n)
-                if (buf.size() > CookieParser.MAX_BYTES) return "Fayl juda katta (2 MB dan oshmasin)"
+                if (buf.size() > CookieParser.MAX_BYTES) return "Fayl juda katta (2 MB dan oşmasin)"
             }
-        } ?: return "Faylni ochib bo'lmadi"
+        } ?: return "Faylni oçib bölmadi"
         val parsed = CookieParser.parse(String(buf.toByteArray(), Charsets.UTF_8))
         if (parsed.cookies.isEmpty()) {
             "Faylda cookie topilmadi. Netscape formatidagi cookies.txt kerak"
@@ -191,13 +191,13 @@ object CookieStore {
             file().writeText("# Netscape HTTP Cookie File\n" + all.values.joinToString("\n") + "\n")
             val sites = parsed.cookies.keys.map { it.substringBefore('|') }.distinct().size
             buildString {
-                append("${parsed.cookies.size} ta cookie qo'shildi ($sites ta sayt)")
-                if (parsed.expired > 0) append(" · ${parsed.expired} tasi muddati o'tgan")
-                if (parsed.skipped > 0) append(" · ${parsed.skipped} qator o'qilmadi")
+                append("${parsed.cookies.size} ta cookie qöşildi ($sites ta sayt)")
+                if (parsed.expired > 0) append(" · ${parsed.expired} tasi muddati ötgan")
+                if (parsed.skipped > 0) append(" · ${parsed.skipped} qator öqilmadi")
             }
         }
     } catch (e: Exception) {
-        "O'qishda xato: ${e.message.orEmpty().take(80)}"
+        "Öqişda xato: ${e.message.orEmpty().take(80)}"
     }
     }
 

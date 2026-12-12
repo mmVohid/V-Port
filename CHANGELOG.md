@@ -1,88 +1,93 @@
-# O'zgarishlar tarixi
+# Özgarişlar tarixi
 
-Barcha muhim o'zgarishlar shu faylda. Ilovaning o'zida ham «Yangiliklar» oynasida ko'rinadi.
+Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynasida körinadi.
 
 ## Kelgusi versiya
 
-### Rasm yuklash
+### Yangi özbek alifbosi
 
-- **Rasm va karusel postlari.** TikTok photo, Instagram, Pinterest va boshqa saytlardagi rasmlarni asl sifatida galereyadagi V-Port albomiga saqlang. Kerakli rasmlarni belgilab olish mumkin
-- **TikTok musiqasi.** Rasm postidagi musiqani ham (MP3) yuklash mumkin
-- **Yangi tugma.** Pastdagi panelda «Rasm» tugmasi paydo bo'ldi: yuklangan rasmlar alohida sahifada
-- **Tezkor yuklash avtomatik.** Ulashish menyusidagi «Tezkor yuklash» havola videomi yoki rasm postmi, o'zi aniqlaydi: video MP4 bo'ladi, rasmlar galereyaga tushadi
-- **Yuklashlar ro'yxati toza va ixcham.** Karta ramkasiz, butun karta bosiladi (Ochish/Ko'rish tugmasi olib tashlandi), amallar ⋮ menyusida. Yashil belgilar yo'q, sarlavha `@muallif`, ostida qisqa ma'lumot. Rasm postida fayllar soni ko'rinadi, papka yo'li «Tafsilotlar»da
-- **Sana bo'yicha guruhlash.** Bugun / Kecha / Avvalroq. Saralash va «Tugaganlarni tozalash» bitta ⋮ menyuga ko'chdi
-- **Xato kartasi ixcham.** Havola o'rniga sayt nomi, «Qayta» tugmasi va ⋮ menyusi
-- **Takror yuklashdan ogohlantirish.** Rasm postlari uchun ham; tezkor yuklashda avval yuklangan havola takrorlanmaydi
-- **Sozlamalar soddalashdi.** 11 bo'lim o'rniga 6 ta: Yuklash, Tashqi ko'rinish, Bildirishnomalar va xotira, Maxfiylik va qulf, Ilg'or, Yordam va haqida. Pleer sahifasi olib tashlandi (pleerning o'zida bor), texnik sozlamalar «Ilg'or»ga, ortiqcha bildirishnoma sozlamalari bitta «Qo'shimcha»ga yig'ildi
-- **Shaffofroq maxfiylik.** Cookies ixtiyoriy ekani va nima olinishi aniq yozildi
-- **Dvigatelni tekshirish.** Sozlamalar → Muammolarni tekshirish bo'limida rasm dvigateli ishlayaptimi yo'qmi ko'rinadi
+- **Ilova matnlari yangi alifboda.** Ö, Ğ, Ş, Ç harflari va tutuq belgisi (ʼ) ishlatiladi. Qidiruv ham eski, ham yangi yozuvda ishlaydi: «bölim», «bo'lim» va «bolim» bir xil topiladi
+- **Eski xato matnlari.** Oldin saqlangan xato xabarlari eski yozuvda qolishi mumkin
+
+### Rasm yuklaş
+
+- **Rasm va karusel postlari.** TikTok photo, Instagram, Pinterest va boşqa saytlardagi rasmlarni asl sifatida galereyadagi V-Port albomiga saqlang. Kerakli rasmlarni belgilab oliş mumkin
+- **TikTok musiqasi.** Rasm postidagi musiqani ham (MP3) yuklaş mumkin
+- **Yangi tugma.** Pastdagi panelda «Rasm» tugmasi paydo böldi: yuklangan rasmlar alohida sahifada
+- **Tezkor yuklaş avtomatik.** Ulaşiş menyusidagi «Tezkor yuklaş» havola videomi yoki rasm postmi, özi aniqlaydi: video MP4 böladi, rasmlar galereyaga tuşadi
+- **Yuklaşlar röyxati toza va ixçam.** Karta ramkasiz, butun karta bosiladi (Oçiş/Köriş tugmasi olib taşlandi), amallar ⋮ menyusida. Yaşil belgilar yöq, sarlavha `@muallif`, ostida qisqa maʼlumot. Rasm postida fayllar soni körinadi, papka yöli «Tafsilotlar»da
+- **Sana böyiça guruhlaş.** Bugun / Keça / Avvalroq. Saralaş va «Tugaganlarni tozalaş» bitta ⋮ menyuga köçdi
+- **Xato kartasi ixçam.** Havola örniga sayt nomi, «Qayta» tugmasi va ⋮ menyusi
+- **Takror yuklaşdan ogohlantiriş.** Rasm postlari uçun ham; tezkor yuklaşda avval yuklangan havola takrorlanmaydi
+- **Sozlamalar soddalaşdi.** 11 bölim örniga 6 ta: Yuklaş, Taşqi köriniş, Bildirişnomalar va xotira, Maxfiylik va qulf, Ilğor, Yordam va haqida. Pleer sahifasi olib taşlandi (pleerning özida bor), texnik sozlamalar «Ilğor»ga, ortiqça bildirişnoma sozlamalari bitta «Qöşimça»ga yiğildi
+- **Şaffofroq maxfiylik.** Cookies ixtiyoriy ekani va nima olinişi aniq yozildi
+- **Dvigatelni tekşiriş.** Sozlamalar → Muammolarni tekşiriş bölimida rasm dvigateli işlayaptimi yöqmi körinadi
 
 ## Versiya 1.3.0 (8-dekabr 2026)
 
 ### Sozlamalar
 
-- **Tartibga solingan ro'yxat.** Sozlamalar mavzular bo'yicha guruhlandi: Yuklash, Ilova, Xavfsizlik, Qo'shimcha, Yordam
-- **Kamroq bosish.** Video, Musiqa, Tarmoq va tezlik, Havolalar sahifalari asosiy ro'yxatdan to'g'ridan-to'g'ri ochiladi
-- **Aniqroq nomlar.** «Qulaylik va xotira» endi «Bildirishnomalar va xotira», «Maxfiylik» esa «Maxfiylik va qulf»; qidiruv va yordam matnlari yangilandi
+- **Tartibga solingan röyxat.** Sozlamalar mavzular böyiça guruhlandi: Yuklaş, Ilova, Xavfsizlik, Qöşimça, Yordam
+- **Kamroq bosiş.** Video, Musiqa, Tarmoq va tezlik, Havolalar sahifalari asosiy röyxatdan töğridan-töğri oçiladi
+- **Aniqroq nomlar.** «Qulaylik va xotira» endi «Bildirişnomalar va xotira», «Maxfiylik» esa «Maxfiylik va qulf»; qidiruv va yordam matnlari yangilandi
 
 ## Versiya 1.2.0 (29-noyabr 2026)
 
-Birinchi rasmiy reliz. Ilova nomi **V-Port**.
+Birinçi rasmiy reliz. Ilova nomi **V-Port**.
 
-### Yuklash
+### Yuklaş
 
-- **Asosiy imkoniyatlar.** Havola orqali video yuklash, sifat tanlash, playlistlar, fon rejimida yuklash va uzilgan yuklashni davom ettirish
-- **Videoning bir qismini yuklash.** Havolani tekshirgach, boshlanish va tugash vaqtini yozing: faqat kerakli lavha tez yuklanadi (kesish joyi bir necha soniyaga farq qilishi mumkin)
-- **MP3: faqat ovoz.** Ulashish menyusidagi «Tezkor musiqa yuklash» orqali faqat ovozni MP3 qilib yuklang. Musiqalar alohida sahifada ko'rinadi.
-- **Playlistdan tanlab yuklash.** Playlistdagi kerakli videolarni belgilab, faqat shularni yuklang.
-- **Playlist: faqat yangilari.** Playlistni qayta qo'ysangiz, avval yuklangan videolar o'tkazib yuboriladi. Sozlamalar → Yuklash bo'limida boshqariladi.
-- **Ko'p havolani birdan joylash.** Bir nechta havola qo'yilsa, ro'yxat chiqadi. Rejimni Sozlamalar → Yuklash bo'limidan tanlang.
-- **Navbatni boshqarish.** Kutayotgan yuklashlarni sudrab tartiblang yoki «Birinchi» tugmasi bilan oldinga olib chiqing.
-- **Yuklashni pauza qilish.** Yuklanayotgan faylni «Pauza» bilan to'xtating va keyin «Davom ettirish» bosing: yarim fayl saqlanadi, noldan boshlanmaydi
-- **Yuklash tezligi.** Parcha oqimlarini 4, 8 yoki 16 qilib tanlang. Bir vaqtda 1–3 ta yuklash va tezlik chegarasi ham bor.
-- **Toza havolalar.** Havoladagi kuzatuv qismlari olib tashlanadi, bir xil video qayta yuklanmaydi.
-- **O'z fayl nomi shabloni.** Yuklash sozlamalarida {uploader} - {title} kabi shablon yozing: oldindan ko'rish va tez qo'shish tugmalari bor
-- **yt-dlp kanallari va qaytish.** Barqaror, Nightly yoki Master kanalini tanlang. Yangi versiya buzsa, oldingi versiyaga qaytish mumkin
-- **cookies.txt import.** Kirish talab qiladigan saytlar uchun brauzerdan saqlangan cookies.txt faylini qo'shing
-- **Yangi ulashish variantlari.** Ulashish menyusida «Tezkor video yuklash», «Tezkor musiqa yuklash» va «Ilovani ochish» chiqadi.
+- **Asosiy imkoniyatlar.** Havola orqali video yuklaş, sifat tanlaş, playlistlar, fon rejimida yuklaş va uzilgan yuklaşni davom ettiriş
+- **Videoning bir qismini yuklaş.** Havolani tekşirgaç, boşlaniş va tugaş vaqtini yozing: faqat kerakli lavha tez yuklanadi (kesiş joyi bir neça soniyaga farq qilişi mumkin)
+- **MP3: faqat ovoz.** Ulaşiş menyusidagi «Tezkor musiqa yuklaş» orqali faqat ovozni MP3 qilib yuklang. Musiqalar alohida sahifada körinadi.
+- **Playlistdan tanlab yuklaş.** Playlistdagi kerakli videolarni belgilab, faqat şularni yuklang.
+- **Playlist: faqat yangilari.** Playlistni qayta qöysangiz, avval yuklangan videolar ötkazib yuboriladi. Sozlamalar → Yuklaş bölimida boşqariladi.
+- **Köp havolani birdan joylaş.** Bir neçta havola qöyilsa, röyxat çiqadi. Rejimni Sozlamalar → Yuklaş bölimidan tanlang.
+- **Navbatni boşqariş.** Kutayotgan yuklaşlarni sudrab tartiblang yoki «Birinçi» tugmasi bilan oldinga olib çiqing.
+- **Yuklaşni pauza qiliş.** Yuklanayotgan faylni «Pauza» bilan töxtating va keyin «Davom ettiriş» bosing: yarim fayl saqlanadi, noldan boşlanmaydi
+- **Yuklaş tezligi.** Parça oqimlarini 4, 8 yoki 16 qilib tanlang. Bir vaqtda 1–3 ta yuklaş va tezlik çegarasi ham bor.
+- **Toza havolalar.** Havoladagi kuzatuv qismlari olib taşlanadi, bir xil video qayta yuklanmaydi.
+- **Öz fayl nomi şabloni.** Yuklaş sozlamalarida {uploader} - {title} kabi şablon yozing: oldindan köriş va tez qöşiş tugmalari bor
+- **yt-dlp kanallari va qaytiş.** Barqaror, Nightly yoki Master kanalini tanlang. Yangi versiya buzsa, oldingi versiyaga qaytiş mumkin
+- **cookies.txt import.** Kiriş talab qiladigan saytlar uçun brauzerdan saqlangan cookies.txt faylini qöşing
+- **Yangi ulaşiş variantlari.** Ulaşiş menyusida «Tezkor video yuklaş», «Tezkor musiqa yuklaş» va «Ilovani oçiş» çiqadi.
 
-### Pleer va yuklashlar
+### Pleer va yuklaşlar
 
-- **Musiqa pleeri.** Alohida pleer: muqova, navbat, aralashtirish, takrorlash, tezlik va uyqu taymeri. Ilovadan chiqsangiz ham, ekran o'chsa ham chalinadi; pastdagi mini-pleer va bildirishnomadan boshqariladi
-- **Ilova ichida pleer.** Yuklangan videoni galereyaga o'tmay, Yuklashlar sahifasidagi «Ko'rish» tugmasi bilan ko'ring.
-- **Boyitilgan pleer.** Ikki marta bosib 10 soniya oldinga yoki orqaga suring, tezlikni 0,5× dan 2× gacha tanlang. Ekran ustida ijro (PiP) va gorizontal to'liq ekran ham bor.
-- **Video va musiqa alohida.** Pastdagi panelda musiqa va video yuklashlari uchun alohida tugma bor. Sozlamalar yuqoriga, yangiliklar yoniga ko'chdi.
-- **Yuklashlarda qidiruv va tanlash.** Nom yoki muallif bo'yicha qidiring, tartiblang. Faylni uzoq bosib bir nechtasini tanlang va birdan ulashing yoki o'chiring
-- **Yuklashlarni qulflash.** Maxfiylik bo'limida yoqing: Video va Musiqa yuklashlari sahifasi barmoq izi yoki ekran qulfi bilan ochiladi
+- **Musiqa pleeri.** Alohida pleer: muqova, navbat, aralaştiriş, takrorlaş, tezlik va uyqu taymeri. Ilovadan çiqsangiz ham, ekran öçsa ham çalinadi; pastdagi mini-pleer va bildirişnomadan boşqariladi
+- **Ilova içida pleer.** Yuklangan videoni galereyaga ötmay, Yuklaşlar sahifasidagi «Köriş» tugmasi bilan köring.
+- **Boyitilgan pleer.** Ikki marta bosib 10 soniya oldinga yoki orqaga suring, tezlikni 0,5× dan 2× gaça tanlang. Ekran ustida ijro (PiP) va gorizontal töliq ekran ham bor.
+- **Video va musiqa alohida.** Pastdagi panelda musiqa va video yuklaşlari uçun alohida tugma bor. Sozlamalar yuqoriga, yangiliklar yoniga köçdi.
+- **Yuklaşlarda qidiruv va tanlaş.** Nom yoki muallif böyiça qidiring, tartiblang. Faylni uzoq bosib bir neçtasini tanlang va birdan ulaşing yoki öçiring
+- **Yuklaşlarni qulflaş.** Maxfiylik bölimida yoqing: Video va Musiqa yuklaşlari sahifasi barmoq izi yoki ekran qulfi bilan oçiladi
 
-### Xabarlar va yangilanish
+### Xabarlar va yangilaniş
 
-- **Bildirishnomalar sozlamalari.** Jim soatlar, tugash va xato tovushini tanlash, hamma tugaganda bitta xabar, xabarda Pauza/Bekor qilish/Davom etish va Ochish/Ulashish tugmalari
-- **Tugash tebranishi.** Hamma yuklashlar tugaganda telefon tebranadi. Sozlamalar → Yuklash bo'limida sozlanadi.
-- **Xato xabarlari aniqroq.** Xatoning sababi va qayerda yuz bergani ko'rsatiladi, shuning uchun muammoni tezroq topish mumkin. Instagram va boshqa saytlardagi yuklash xatosi tuzatildi
-- **Xatolar tushunarli.** Xato sababi oddiy tilda yoziladi, yonida esa kerakli joyga olib boradigan tugma chiqadi.
-- **Ilova ichida yangilash.** Yangi versiya chiqsa, «Ilova haqida» da karta paydo bo'ladi: bitta bosishda yuklab, imzosini tekshirib, o'rnatishni boshlaydi. Shuningdek: ko'p so'raladigan savollar va vizual «Tez boshlash»
-- **Yangi versiya haqida xabar.** Yangi reliz chiqsa, bosh sahifada bildiriladi.
-- **Qo'llanma va Yangiliklar oynalari.** To'liq ekranda ochiladi va pastga tortilganda siljimaydi: ✕ yoki orqaga tugmasi bilan yopiladi
-- **Yangiliklar oynasi.** Sarlavhadagi qo'ng'iroqcha va Ilova haqida bo'limida o'zgarishlar ro'yxati.
+- **Bildirişnomalar sozlamalari.** Jim soatlar, tugaş va xato tovuşini tanlaş, hamma tugaganda bitta xabar, xabarda Pauza/Bekor qiliş/Davom etiş va Oçiş/Ulaşiş tugmalari
+- **Tugaş tebranişi.** Hamma yuklaşlar tugaganda telefon tebranadi. Sozlamalar → Yuklaş bölimida sozlanadi.
+- **Xato xabarlari aniqroq.** Xatoning sababi va qayerda yuz bergani körsatiladi, şuning uçun muammoni tezroq topiş mumkin. Instagram va boşqa saytlardagi yuklaş xatosi tuzatildi
+- **Xatolar tuşunarli.** Xato sababi oddiy tilda yoziladi, yonida esa kerakli joyga olib boradigan tugma çiqadi.
+- **Ilova içida yangilaş.** Yangi versiya çiqsa, «Ilova haqida» da karta paydo böladi: bitta bosişda yuklab, imzosini tekşirib, örnatişni boşlaydi. Şuningdek: köp söraladigan savollar va vizual «Tez boşlaş»
+- **Yangi versiya haqida xabar.** Yangi reliz çiqsa, boş sahifada bildiriladi.
+- **Qöllanma va Yangiliklar oynalari.** Töliq ekranda oçiladi va pastga tortilganda siljimaydi: ✕ yoki orqaga tugmasi bilan yopiladi
+- **Yangiliklar oynasi.** Sarlavhadagi qönğiroqça va Ilova haqida bölimida özgarişlar röyxati.
 
-### Sozlamalar va ko'rinish
+### Sozlamalar va köriniş
 
-- **Sozlamalar sodda va tushunarli.** Uzun sahifalarda ikkinchi darajali bo'limlar yig'iladi, nomlar oddiylashtirildi. Sarlavhadagi «?» tugmasi har bir bo'lim nima uchunligini ko'rsatadi. Pastda «Hamma sozlamalarni standartga qaytarish» tugmasi bor
-- **Sozlamalar tartibli va qidiruvli.** Yuklash bo'limi mavzular bo'yicha bo'lindi, tepada qidiruv paydo bo'ldi. Musiqa uchun alohida sahifa: MP3 sifati, muqova rasmi va alohida papka.
-- **Ilg'or sozlamalar va yordam.** Yuklovchida qo'shimcha yt-dlp argumentlari va jonli log. «Muammolarni tekshirish» ruxsatlar, internet, joy va dvigatelni tekshiradi. Xato jurnalini Telegramda yuborish mumkin. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi
-- **Sozlamalarda yangiliklar.** Qidiruvdan kerakli bo'limga o'tiladi va u ajratib ko'rsatiladi. Har sahifada «Standartga qaytarish» tugmasi, aniq kesish, xato xabarlari, band joy va Pleer sahifasi bor
-- **Aksent rang va AMOLED.** Tashqi ko'rinishda ilova rangini tanlang va qorong'i rejimda sof qora fonni yoqing.
-- **Katta ekran va gorizontal ko'rinish.** Planshet, katlanuvchi telefon va yotiq holatda kontent markazga yig'iladi.
-- **Qulayroq bosh sahifa.** Yuklash tugmasi pastda, bitta joylash tugmasi, yuklanish paytida skelet va toza sarlavha.
-- **Yangilangan «Ilova haqida».** Chiroyli tepa karta (bosilsa versiya va qurilma ma'lumoti), yuklangan fayllar statistikasi, Telegram kanal, muallif va ochiq manba litsenziyalari. Yordam va aloqa «Muammolarni tekshirish» ga, maxfiylik izohi «Maxfiylik» ga ko'chdi
+- **Sozlamalar sodda va tuşunarli.** Uzun sahifalarda ikkinçi darajali bölimlar yiğiladi, nomlar oddiylaştirildi. Sarlavhadagi «?» tugmasi har bir bölim nima uçunligini körsatadi. Pastda «Hamma sozlamalarni standartga qaytariş» tugmasi bor
+- **Sozlamalar tartibli va qidiruvli.** Yuklaş bölimi mavzular böyiça bölindi, tepada qidiruv paydo böldi. Musiqa uçun alohida sahifa: MP3 sifati, muqova rasmi va alohida papka.
+- **Ilğor sozlamalar va yordam.** Yuklovçida qöşimça yt-dlp argumentlari va jonli log. «Muammolarni tekşiriş» ruxsatlar, internet, joy va dvigatelni tekşiradi. Xato jurnalini Telegramda yuboriş mumkin. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi
+- **Sozlamalarda yangiliklar.** Qidiruvdan kerakli bölimga ötiladi va u ajratib körsatiladi. Har sahifada «Standartga qaytariş» tugmasi, aniq kesiş, xato xabarlari, band joy va Pleer sahifasi bor
+- **Aksent rang va AMOLED.** Taşqi körinişda ilova rangini tanlang va qoronği rejimda sof qora fonni yoqing.
+- **Katta ekran va gorizontal köriniş.** Planşet, katlanuvçi telefon va yotiq holatda kontent markazga yiğiladi.
+- **Qulayroq boş sahifa.** Yuklaş tugmasi pastda, bitta joylaş tugmasi, yuklaniş paytida skelet va toza sarlavha.
+- **Yangilangan «Ilova haqida».** Çiroyli tepa karta (bosilsa versiya va qurilma maʼlumoti), yuklangan fayllar statistikasi, Telegram kanal, muallif va oçiq manba litsenziyalari. Yordam va aloqa «Muammolarni tekşiriş» ga, maxfiylik izohi «Maxfiylik» ga köçdi
 
-### Tezlik va ishonchlilik
+### Tezlik va işonçlilik
 
-- **Ilova tezroq ochiladi.** Og'ir yuklovchi dvigatel birinchi ekran chizilgach ishga tushadi, shuning uchun ochilish yengilroq
-- **Tezroq va yengilroq.** Ilova silliqroq ishlaydi, o'rnatish fayli ancha kichraydi.
-- **Play Protect bilan muammo yo'q.** Maxsus imkoniyatlar xizmati olib tashlandi: faqat plitka va doimiy tugma qoldi.
-- **Barqaror ishlash.** Tarix xavfsiz yoziladi, ro'yxatlar kamroq qayta chiziladi, surish foni faqat surish paytida ko'rinadi.
+- **Ilova tezroq oçiladi.** Oğir yuklovçi dvigatel birinçi ekran çizilgaç işga tuşadi, şuning uçun oçiliş yengilroq
+- **Tezroq va yengilroq.** Ilova silliqroq işlaydi, örnatiş fayli ança kiçraydi.
+- **Play Protect bilan muammo yöq.** Maxsus imkoniyatlar xizmati olib taşlandi: faqat plitka va doimiy tugma qoldi.
+- **Barqaror işlaş.** Tarix xavfsiz yoziladi, röyxatlar kamroq qayta çiziladi, suriş foni faqat suriş paytida körinadi.
 
 > **Muallif: Muhammadamin (Vohid)**

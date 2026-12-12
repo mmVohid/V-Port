@@ -36,7 +36,7 @@ def _prepare_path():
 
 
 class _LogCollector(logging.Handler):
-    """gallery-dl xabarlarini yig'adi: u xatolarni tashlamay, jurnalga yozadi. Sababi foydalanuvchiga ko'rsatiladi."""
+    """gallery-dl xabarlarini yiğadi: u xatolarni taşlamay, jurnalga yozadi. Sababi foydalanuvçiga körsatiladi."""
 
     def __init__(self):
         super().__init__(level=logging.WARNING)
@@ -111,7 +111,7 @@ def _best_thumb(info):
 
 
 def _ig_entries_from_info(info, code):
-    """yt-dlp Instagram ma'lumotidan (formatsiz ham) rasm/video manzillarini yig'adi."""
+    """yt-dlp Instagram maʼlumotidan (formatsiz ham) rasm/video manzillarini yiğadi."""
     nodes = [e for e in (info.get('entries') or []) if isinstance(e, dict)] if info.get('entries') else [info]
     items = []
     for n in nodes:
@@ -154,10 +154,10 @@ class VPortPhotoIE(InfoExtractor):
                 title, user, found = _ig_parse_embed(_ig_fetch(code))
                 if found:
                     return self._entries_from_items(code, [(u, k, None) for u, k in found], title, user)
-                diag.append('embed: bo\'sh sahifa')
+                diag.append('embed: böş sahifa')
             except Exception as e:  # noqa: BLE001
                 diag.append(f'embed: {type(e).__name__}: {str(e)[:120]}')
-            self.to_screen('Instagram loginsiz yo\'llari natija bermadi: ' + ' | '.join(diag))
+            self.to_screen('Instagram loginsiz yöllari natija bermadi: ' + ' | '.join(diag))
 
         try:
             from gallery_dl import config, extractor
@@ -171,7 +171,7 @@ class VPortPhotoIE(InfoExtractor):
 
         extr = extractor.find(target)
         if extr is None:
-            raise ExtractorError("Bu havolada rasm topilmadi yoki sayt qo'llab-quvvatlanmaydi", expected=True)
+            raise ExtractorError("Bu havolada rasm topilmadi yoki sayt qöllab-quvvatlanmaydi", expected=True)
 
         try:
             extr.initialize()
@@ -245,7 +245,7 @@ class VPortPhotoIE(InfoExtractor):
         if not entries:
             why = collector.summary()
             raise ExtractorError(
-                "Rasm topilmadi. Post yopiq bo'lishi yoki sayt kirishni (cookie) talab qilishi mumkin"
+                "Rasm topilmadi. Post yopiq bölişi yoki sayt kirişni (cookie) talab qilişi mumkin"
                 + (f'. Sayt javobi: {why}' if why else '')
                 + (f' [{" | ".join(diag)}]' if diag else ''), expected=True)
 

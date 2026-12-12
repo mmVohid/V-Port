@@ -228,7 +228,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                 ) {
                     Icon(
                         if (st.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        contentDescription = if (st.playing) "To'xtatish" else "Ijro etish",
+                        contentDescription = if (st.playing) "Töxtatiş" else "Ijro etiş",
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(42.dp),
                     )
@@ -248,7 +248,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             val on = MaterialTheme.colorScheme.primary
             val off = MaterialTheme.colorScheme.onSurfaceVariant
             IconButton(onClick = { PlayerConnection.controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled } }) {
-                Icon(Icons.Rounded.Shuffle, contentDescription = "Aralashtirish", tint = if (st.shuffle) on else off)
+                Icon(Icons.Rounded.Shuffle, contentDescription = "Aralaştiriş", tint = if (st.shuffle) on else off)
             }
             IconButton(onClick = {
                 PlayerConnection.controller?.let {
@@ -261,7 +261,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
             }) {
                 Icon(
                     if (st.repeat == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
-                    contentDescription = "Takrorlash",
+                    contentDescription = "Takrorlaş",
                     tint = if (st.repeat == Player.REPEAT_MODE_OFF) off else on,
                 )
             }
@@ -287,13 +287,13 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                 }
                 DropdownMenu(expanded = sleepMenu, onDismissRequest = { sleepMenu = false }) {
                     listOf(15, 30, 45, 60).forEach { m ->
-                        DropdownMenuItem(text = { Text("$m daqiqadan keyin to'xtatish") }, onClick = {
+                        DropdownMenuItem(text = { Text("$m daqiqadan keyin töxtatiş") }, onClick = {
                             PlayerConnection.setSleepTimer(m)
                             sleepMenu = false
                         })
                     }
                     if (sleepEnd != null) {
-                        DropdownMenuItem(text = { Text("Taymerni o'chirish") }, onClick = {
+                        DropdownMenuItem(text = { Text("Taymerni öçiriş") }, onClick = {
                             PlayerConnection.setSleepTimer(null)
                             sleepMenu = false
                         })
@@ -376,10 +376,10 @@ fun MiniPlayer(onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
                 }
             }
             IconButton(onClick = { PlayerConnection.controller?.let { if (it.isPlaying) it.pause() else it.play() } }) {
-                Icon(if (st.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = if (st.playing) "To'xtatish" else "Ijro etish")
+                Icon(if (st.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = if (st.playing) "Töxtatiş" else "Ijro etiş")
             }
             IconButton(onClick = { PlayerConnection.stop() }) {
-                Icon(Icons.Rounded.Close, contentDescription = "Yopish")
+                Icon(Icons.Rounded.Close, contentDescription = "Yopiş")
             }
         }
     }

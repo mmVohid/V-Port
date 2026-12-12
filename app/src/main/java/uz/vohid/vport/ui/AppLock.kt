@@ -89,7 +89,7 @@ fun LockGate(enabled: Boolean, onBack: () -> Unit, content: @Composable () -> Un
         return
     }
     val context = LocalContext.current
-    val ask = { AppLock.authenticate(context, "Yuklashlarni ochish") { AppLock.unlock() } }
+    val ask = { AppLock.authenticate(context, "Yuklaşlarni oçiş") { AppLock.unlock() } }
     LaunchedEffect(Unit) { ask() }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp)) {
@@ -101,15 +101,15 @@ fun LockGate(enabled: Boolean, onBack: () -> Unit, content: @Composable () -> Un
             verticalArrangement = Arrangement.Center,
         ) {
             Icon(Icons.Rounded.Lock, contentDescription = null, modifier = Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
-            Text("Yuklashlar qulflangan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp))
+            Text("Yuklaşlar qulflangan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp))
             Text(
-                "Ochish uchun barmoq izi yoki ekran qulfini tasdiqlang",
+                "Oçiş uçun barmoq izi yoki ekran qulfini tasdiqlang",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
             )
-            Button(onClick = { ask() }) { Text("Ochish") }
+            Button(onClick = { ask() }) { Text("Oçiş") }
         }
     }
 }

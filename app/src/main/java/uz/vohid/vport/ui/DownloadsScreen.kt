@@ -169,7 +169,7 @@ fun DownloadsScreen(
     if (confirmDelete) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("${selected.size} ta yozuv o'chirilsinmi?") },
+            title = { Text("${selected.size} ta yozuv öçirilsinmi?") },
             text = {
                 Row(
                     modifier = Modifier
@@ -179,7 +179,7 @@ fun DownloadsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     androidx.compose.material3.Checkbox(checked = deleteFiles, onCheckedChange = { deleteFiles = it })
-                    Text("Telefondagi fayllar ham o'chirilsin")
+                    Text("Telefondagi fayllar ham öçirilsin")
                 }
             },
             confirmButton = {
@@ -190,11 +190,11 @@ fun DownloadsScreen(
                     scope.launch {
                         if (deleteFiles) ids.forEach { DownloadManager.deleteFile(it) }
                         ids.forEach { DownloadManager.remove(it) }
-                        snackbar.showSnackbar("${ids.size} ta o'chirildi")
+                        snackbar.showSnackbar("${ids.size} ta öçirildi")
                     }
-                }) { Text("O'chirish") }
+                }) { Text("Öçiriş") }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Bekor qilish") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Bekor qiliş") } },
         )
     }
     Scaffold(
@@ -208,7 +208,7 @@ fun DownloadsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconButton(onClick = { selected = emptySet() }) {
-                            Icon(Icons.Rounded.Close, contentDescription = "Tanlovni bekor qilish")
+                            Icon(Icons.Rounded.Close, contentDescription = "Tanlovni bekor qiliş")
                         }
                         Text(
                             text = "${selected.size} ta tanlandi",
@@ -217,16 +217,16 @@ fun DownloadsScreen(
                             modifier = Modifier.weight(1f).padding(start = 4.dp),
                         )
                         IconButton(onClick = { selected = ordered.filter { !it.isActive }.map { it.id }.toSet() }) {
-                            Icon(Icons.Rounded.SelectAll, contentDescription = "Hammasini tanlash")
+                            Icon(Icons.Rounded.SelectAll, contentDescription = "Hammasini tanlaş")
                         }
                         IconButton(onClick = { shareFiles(context, items.filter { it.id in selected }) }) {
-                            Icon(Icons.Rounded.Share, contentDescription = "Ulashish")
+                            Icon(Icons.Rounded.Share, contentDescription = "Ulaşiş")
                         }
                         IconButton(onClick = {
                             deleteFiles = false
                             confirmDelete = true
                         }) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "O'chirish")
+                            Icon(Icons.Rounded.Delete, contentDescription = "Öçiriş")
                         }
                     }
                 } else {
@@ -238,7 +238,7 @@ fun DownloadsScreen(
                             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
                         }
                         Text(
-                            text = if (isPhoto) "Rasm yuklashlari" else if (isMusic) "Musiqa yuklashlari" else "Video yuklashlari",
+                            text = if (isPhoto) "Rasm yuklaşlari" else if (isMusic) "Musiqa yuklaşlari" else "Video yuklaşlari",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -249,14 +249,14 @@ fun DownloadsScreen(
                                 searching = !searching
                                 if (!searching) query = ""
                             }) {
-                                Icon(Icons.Rounded.Search, contentDescription = "Qidirish")
+                                Icon(Icons.Rounded.Search, contentDescription = "Qidiriş")
                             }
                         }
                         var moreMenu by remember { mutableStateOf(false) }
                         if (items.isNotEmpty()) {
                             Box {
                                 IconButton(onClick = { moreMenu = true }) {
-                                    Icon(Icons.Rounded.MoreVert, contentDescription = "Boshqa amallar")
+                                    Icon(Icons.Rounded.MoreVert, contentDescription = "Boşqa amallar")
                                 }
                                 androidx.compose.material3.DropdownMenu(expanded = moreMenu, onDismissRequest = { moreMenu = false }) {
                                     SortMode.entries.forEach { m ->
@@ -279,7 +279,7 @@ fun DownloadsScreen(
                                     if (items.any { !it.isActive }) {
                                         androidx.compose.material3.HorizontalDivider()
                                         androidx.compose.material3.DropdownMenuItem(
-                                            text = { Text("Tugaganlarni tozalash") },
+                                            text = { Text("Tugaganlarni tozalaş") },
                                             leadingIcon = { Icon(Icons.Rounded.DeleteSweep, contentDescription = null) },
                                             onClick = {
                                                 moreMenu = false
@@ -300,11 +300,11 @@ fun DownloadsScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 4.dp)
                             .focusRequester(searchFocus),
-                        placeholder = { Text("Nom yoki muallif bo'yicha qidirish") },
+                        placeholder = { Text("Nom yoki muallif böyiça qidiriş") },
                         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
-                                IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalash") }
+                                IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalaş") }
                             }
                         },
                         singleLine = true,
@@ -331,9 +331,9 @@ fun DownloadsScreen(
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
-                    Text(if (isPhoto) "Hozircha rasm yo'q" else if (isMusic) "Hozircha musiqa yo'q" else "Hozircha video yo'q", style = MaterialTheme.typography.titleMedium)
+                    Text(if (isPhoto) "Hozirça rasm yöq" else if (isMusic) "Hozirça musiqa yöq" else "Hozirça video yöq", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        if (isPhoto) "Yuklangan rasmlar shu yerda chiqadi" else if (isMusic) "Yuklangan musiqalar shu yerda chiqadi" else "Yuklangan videolar shu yerda chiqadi",
+                        if (isPhoto) "Yuklangan rasmlar şu yerda çiqadi" else if (isMusic) "Yuklangan musiqalar şu yerda çiqadi" else "Yuklangan videolar şu yerda çiqadi",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -356,7 +356,7 @@ fun DownloadsScreen(
                 if (ordered.isEmpty()) {
                     item(key = "empty") {
                         Text(
-                            "Hech narsa topilmadi",
+                            "Heç narsa topilmadi",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -454,8 +454,8 @@ private fun SwipeDownloadRow(
                 DownloadManager.remove(item.id)
                 scope.launch {
                     val result = snackbar.showSnackbar(
-                        message = "O'chirildi",
-                        actionLabel = "Qaytarish",
+                        message = "Öçirildi",
+                        actionLabel = "Qaytariş",
                         duration = SnackbarDuration.Short,
                     )
                     if (result == SnackbarResult.ActionPerformed) DownloadManager.restore(item)
@@ -484,7 +484,7 @@ private fun SwipeDownloadRow(
                 ) {
                     Icon(
                         Icons.Rounded.Delete,
-                        contentDescription = "O'chirish",
+                        contentDescription = "Öçiriş",
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                     )
                 }
@@ -602,7 +602,7 @@ private fun DragHandleBox(onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: (
     ) {
         Icon(
             Icons.Rounded.DragHandle,
-            contentDescription = "Tartibni o'zgartirish (sudrang)",
+            contentDescription = "Tartibni özgartiriş (sudrang)",
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

@@ -53,12 +53,12 @@ fun BatteryCard(onAllow: () -> Unit, modifier: Modifier = Modifier) {
             Icon(Icons.Rounded.BatteryAlert, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
             Column(Modifier.weight(1f)) {
                 Text(
-                    "Batareya cheklovini o'chiring",
+                    "Batareya çeklovini öçiring",
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
-                    "Ekran o'chiq paytda yuklash uzilib qolmasligi uchun",
+                    "Ekran öçiq paytda yuklaş uzilib qolmasligi uçun",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
                 )

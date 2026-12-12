@@ -4,30 +4,30 @@ import androidx.compose.runtime.Immutable
 
 enum class ThemeMode(val label: String) {
     SYSTEM("Tizim"),
-    LIGHT("Yorug'"),
-    DARK("Qorong'i"),
+    LIGHT("Yoruğ"),
+    DARK("Qoronği"),
 }
 
 /** Ilovaning aksent rangi. [argb] null bo'lsa, oddiy (oq/qora) ko'rinish. */
 enum class AccentColor(val label: String, val argb: Long?) {
     MONO("Oddiy", null),
-    BLUE("Ko'k", 0xFF3B82F6),
-    GREEN("Yashil", 0xFF22A06B),
-    PURPLE("Binafsha", 0xFF8B5CF6),
-    ROSE("Pushti", 0xFFEC4899),
-    ORANGE("To'q sariq", 0xFFF59E0B),
+    BLUE("Kök", 0xFF3B82F6),
+    GREEN("Yaşil", 0xFF22A06B),
+    PURPLE("Binafşa", 0xFF8B5CF6),
+    ROSE("Puşti", 0xFFEC4899),
+    ORANGE("Töq sariq", 0xFFF59E0B),
 }
 
 /** Hamma yuklashlar tugaganda tebranish: [pattern] — kutish/tebranish davomiyligi (ms). */
 enum class DoneVibration(val label: String, val pattern: LongArray?) {
-    OFF("O'chiq", null),
+    OFF("Öçiq", null),
     SHORT("Qisqa", longArrayOf(0, 120)),
     DOUBLE("2 marta", longArrayOf(0, 100, 120, 100)),
     LONG("Uzun", longArrayOf(0, 450)),
 }
 
 enum class Quality(val label: String, val height: Int?) {
-    BEST("Eng yaxshi", null),
+    BEST("Eng yaxşi", null),
     P1080("1080p", 1080),
     P720("720p", 720),
     P480("480p", 480),
@@ -36,7 +36,7 @@ enum class Quality(val label: String, val height: Int?) {
 
 /** MP3 sifati (yt-dlp --audio-quality): eng yaxshi VBR yoki aniq bitrate. */
 enum class MusicQuality(val label: String, val arg: String) {
-    BEST("Eng yaxshi", "0"),
+    BEST("Eng yaxşi", "0"),
     K320("320 kbps", "320K"),
     K192("192 kbps", "192K"),
     K128("128 kbps", "128K"),
@@ -51,13 +51,13 @@ enum class MediaFormat(val label: String) {
 }
 
 enum class NetworkMode(val label: String, val hint: String) {
-    ANY("Wi‑Fi va mobil internet", "Qaysi biri ulangan bo'lsa, o'sha orqali yuklanadi"),
-    WIFI("Faqat Wi‑Fi", "Mobil internet sarflanmaydi. Wi‑Fi'ga ulansangiz yuklash davom etadi"),
-    MOBILE("Faqat mobil internet", "Wi‑Fi'da yuklanmaydi. Mobil internet yoqilganda davom etadi"),
+    ANY("Wi‑Fi va mobil internet", "Qaysi biri ulangan bölsa, öşa orqali yuklanadi"),
+    WIFI("Faqat Wi‑Fi", "Mobil internet sarflanmaydi. Wi‑Fiʼga ulansangiz yuklaş davom etadi"),
+    MOBILE("Faqat mobil internet", "Wi‑Fiʼda yuklanmaydi. Mobil internet yoqilganda davom etadi"),
 }
 
 enum class Retention(val label: String, val millis: Long?) {
-    FOREVER("Cheksiz", null),
+    FOREVER("Çeksiz", null),
     DAYS_30("30 kun", 30L * 24 * 3600 * 1000),
     DAYS_7("7 kun", 7L * 24 * 3600 * 1000),
     HOURS_24("24 soat", 24L * 3600 * 1000),
@@ -65,7 +65,7 @@ enum class Retention(val label: String, val millis: Long?) {
 
 /** Har bir yuklash uchun tezlik chegarasi (yt-dlp --limit-rate). */
 enum class SpeedLimit(val label: String, val arg: String?) {
-    NONE("Cheksiz", null),
+    NONE("Çeksiz", null),
     MB5("5 MB/s", "5M"),
     MB2("2 MB/s", "2M"),
     MB1("1 MB/s", "1M"),
@@ -76,23 +76,23 @@ enum class SpeedLimit(val label: String, val arg: String?) {
 enum class FileNameTemplate(val label: String, val example: String, val pattern: String) {
     TITLE_ID("Sarlavha [id]", "Video nomi [dQw4w9WgXcQ].mp4", "%(title).80s [%(id)s]"),
     TITLE("Faqat sarlavha", "Video nomi.mp4", "%(title).80s"),
-    UPLOADER_TITLE("Muallif – Sarlavha", "Kanal nomi - Video nomi.mp4", "%(uploader|Noma'lum).40s - %(title).80s"),
+    UPLOADER_TITLE("Muallif – Sarlavha", "Kanal nomi - Video nomi.mp4", "%(uploader|Nomaʼlum).40s - %(title).80s"),
     DATE_TITLE("Sana – Sarlavha", "2026-11-27 - Video nomi.mp4", "%(upload_date>%Y-%m-%d|Sanasiz)s - %(title).80s"),
-    CUSTOM("O'z shablonim", "Quyida o'zingiz yozasiz", "%(title).80s [%(id)s]"),
+    CUSTOM("Öz şablonim", "Quyida özingiz yozasiz", "%(title).80s [%(id)s]"),
 }
 
 /** yt-dlp yangilanish kanali. */
 enum class EngineChannel(val label: String, val hint: String) {
-    STABLE("Barqaror", "Sinalgan reliz. Ko'pchilik uchun eng ma'qul"),
-    NIGHTLY("Nightly", "Har kuni chiqadi, sayt tuzatishlari tezroq keladi, ba'zan beqaror"),
-    MASTER("Master", "Eng yangi tuzatishlar, har o'zgarishdan keyin yig'iladi. Eng xavfli"),
+    STABLE("Barqaror", "Sinalgan reliz. Köpçilik uçun eng maʼqul"),
+    NIGHTLY("Nightly", "Har kuni çiqadi, sayt tuzatişlari tezroq keladi, baʼzan beqaror"),
+    MASTER("Master", "Eng yangi tuzatişlar, har özgarişdan keyin yiğiladi. Eng xavfli"),
 }
 
 /** Ko'p havola joylanganda nima qilinishi. */
 enum class BulkMode(val label: String, val hint: String) {
-    INSTANT("Darrov", "Topilgan hamma havola darrov navbatga qo'shiladi"),
-    CONFIRM("Tasdiq bilan", "Ro'yxat chiqadi, tasdiqlasangiz hammasi yuklanadi"),
-    MANUAL("Qo'lda", "Ro'yxatdan kerakli havolalarni o'zingiz tanlaysiz"),
+    INSTANT("Darrov", "Topilgan hamma havola darrov navbatga qöşiladi"),
+    CONFIRM("Tasdiq bilan", "Röyxat çiqadi, tasdiqlasangiz hammasi yuklanadi"),
+    MANUAL("Qölda", "Röyxatdan kerakli havolalarni özingiz tanlaysiz"),
 }
 
 /** Playlistdagi bitta video (tanlash oynasi uchun). [index] 1 dan boshlanadi. */

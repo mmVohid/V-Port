@@ -162,7 +162,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
     val settings by vm.settings.collectAsStateWithLifecycle()
     val engine by vm.engine.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Ilg'or", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+    SettingsPage(title = "Ilğor", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
         SettingsCard {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -204,22 +204,22 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     FilledTonalButton(onClick = vm::updateEngine, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Yangilash")
+                        Text("Yangilaş")
                     }
                 }
             }
         }
 
-        SectionLabel("Yuklash tezligi")
+        SectionLabel("Yuklaş tezligi")
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(androidx.compose.material.icons.Icons.Rounded.Bolt)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Tezlashtirish", style = MaterialTheme.typography.bodyLarge)
+                        Text("Tezlaştiriş", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Video bir necha bo'lakda bir vaqtda tushadi: ko'p bo'lsa tezroq",
+                            "Video bir neça bölakda bir vaqtda tuşadi: köp bölsa tezroq",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -237,20 +237,20 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                 }
             }
         }
-        Caption("Tez internetda katta videolar tezroq tushadi. Juda ko'p qilsangiz, sayt vaqtincha to'sib qo'yishi mumkin. Xato chiqsa, 4 ga qaytaring")
+        Caption("Tez internetda katta videolar tezroq tuşadi. Juda köp qilsangiz, sayt vaqtinça tösib qöyişi mumkin. Xato çiqsa, 4 ga qaytaring")
 
-        SectionLabel("Yangilanish")
+        SectionLabel("Yangilaniş")
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Autorenew,
-                title = "Avtomatik yangilash",
+                title = "Avtomatik yangilaş",
                 subtitle = "Kuniga bir marta, internet sarflaydi",
                 checked = settings.autoUpdateYtdlp,
                 onChange = vm::setAutoUpdate,
             )
             RowDivider()
         }
-        CollapsibleSection("Yangilanish kanali", summary = settings.ytdlpChannel.label, startExpanded = false) {
+        CollapsibleSection("Yangilaniş kanali", summary = settings.ytdlpChannel.label, startExpanded = false) {
         SettingsCard {
             uz.vohid.vport.data.EngineChannel.entries.forEachIndexed { i, c ->
                 if (i > 0) RowDivider()
@@ -268,24 +268,24 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     onClick = { confirmRollback = true },
                     enabled = !engine.updating,
                     modifier = Modifier.padding(horizontal = 8.dp),
-                ) { Text("Oldingi versiyaga qaytish ($prev)") }
+                ) { Text("Oldingi versiyaga qaytiş ($prev)") }
                 if (confirmRollback) {
                     androidx.compose.material3.AlertDialog(
                         onDismissRequest = { confirmRollback = false },
-                        title = { Text("Oldingi versiyaga qaytish") },
-                        text = { Text("Yuklovchi $prev versiyasiga qaytariladi. Yangi versiya yuklashni buzgan bo'lsa shu yordam beradi. Avtomatik yangilash keyingi kunga qadar o'tkazib yuboriladi.") },
+                        title = { Text("Oldingi versiyaga qaytiş") },
+                        text = { Text("Yuklovçi $prev versiyasiga qaytariladi. Yangi versiya yuklaşni buzgan bölsa şu yordam beradi. Avtomatik yangilaş keyingi kunga qadar ötkazib yuboriladi.") },
                         confirmButton = {
-                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text("Qaytarish") }
+                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text("Qaytariş") }
                         },
-                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text("Bekor qilish") } },
+                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text("Bekor qiliş") } },
                     )
                 }
             }
         }
         }
-        Caption("Kanalni almashtirgandan keyin tepadagi «Yangilash» ni bosing. Sayt o'zgarib video yuklanmay qolsa, avval yuklovchini (yt-dlp) yangilang")
+        Caption("Kanalni almaştirgandan keyin tepadagi «Yangilaş» ni bosing. Sayt özgarib video yuklanmay qolsa, avval yuklovçini (yt-dlp) yangilang")
 
-        CollapsibleSection("Qo'shimcha argumentlar", startExpanded = false) {
+        CollapsibleSection("Qöşimça argumentlar", startExpanded = false) {
         SettingsCard {
             var text by remember { mutableStateOf(settings.extraArgs) }
             LaunchedEffect(settings.extraArgs) { text = settings.extraArgs }
@@ -300,7 +300,7 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     isError = blockedArgs.isNotEmpty(),
                     supportingText = {
                         Text(
-                            if (blockedArgs.isNotEmpty()) "Ruxsat etilmagan: ${blockedArgs.joinToString(" ")}" else "Har yuklashga oxirida qo'shiladi",
+                            if (blockedArgs.isNotEmpty()) "Ruxsat etilmagan: ${blockedArgs.joinToString(" ")}" else "Har yuklaşga oxirida qöşiladi",
                         )
                     },
                     minLines = 2,
@@ -310,18 +310,18 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onBack: () -> Uni
                     onClick = { vm.setExtraArgs(text) },
                     enabled = text.trim() != settings.extraArgs && blockedArgs.isEmpty(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text("Saqlash") }
+                ) { Text("Saqlaş") }
             }
         }
         }
-        Caption("Faqat mutaxassislar uchun: yt-dlp'ga qo'shimcha buyruq yozish. Noto'g'ri yozilsa yuklash buziladi, shunda ↺ bilan tozalang.")
+        Caption("Faqat mutaxassislar uçun: yt-dlpʼga qöşimça buyruq yoziş. Notöğri yozilsa yuklaş buziladi, şunda ↺ bilan tozalang.")
 
         CollapsibleSection("Jonli log", startExpanded = false) {
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Code,
-                title = "yt-dlp chiqishini ko'rish",
-                subtitle = "Yuklash paytida dvigatel yozgan qatorlar",
+                title = "yt-dlp çiqişini köriş",
+                subtitle = "Yuklaş paytida dvigatel yozgan qatorlar",
                 onClick = onOpenLog,
             )
         }

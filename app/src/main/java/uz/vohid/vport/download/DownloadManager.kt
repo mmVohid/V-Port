@@ -187,7 +187,7 @@ object DownloadManager {
                 format = format ?: s.format,
                 playlist = false,
                 incognito = s.incognito,
-                detail = "Ma'lumot olinmoqda…",
+                detail = "Maʼlumot olinmoqda…",
             )
             _items.update { listOf(item) + it }
             persist()
@@ -426,7 +426,7 @@ object DownloadManager {
         if (item.status == Status.CANCELED) return
 
         netWaiting.remove(id)
-        mutate(id) { it.copy(status = Status.RUNNING, progress = 0f, detail = "Boshlanmoqda…", error = null) }
+        mutate(id) { it.copy(status = Status.RUNNING, progress = 0f, detail = "Boşlanmoqda…", error = null) }
         val dir = File(app.getExternalFilesDir(null) ?: app.filesDir, "tmp/$id")
         var skipped = 0 // playlistda yodda bor bo'lgani uchun o'tkazib yuborilgan videolar
 
@@ -449,7 +449,7 @@ object DownloadManager {
             // yt-dlp eskirgan bo'lsa (sayt o'zgargan), dvigatel yangilanib bir marta qayta uriniladi
             EngineUpdater.healing(cancelled = { get(id)?.status == Status.CANCELED }) {
                 dir.mkdirs()
-                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) "Qism tayyorlanmoqda…" else "Boshlanmoqda…") }
+                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) "Qism tayyorlanmoqda…" else "Boşlanmoqda…") }
 
                 var index = 1
                 var total = 1
@@ -515,7 +515,7 @@ object DownloadManager {
                         it.copy(
                             status = Status.DONE,
                             progress = 1f,
-                            detail = "Yangi video yo'q: $skipped ta video avval yuklangan",
+                            detail = "Yangi video yöq: $skipped ta video avval yuklangan",
                             savedUri = null, mime = null, savedTo = null,
                         )
                     }
@@ -531,7 +531,7 @@ object DownloadManager {
                     progress = 1f,
                     detail = listOfNotNull(
                         if (saved.size > 1) "${saved.size} ta fayl" else null,
-                        if (skipped > 0) "$skipped ta o'tkazildi" else null,
+                        if (skipped > 0) "$skipped ta ötkazildi" else null,
                     ).joinToString(" · "),
                     // Rasmlar: kichik rasm sifatida saqlangan faylning o'zi ko'rsatiladi (tashqi havola ochilmay qolishi mumkin)
                     thumbnail = if (photo && saved.first().second.startsWith("image/")) saved.first().first else it.thumbnail,
@@ -657,7 +657,7 @@ object DownloadManager {
         return listResultFiles(dir).map { file ->
             val mime = mimeOf(file)
             val target = DocumentsContract.createDocument(resolver, parent, mime, file.name)
-                ?: throw IllegalStateException("Tanlangan papkaga yozib bo'lmadi. Papkani qayta tanlang")
+                ?: throw IllegalStateException("Tanlangan papkaga yozib bölmadi. Papkani qayta tanlang")
             copyFast(file, target)
             target.toString() to mime
         }
@@ -677,7 +677,7 @@ object DownloadManager {
             put(MediaStore.Downloads.IS_PENDING, 1)
         }
         val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-            ?: throw IllegalStateException("Faylni saqlab bo'lmadi")
+            ?: throw IllegalStateException("Faylni saqlab bölmadi")
         copyFast(file, uri)
         resolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
         return uri.toString() to mime
@@ -697,7 +697,7 @@ object DownloadManager {
                         put(MediaStore.Images.Media.IS_PENDING, 1)
                     }
                     val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-                        ?: throw IllegalStateException("Rasmni galereyaga saqlab bo'lmadi")
+                        ?: throw IllegalStateException("Rasmni galereyaga saqlab bölmadi")
                     copyFast(file, uri)
                     resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
                     uri.toString() to mime
@@ -734,6 +734,6 @@ object DownloadManager {
         // Zaxira yo'l: katta bufer bilan oddiy nusxa
         resolver.openOutputStream(target, "wt")?.use { out ->
             file.inputStream().use { it.copyTo(out, 1 shl 20) }
-        } ?: throw IllegalStateException("Faylni yozib bo'lmadi")
+        } ?: throw IllegalStateException("Faylni yozib bölmadi")
     }
 }

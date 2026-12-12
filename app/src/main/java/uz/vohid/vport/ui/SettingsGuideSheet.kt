@@ -53,47 +53,47 @@ internal data class GuideSection(
 
 internal val SETTINGS_GUIDE = listOf(
     GuideSection(
-        Icons.Rounded.Download, "Yuklash",
-        "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanishi.",
+        Icons.Rounded.Download, "Yuklaş",
+        "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanişi.",
         listOf(
-            "Video va musiqa sifati, saqlash papkasi",
-            "Tarmoq: faqat Wi‑Fi yoki mobil, tezlik chegarasi",
-            "Ko'p havola, playlist va fayl nomi",
+            "Video va musiqa sifati, saqlaş papkasi",
+            "Tarmoq: faqat Wi‑Fi yoki mobil, tezlik çegarasi",
+            "Köp havola, playlist va fayl nomi",
         ),
         SettingsRoutes.DOWNLOAD,
     ),
     GuideSection(
-        Icons.Rounded.Palette, "Tashqi ko'rinish",
-        "Ilova qanday ko'rinishi.",
-        listOf("Yorug' yoki qorong'i tema", "Asosiy rang", "AMOLED: to'q qora fon"),
+        Icons.Rounded.Palette, "Taşqi köriniş",
+        "Ilova qanday körinişi.",
+        listOf("Yoruğ yoki qoronği tema", "Asosiy rang", "AMOLED: töq qora fon"),
         SettingsRoutes.APPEARANCE,
     ),
     GuideSection(
-        Icons.Rounded.Notifications, "Bildirishnomalar va xotira",
-        "Yuklash tugaganda yoki xato bo'lganda xabar, batareya va band joy.",
-        listOf("Tugash va xatolik xabarlari", "Batareya cheklovisiz ishlash", "Keshni tozalash va band joy", "Qo'shimcha: tovush, jim soatlar, xabar ko'rinishi"),
+        Icons.Rounded.Notifications, "Bildirişnomalar va xotira",
+        "Yuklaş tugaganda yoki xato bölganda xabar, batareya va band joy.",
+        listOf("Tugaş va xatolik xabarlari", "Batareya çeklovisiz işlaş", "Keşni tozalaş va band joy", "Qöşimça: tovuş, jim soatlar, xabar körinişi"),
         SettingsRoutes.DL_COMFORT,
     ),
     GuideSection(
         Icons.Rounded.Shield, "Maxfiylik va qulf",
-        "Yuklashlaringizni yashirish va (ixtiyoriy) akkauntlar bilan ishlash.",
+        "Yuklaşlaringizni yaşiriş va (ixtiyoriy) akkauntlar bilan işlaş.",
         listOf(
             "Inkognito: tarix saqlanmaydi",
-            "Yuklashlarni barmoq izi yoki ekran qulfi bilan yopish",
-            "Cookies: faqat yopiq postlar uchun, ixtiyoriy",
+            "Yuklaşlarni barmoq izi yoki ekran qulfi bilan yopiş",
+            "Cookies: faqat yopiq postlar uçun, ixtiyoriy",
         ),
         SettingsRoutes.PRIVACY,
     ),
     GuideSection(
-        Icons.Rounded.Memory, "Ilg'or",
-        "Videolarni aslida yuklab beradigan dvigatel (yt-dlp). Video yuklanmasa, avval shu yerda yangilang.",
-        listOf("Versiya va yangilash", "Yuklash tezligi (tezlashtirish)", "Yangilanish kanali, oldingi versiyaga qaytish va qo'shimcha buyruqlar"),
+        Icons.Rounded.Memory, "Ilğor",
+        "Videolarni aslida yuklab beradigan dvigatel (yt-dlp). Video yuklanmasa, avval şu yerda yangilang.",
+        listOf("Versiya va yangilaş", "Yuklaş tezligi (tezlaştiriş)", "Yangilaniş kanali, oldingi versiyaga qaytiş va qöşimça buyruqlar"),
         SettingsRoutes.ENGINE,
     ),
     GuideSection(
         Icons.Rounded.Info, "Yordam va haqida",
-        "Biror narsa ishlamasa, birinchi shu yerga kiring. Versiya va yangilanishlar ham shu yerda.",
-        listOf("Muammolarni tekshirish: ruxsatlar, internet, xotira", "Xato jurnali, qo'llanma va savollar", "Yangi versiya, statistika va litsenziyalar"),
+        "Biror narsa işlamasa, birinçi şu yerga kiring. Versiya va yangilanişlar ham şu yerda.",
+        listOf("Muammolarni tekşiriş: ruxsatlar, internet, xotira", "Xato jurnali, qöllanma va savollar", "Yangi versiya, statistika va litsenziyalar"),
         SettingsRoutes.ABOUT,
     ),
 )
@@ -112,7 +112,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                 ) {
                     Text("Sozlamalar qanday tuzilgan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Rounded.Close, contentDescription = "Yopish")
+                        Icon(Icons.Rounded.Close, contentDescription = "Yopiş")
                     }
                 }
                 Column(
@@ -124,7 +124,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Text(
-                        "Har bir bo'lim nima uchun ekanini bilib oling. «Ochish» ni bossangiz, shu bo'limga o'tasiz. Xohlagan narsani yuqoridagi qidiruvdan ham topasiz.",
+                        "Har bir bölim nima uçun ekanini bilib oling. «Oçiş» ni bossangiz, şu bölimga ötasiz. Xohlagan narsani yuqoridagi qidiruvdan ham topasiz.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -145,7 +145,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                         }
                         Spacer(Modifier.width(12.dp))
                         Text(s.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { onOpen(s.route) }) { Text("Ochish") }
+                        TextButton(onClick = { onOpen(s.route) }) { Text("Oçiş") }
                     }
                     Text(s.purpose, style = MaterialTheme.typography.bodyMedium)
                     s.inside.forEach { line ->
@@ -158,7 +158,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                 }
             }
             Text(
-                "Maslahat: hamma narsa chalkashib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytarish» tugmasi bilan boshlang'ich holatga qaytasiz.",
+                "Maslahat: hamma narsa çalkaşib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytariş» tugmasi bilan boşlanğiç holatga qaytasiz.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

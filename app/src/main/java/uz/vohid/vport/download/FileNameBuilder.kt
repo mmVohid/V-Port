@@ -15,7 +15,7 @@ object FileNameBuilder {
     val tokens = listOf(
         Token("title", "%(title).80s", "Video nomi", "Sarlavha"),
         Token("id", "%(id)s", "dQw4w9WgXcQ", "Video ID"),
-        Token("uploader", "%(uploader|Noma'lum).40s", "Kanal nomi", "Muallif"),
+        Token("uploader", "%(uploader|Nomaʼlum).40s", "Kanal nomi", "Muallif"),
         Token("date", "%(upload_date>%Y-%m-%d|Sanasiz)s", "2026-11-27", "Sana"),
         Token("year", "%(upload_date>%Y|)s", "2026", "Yil"),
         Token("site", "%(extractor_key|Sayt)s", "Youtube", "Sayt"),
@@ -32,15 +32,15 @@ object FileNameBuilder {
 
     fun check(input: String): Check {
         val t = input.trim()
-        if (t.isEmpty()) return Check.Bad("Shablon bo'sh")
-        if (t.length > MAX_LENGTH) return Check.Bad("Juda uzun (${MAX_LENGTH} belgigacha)")
+        if (t.isEmpty()) return Check.Bad("Şablon böş")
+        if (t.length > MAX_LENGTH) return Check.Bad("Juda uzun (${MAX_LENGTH} belgigaça)")
         t.firstOrNull { it in FORBIDDEN }?.let { return Check.Bad("«$it» belgisi fayl nomida mumkin emas") }
-        if (t.startsWith(".")) return Check.Bad("Nuqta bilan boshlanmasin")
+        if (t.startsWith(".")) return Check.Bad("Nuqta bilan boşlanmasin")
         val used = TOKEN_REGEX.findAll(t).map { it.groupValues[1] }.toList()
-        used.firstOrNull { u -> tokens.none { it.key == u } }?.let { return Check.Bad("Noma'lum belgi: {$it}") }
+        used.firstOrNull { u -> tokens.none { it.key == u } }?.let { return Check.Bad("Nomaʼlum belgi: {$it}") }
         // qolgan { yoki } belgilari xato yozilgan shablon
-        if (TOKEN_REGEX.replace(t, "").any { it == '{' || it == '}' }) return Check.Bad("Qavslar noto'g'ri: {title} ko'rinishida yozing")
-        if ("title" !in used && "id" !in used) return Check.Bad("Kamida {title} yoki {id} bo'lishi kerak")
+        if (TOKEN_REGEX.replace(t, "").any { it == '{' || it == '}' }) return Check.Bad("Qavslar notöğri: {title} körinişida yozing")
+        if ("title" !in used && "id" !in used) return Check.Bad("Kamida {title} yoki {id} bölişi kerak")
         val out = StringBuilder()
         var last = 0
         for (m in TOKEN_REGEX.findAll(t)) {

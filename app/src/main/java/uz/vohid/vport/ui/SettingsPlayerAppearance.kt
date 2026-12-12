@@ -161,7 +161,7 @@ import uz.vohid.vport.download.formatBytes
 fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Tashqi ko'rinish", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
+    SettingsPage(title = "Taşqi köriniş", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Rang mavzusi", style = MaterialTheme.typography.titleMedium)
@@ -177,9 +177,9 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 }
                 Text(
                     text = when (settings.themeMode) {
-                        ThemeMode.SYSTEM -> "Telefon sozlamasiga qarab avtomatik o'zgaradi"
-                        ThemeMode.LIGHT -> "Doim yorug' ko'rinish"
-                        ThemeMode.DARK -> "Doim qorong'i ko'rinish"
+                        ThemeMode.SYSTEM -> "Telefon sozlamasiga qarab avtomatik özgaradi"
+                        ThemeMode.LIGHT -> "Doim yoruğ köriniş"
+                        ThemeMode.DARK -> "Doim qoronği köriniş"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -206,14 +206,14 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 )
             }
         }
-        Caption("Tugmalar, jarayon chiziqlari va belgilar shu rangda ko'rinadi")
+        Caption("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi")
 
-        SectionLabel("Qorong'i rejim")
+        SectionLabel("Qoronği rejim")
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.DarkMode,
                 title = "Toza qora (AMOLED)",
-                subtitle = "Qorong'i rejimda fon sof qora bo'ladi. OLED ekranda batareya tejaydi",
+                subtitle = "Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi",
                 checked = settings.amoled,
                 onChange = vm::setAmoled,
             )

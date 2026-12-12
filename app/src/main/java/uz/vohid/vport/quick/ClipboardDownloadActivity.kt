@@ -40,12 +40,12 @@ class ClipboardDownloadActivity : ComponentActivity() {
                         confirmButton = {
                             TextButton(onClick = {
                                 DownloadManager.quickDownload(u)
-                                Toast.makeText(this@ClipboardDownloadActivity, "Yuklash boshlandi", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@ClipboardDownloadActivity, "Yuklaş boşlandi", Toast.LENGTH_SHORT).show()
                                 finish()
-                            }) { Text("Ha, yuklashni boshla") }
+                            }) { Text("Ha, yuklaşni boşla") }
                         },
                         dismissButton = {
-                            TextButton(onClick = { finish() }) { Text("Yo'q, hozir emas") }
+                            TextButton(onClick = { finish() }) { Text("Yöq, hozir emas") }
                         },
                     )
                 }
@@ -59,7 +59,7 @@ class ClipboardDownloadActivity : ComponentActivity() {
         checked = true
         val found = ClipLink.read(this)
         if (found == null) {
-            Toast.makeText(this, "Buferda havola yo'q. Avval videoning havolasini nusxalang", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Buferda havola yöq. Avval videoning havolasini nusxalang", Toast.LENGTH_LONG).show()
             finish()
         } else {
             url = found

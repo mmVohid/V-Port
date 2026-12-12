@@ -167,11 +167,11 @@ fun DownloadRow(
                     // Tugagan yuklash: butun karta bosiladi, qolgan amallar bitta menyuda
                     Box {
                         IconButton(onClick = { menuOpen = true }) {
-                            Icon(Icons.Rounded.MoreVert, contentDescription = "Boshqa amallar")
+                            Icon(Icons.Rounded.MoreVert, contentDescription = "Boşqa amallar")
                         }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(
-                                text = { Text("Ulashish") },
+                                text = { Text("Ulaşiş") },
                                 leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
                                 onClick = {
                                     menuOpen = false
@@ -180,7 +180,7 @@ fun DownloadRow(
                             )
                             if (onPlay != null) {
                                 DropdownMenuItem(
-                                    text = { Text("Boshqa ilovada ochish") },
+                                    text = { Text("Boşqa ilovada oçiş") },
                                     leadingIcon = { Icon(Icons.Rounded.OpenInNew, contentDescription = null) },
                                     onClick = {
                                         menuOpen = false
@@ -197,7 +197,7 @@ fun DownloadRow(
                                 },
                             )
                             DropdownMenuItem(
-                                text = { Text("Ro'yxatdan olib tashlash") },
+                                text = { Text("Röyxatdan olib taşlaş") },
                                 leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
                                 onClick = {
                                     menuOpen = false
@@ -206,7 +206,7 @@ fun DownloadRow(
                             )
                             if (!item.playlist) {
                                 DropdownMenuItem(
-                                    text = { Text("Telefondan ham o'chirish") },
+                                    text = { Text("Telefondan ham öçiriş") },
                                     leadingIcon = { Icon(Icons.Rounded.DeleteForever, contentDescription = null) },
                                     onClick = {
                                         menuOpen = false
@@ -219,7 +219,7 @@ fun DownloadRow(
                 } else if (item.status == Status.DONE) {
                     // Yangi video bo'lmagan: ochiladigan fayl yo'q, faqat ro'yxatdan olib tashlash
                     IconButton(onClick = onRemove) {
-                        Icon(Icons.Rounded.Delete, contentDescription = "Ro'yxatdan olib tashlash")
+                        Icon(Icons.Rounded.Delete, contentDescription = "Röyxatdan olib taşlaş")
                     }
                 }
             }
@@ -234,7 +234,7 @@ fun DownloadRow(
                         TextButton(onClick = onMoveToFront) {
                             Icon(Icons.Rounded.ArrowUpward, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Birinchi")
+                            Text("Birinçi")
                         }
                     }
                     if (item.status == Status.RUNNING) {
@@ -247,7 +247,7 @@ fun DownloadRow(
                     TextButton(onClick = onCancel) {
                         Icon(Icons.Rounded.Close, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Bekor qilish")
+                        Text("Bekor qiliş")
                     }
                     dragHandle?.invoke()
                 }
@@ -264,18 +264,18 @@ fun DownloadRow(
                             Spacer(Modifier.width(8.dp))
                         }
                         if (item.status == Status.CANCELED && item.paused) {
-                            TextButton(onClick = { DownloadManager.resume(item.id) }) { Text("Davom ettirish") }
+                            TextButton(onClick = { DownloadManager.resume(item.id) }) { Text("Davom ettiriş") }
                         } else {
                             TextButton(onClick = onRetry) { Text("Qayta") }
                         }
                         Box {
                             IconButton(onClick = { menuOpen = true }) {
-                                Icon(Icons.Rounded.MoreVert, contentDescription = "Boshqa amallar")
+                                Icon(Icons.Rounded.MoreVert, contentDescription = "Boşqa amallar")
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 if (item.status == Status.FAILED && !item.errorDetail.isNullOrBlank()) {
                                     DropdownMenuItem(
-                                        text = { Text("Xato matnini nusxalash") },
+                                        text = { Text("Xato matnini nusxalaş") },
                                         leadingIcon = { Icon(Icons.Rounded.ContentCopy, contentDescription = null) },
                                         onClick = {
                                             menuOpen = false
@@ -285,7 +285,7 @@ fun DownloadRow(
                                     )
                                 }
                                 DropdownMenuItem(
-                                    text = { Text("Ro'yxatdan olib tashlash") },
+                                    text = { Text("Röyxatdan olib taşlaş") },
                                     leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
                                     onClick = {
                                         menuOpen = false
@@ -313,14 +313,14 @@ fun DownloadRow(
                     if (item.detail.isNotBlank()) DetailLine("Izoh", item.detail)
                 }
             },
-            confirmButton = { TextButton(onClick = { details = false }) { Text("Yopish") } },
+            confirmButton = { TextButton(onClick = { details = false }) { Text("Yopiş") } },
         )
     }
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Faylni o'chirasizmi?") },
-            text = { Text("«${displayTitle(item)}» telefondan butunlay o'chadi. Buni qaytarib bo'lmaydi.") },
+            title = { Text("Faylni öçirasizmi?") },
+            text = { Text("«${displayTitle(item)}» telefondan butunlay öçadi. Buni qaytarib bölmaydi.") },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
@@ -328,15 +328,15 @@ fun DownloadRow(
                         val ok = DownloadManager.deleteFile(item.id)
                         Toast.makeText(
                             context,
-                            if (ok) "Fayl o'chirildi" else "Faylni o'chirib bo'lmadi",
+                            if (ok) "Fayl öçirildi" else "Faylni öçirib bölmadi",
                             Toast.LENGTH_SHORT,
                         ).show()
                         if (ok) onRemove()
                     }
-                }) { Text("O'chirish", color = MaterialTheme.colorScheme.error) }
+                }) { Text("Öçiriş", color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text("Bekor qilish") }
+                TextButton(onClick = { confirmDelete = false }) { Text("Bekor qiliş") }
             },
         )
     }
@@ -448,7 +448,7 @@ private fun StatusBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, c
 private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
     val scheme = MaterialTheme.colorScheme
     val (text, color) = when (item.status) {
-        Status.QUEUED -> (if (queuePos != null) "Navbatda · $queuePos-o'rin" else "Navbatda") to scheme.onSurfaceVariant
+        Status.QUEUED -> (if (queuePos != null) "Navbatda · $queuePos-örin" else "Navbatda") to scheme.onSurfaceVariant
         Status.RUNNING -> {
             val pct = "${(item.progress * 100).toInt()}%"
             when {

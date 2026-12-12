@@ -150,24 +150,24 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
         onDismissRequest = {},
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-        title = { Text("Boshlashdan oldin") },
+        title = { Text("Boşlaşdan oldin") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 PermissionRow(
                     icon = Icons.Rounded.SystemUpdate,
-                    title = "yt-dlp yangilash",
-                    text = "Sayt o'zgarganda video yuklanishi uchun yuklovchi (yt-dlp) kuniga bir marta " +
-                        "avtomatik yangilanadi (internet sarflaydi). Sozlamalardan o'chirish mumkin.",
+                    title = "yt-dlp yangilaş",
+                    text = "Sayt özgarganda video yuklanişi uçun yuklovçi (yt-dlp) kuniga bir marta " +
+                        "avtomatik yangilanadi (internet sarflaydi). Sozlamalardan öçiriş mumkin.",
                 )
                 PermissionRow(
                     icon = Icons.Rounded.Cookie,
-                    title = "Cookie'larni avtomatik boshqarish",
-                    text = "Instagram kabi saytlar uchun kirish belgilari avtomatik olinadi va yangilab turiladi. " +
-                        "Parol saqlanmaydi, ma'lumot telefoningizda qoladi.",
+                    title = "Cookieʼlarni avtomatik boşqariş",
+                    text = "Instagram kabi saytlar uçun kiriş belgilari avtomatik olinadi va yangilab turiladi. " +
+                        "Parol saqlanmaydi, maʼlumot telefoningizda qoladi.",
                 )
             }
         },
-        confirmButton = { Button(onClick = onAccept) { Text("Ruxsat berish") } },
+        confirmButton = { Button(onClick = onAccept) { Text("Ruxsat beriş") } },
         dismissButton = { TextButton(onClick = onSkip) { Text("Hozir emas") } },
     )
 }

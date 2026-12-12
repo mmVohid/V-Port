@@ -89,7 +89,7 @@ object PhotoEngine {
             }
             val out = YoutubeDL.getInstance().execute(request, TEST_PROCESS_ID).out
             val json = out.lineSequence().map { it.trim() }.lastOrNull { it.startsWith("{") }
-                ?: return@withContext false to "Javob bo'sh"
+                ?: return@withContext false to "Javob böş"
             val title = JSONObject(json).optString("title")
             title.endsWith("| OK") to title
         } catch (e: kotlinx.coroutines.CancellationException) {
@@ -107,7 +107,7 @@ object PhotoEngine {
 
     internal fun parse(raw: String): PhotoInfo {
         val json = raw.lineSequence().map { it.trim() }.lastOrNull { it.startsWith("{") }
-            ?: throw IllegalStateException("Rasm ma'lumoti olinmadi")
+            ?: throw IllegalStateException("Rasm maʼlumoti olinmadi")
         val o = JSONObject(json)
         val entries = o.optJSONArray("entries")
         val items = buildList {

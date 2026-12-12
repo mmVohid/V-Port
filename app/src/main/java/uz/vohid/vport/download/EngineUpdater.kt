@@ -77,8 +77,8 @@ object EngineUpdater {
                 updateDirect(context, repo)
             } catch (e: Throwable) {
                 if (e is CancellationException) throw e
-                runCatching { ErrorLog.add("yt-dlp yangilash", errorReport(e)) }
-                UpdateResult("Yangilab bo'lmadi: ${reason(e)}", ok = false, updated = false)
+                runCatching { ErrorLog.add("yt-dlp yangilaş", errorReport(e)) }
+                UpdateResult("Yangilab bölmadi: ${reason(e)}", ok = false, updated = false)
             }
         }
     }
@@ -145,7 +145,7 @@ object EngineUpdater {
 
         if (current == latest && target.exists()) {
             repo.setLastUpdate(System.currentTimeMillis())
-            return UpdateResult("Allaqachon eng so'nggi versiya ($latest)", ok = true, updated = false)
+            return UpdateResult("Allaqaçon eng sönggi versiya ($latest)", ok = true, updated = false)
         }
 
         val dir = target.parentFile ?: throw IOException("Dvigatel papkasi topilmadi")
@@ -158,7 +158,7 @@ object EngineUpdater {
                 download(assetUrl(channel), tmp)
                 // Qaytish uchun joriy versiyaning nusxasi: yangilash muvaffaqiyatli bo'lgandagina almashtiriladi
                 val backupTmp = File(dir, "yt-dlp.prev.new")
-                val prevLabel = current ?: runCatching { YoutubeDL.getInstance().version(context) }.getOrNull() ?: "noma'lum"
+                val prevLabel = current ?: runCatching { YoutubeDL.getInstance().version(context) }.getOrNull() ?: "nomaʼlum"
                 val hadBackup = runCatching {
                     if (target.exists()) { target.copyTo(backupTmp, overwrite = true); true } else false
                 }.getOrDefault(false)
@@ -184,7 +184,7 @@ object EngineUpdater {
                 if (attempt < 3) delay(1500L * attempt)
             }
         }
-        throw last ?: IOException("Noma'lum xato")
+        throw last ?: IOException("Nomaʼlum xato")
     }
 
     /** Oxirgi yangilashdan oldingi versiyani qaytaradi (zaxira fayl bo'lsa). */
@@ -197,7 +197,7 @@ object EngineUpdater {
                 val prev = File(target.parentFile, "yt-dlp.prev")
                 val label = repo.settings.first().ytdlpPrevVersion
                 if (!prev.exists() || prev.length() < MIN_SIZE || label == null) {
-                    return@withContext UpdateResult("Qaytariladigan oldingi versiya yo'q", ok = false, updated = false)
+                    return@withContext UpdateResult("Qaytariladigan oldingi versiya yöq", ok = false, updated = false)
                 }
                 prev.copyTo(target, overwrite = true)
                 prev.delete()
@@ -209,7 +209,7 @@ object EngineUpdater {
                 UpdateResult("Oldingi versiyaga qaytarildi: $label", ok = true, updated = true)
             } catch (e: Throwable) {
                 if (e is CancellationException) throw e
-                UpdateResult("Qaytarib bo'lmadi: ${reason(e)}", ok = false, updated = false)
+                UpdateResult("Qaytarib bölmadi: ${reason(e)}", ok = false, updated = false)
             }
         }
     }
@@ -240,7 +240,7 @@ object EngineUpdater {
             c.inputStream.use { input -> out.outputStream().use { input.copyTo(it) } }
             val size = out.length()
             if (size < MIN_SIZE || (expected > 0 && size != expected)) {
-                throw IOException("Fayl to'liq yuklanmadi ($size bayt)")
+                throw IOException("Fayl töliq yuklanmadi ($size bayt)")
             }
         } finally {
             c.disconnect()
@@ -248,7 +248,7 @@ object EngineUpdater {
     }
 
     private fun reason(e: Throwable): String = when (e) {
-        is UnknownHostException -> "GitHub'ga ulanib bo'lmadi (internet yoki DNS)"
+        is UnknownHostException -> "GitHubʼga ulanib bölmadi (internet yoki DNS)"
         else -> {
             val chain = generateSequence(e) { t -> t.cause?.takeIf { it !== t } }.take(4).toList()
             val kinds = chain.joinToString(" ← ") { t ->
