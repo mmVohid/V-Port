@@ -285,7 +285,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         }
         val changedPages = settings.changedPages()
 
-        // Olti bo'lim: eng kerakligi tepada, murakkabi pastroqda
+        // Olti bölim: kündalik ehtiyoj yuqorida, sozlash va yordam pastda
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Download,
@@ -293,18 +293,6 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 subtitle = "Video ${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $networkShort",
                 onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
                 changed = listOf("video", "music", "network", "links").any { it in changedPages },
-            )
-            CategoryDivider()
-            CategoryRow(
-                icon = Icons.Rounded.Palette,
-                title = "Taşqi köriniş",
-                subtitle = buildString {
-                    append(settings.themeMode.label)
-                    append(" · ").append(settings.accent.label)
-                    if (settings.amoled) append(" · AMOLED")
-                },
-                onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
-                changed = "appearance" in changedPages,
             )
             CategoryDivider()
             CategoryRow(
@@ -320,6 +308,18 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 title = "Maxfiylik va qulf",
                 subtitle = privacySubtitle,
                 onClick = { onNavigate(SettingsRoutes.PRIVACY) },
+            )
+            CategoryDivider()
+            CategoryRow(
+                icon = Icons.Rounded.Palette,
+                title = "Taşqi köriniş",
+                subtitle = buildString {
+                    append(settings.themeMode.label)
+                    append(" · ").append(settings.accent.label)
+                    if (settings.amoled) append(" · AMOLED")
+                },
+                onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
+                changed = "appearance" in changedPages,
             )
             CategoryDivider()
             CategoryRow(
