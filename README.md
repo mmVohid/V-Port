@@ -5,7 +5,7 @@
   <img src="docs/hero-light.png" width="320" alt="V-Port">
 </picture>
 
-### Istalgan saytdan rasim, video, audio yuklang
+### Istalgan platformadan rasim, video, audio yuklang
 
 Bepul · Reklamasiz · Hisobsiz · Ochiq kod
 
