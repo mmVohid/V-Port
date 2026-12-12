@@ -83,5 +83,8 @@ class VPortApp : Application() {
             instance.startEngine()
             engineReady.await()
         }
+
+        /** Ilova konteksti (Application ishga tushgandan keyin mavjud). */
+        fun appContext(): Application = instance
     }
 }

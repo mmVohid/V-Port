@@ -27,6 +27,8 @@ import kotlinx.coroutines.flow.update
 import uz.vohid.vport.download.EngineUpdater
 import kotlinx.coroutines.launch
 import uz.vohid.vport.data.MediaInfo
+import uz.vohid.vport.data.PhotoInfo
+import uz.vohid.vport.download.PhotoEngine
 import uz.vohid.vport.data.Quality
 import uz.vohid.vport.data.SettingsRepository
 import uz.vohid.vport.download.DownloadItem
@@ -81,6 +83,9 @@ data class HomeUi(
     val sectionOn: Boolean = false,
     val sectionStart: String = "",
     val sectionEnd: String = "",
+    /** Havola rasm/karusel post bo'lsa: undagi fayllar va foydalanuvchi belgilaganlari (raqamlar). */
+    val photo: PhotoInfo? = null,
+    val photoSelected: Set<Int> = emptySet(),
 ) {
     /** Havolada ham video, ham playlist bo'lsa (watch?v=…&list=…) foydalanuvchi tanlaydi. */
     val hasVideoAndList: Boolean
@@ -215,8 +220,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private fun startBulk(urls: List<String>) {
         fetchJob?.cancel()
         InfoFetcher.cancel()
+        PhotoEngine.cancel()
         _ui.update {
-            it.copy(url = "", info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null)
+            it.copy(url = "", info = null, photo = null, photoSelected = emptySet(), error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null)
         }
         when (bulkMode) {
             BulkMode.INSTANT -> enqueueUrls(urls)
@@ -267,11 +273,12 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         }
         fetchJob?.cancel()
         InfoFetcher.cancel()
+        PhotoEngine.cancel()
         // Joylash/ulashishda kuzatuv qismlari olib tashlanadi; qo'lda yozilayotgan matn o'zgartirilmaydi
         val text = if (immediate && looksLikeUrl(value.trim())) UrlCleaner.clean(value) else value
         _ui.update {
             it.copy(
-                url = text, info = null, error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null,
+                url = text, info = null, photo = null, photoSelected = emptySet(), error = null, fetching = false, wholePlaylist = false, selectedEntries = null, bulk = null,
                 // Maydon tozalansa, tur sozlamadagi standartga qaytadi
                 format = if (text.isBlank()) settingsFormat else it.format,
                 sectionOn = false, sectionStart = "", sectionEnd = "",
@@ -288,7 +295,8 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     fun setWholePlaylist(on: Boolean) {
         fetchJob?.cancel()
         InfoFetcher.cancel()
-        _ui.update { it.copy(wholePlaylist = on, info = null, error = null, selectedEntries = null) }
+        PhotoEngine.cancel()
+        _ui.update { it.copy(wholePlaylist = on, info = null, photo = null, photoSelected = emptySet(), error = null, selectedEntries = null) }
         startFetch(true)
     }
 
@@ -352,6 +360,46 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
+    fun togglePhoto(index: Int) = _ui.update { cur ->
+        cur.copy(photoSelected = if (index in cur.photoSelected) cur.photoSelected - index else cur.photoSelected + index)
+    }
+
+    fun setAllPhotos(on: Boolean) = _ui.update { cur ->
+        val all = cur.photo?.items?.map { it.index }?.toSet().orEmpty()
+        cur.copy(photoSelected = if (on) all else emptySet())
+    }
+
+    /** Tanlangan rasmlarni (va musiqani) yuklashni navbatga qo'yadi. Rasmlar galereyaga asl holatida saqlanadi. */
+    fun downloadPhoto(): Boolean {
+        val s = _ui.value
+        val photo = s.photo ?: return false
+        val picked = s.photoSelected.filter { i -> photo.items.any { it.index == i } }
+        if (picked.isEmpty()) return false
+        val all = picked.size == photo.items.size
+        DownloadManager.enqueue(
+            DownloadItem(
+                id = UUID.randomUUID().toString(),
+                url = s.url.trim(),
+                title = photo.title,
+                thumbnail = photo.thumbnail,
+                uploader = photo.uploader,
+                quality = s.quality,
+                format = uz.vohid.vport.data.MediaFormat.PHOTO,
+                playlist = picked.size > 1,
+                playlistItems = if (all) null else compressIndices(picked),
+                incognito = incognito,
+            )
+        )
+        _ui.update {
+            it.copy(url = "", info = null, photo = null, photoSelected = emptySet(), error = null, fetching = false, wholePlaylist = false, selectedEntries = null, format = settingsFormat)
+        }
+        return true
+    }
+
+    private fun applyPhoto(photo: PhotoInfo) {
+        _ui.update { it.copy(fetching = false, info = null, photo = photo, photoSelected = photo.items.map { i -> i.index }.toSet()) }
+    }
+
     private fun applyInfo(info: MediaInfo) {
         _ui.update { cur ->
             val max = info.maxHeight
@@ -379,6 +427,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             if (!immediate) delay(700)
             _ui.update { it.copy(fetching = true, error = null) }
             try {
+                // Rasm postlari (TikTok photo, Pinterest...) darrov rasm dvigateli bilan ochiladi
+                if (PhotoEngine.isPhotoOnly(url)) {
+                    applyPhoto(PhotoEngine.fetch(url))
+                    return@launch
+                }
                 val info = InfoFetcher.fetch(url, noPlaylist = noPlaylist)
                 infoCache[key] = System.currentTimeMillis() to info
                 applyInfo(info)
@@ -387,6 +440,20 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Throwable) {
                 // Yangi kiritish tufayli bekor qilingan bo'lsa, xato ko'rsatilmaydi
                 currentCoroutineContext().ensureActive()
+                // Video topilmadi: bu rasm posti bo'lishi mumkin (Instagram, TikTok...). Rasm dvigateli sinab ko'riladi
+                if (!PhotoEngine.isPhotoOnly(url) && PhotoEngine.mayHavePhotos(url)) {
+                    val photo = try {
+                        PhotoEngine.fetch(url)
+                    } catch (c: CancellationException) {
+                        throw c
+                    } catch (_: Throwable) {
+                        null
+                    }
+                    if (photo != null) {
+                        applyPhoto(photo)
+                        return@launch
+                    }
+                }
                 _ui.update { it.copy(fetching = false, error = friendlyError(e), errorDetail = errorReport(e)) }
             }
         }

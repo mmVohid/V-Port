@@ -388,7 +388,11 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
             item.detail.ifBlank { "Tayyor" } to scheme.onSurfaceVariant
         } else {
             val base = listOfNotNull(
-                if (item.format == uz.vohid.vport.data.MediaFormat.MP3) "MP3" else item.quality.label,
+                when (item.format) {
+                    uz.vohid.vport.data.MediaFormat.MP3 -> "MP3"
+                    uz.vohid.vport.data.MediaFormat.PHOTO -> "Rasm"
+                    else -> item.quality.label
+                },
                 item.sectionLabel,
                 item.savedTo ?: DEFAULT_FOLDER,
             ).joinToString(" · ")

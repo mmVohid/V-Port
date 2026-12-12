@@ -23,6 +23,9 @@ fun formatBytes(bytes: Long): String = when {
 
 const val DEFAULT_FOLDER = "Download/V-Port"
 
+/** Rasmlar galereyadagi shu albomga tushadi. */
+const val PHOTO_FOLDER = "Pictures/V-Port"
+
 /** SAF papka manzilini o'qiladigan ko'rinishga keltiradi: "Ichki xotira/Movies/Videolar". */
 fun describeTree(tree: android.net.Uri): String {
     val docId = runCatching { android.provider.DocumentsContract.getTreeDocumentId(tree) }.getOrNull()
@@ -91,6 +94,8 @@ fun friendlyError(e: Throwable): String {
     return classify(msg)?.text ?: msg.lineSequence()
         .lastOrNull { it.contains("ERROR", ignoreCase = true) }
         ?.substringAfter("ERROR:")
+        ?.trim()
+        ?.removePrefix("[vportphoto]")
         ?.trim()
         ?.take(140)
         ?.ifBlank { null }

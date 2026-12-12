@@ -103,7 +103,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             val done = uz.vohid.vport.download.DownloadManager.items.value
                 .filter { it.status == uz.vohid.vport.download.Status.DONE && it.savedUri != null && !it.playlist }
             val music = done.filter { it.format == uz.vohid.vport.data.MediaFormat.MP3 }.sumOf { size(it.savedUri!!) }
-            val video = done.filter { it.format != uz.vohid.vport.data.MediaFormat.MP3 }.sumOf { size(it.savedUri!!) }
+            val video = done.filter { it.format == uz.vohid.vport.data.MediaFormat.MP4 }.sumOf { size(it.savedUri!!) }
             _storage.value = StorageUi(video, music)
         }
     }

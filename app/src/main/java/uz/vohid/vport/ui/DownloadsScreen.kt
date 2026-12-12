@@ -96,6 +96,7 @@ fun DownloadsScreen(
 ) {
     val allItems by DownloadManager.items.collectAsStateWithLifecycle()
     val isMusic = format == uz.vohid.vport.data.MediaFormat.MP3
+    val isPhoto = format == uz.vohid.vport.data.MediaFormat.PHOTO
     // Video va musiqa alohida sahifalarda ko'rsatiladi
     val items = remember(allItems, format) { allItems.filter { it.format == format } }
     val queue by DownloadManager.queue.collectAsStateWithLifecycle()
@@ -220,7 +221,7 @@ fun DownloadsScreen(
                             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
                         }
                         Text(
-                            text = if (isMusic) "Musiqa yuklashlari" else "Video yuklashlari",
+                            text = if (isPhoto) "Rasm yuklashlari" else if (isMusic) "Musiqa yuklashlari" else "Video yuklashlari",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -305,9 +306,9 @@ fun DownloadsScreen(
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
-                    Text(if (isMusic) "Hozircha musiqa yo'q" else "Hozircha video yo'q", style = MaterialTheme.typography.titleMedium)
+                    Text(if (isPhoto) "Hozircha rasm yo'q" else if (isMusic) "Hozircha musiqa yo'q" else "Hozircha video yo'q", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        if (isMusic) "Yuklangan musiqalar shu yerda chiqadi" else "Yuklangan videolar shu yerda chiqadi",
+                        if (isPhoto) "Yuklangan rasmlar shu yerda chiqadi" else if (isMusic) "Yuklangan musiqalar shu yerda chiqadi" else "Yuklangan videolar shu yerda chiqadi",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,

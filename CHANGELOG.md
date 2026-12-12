@@ -2,6 +2,15 @@
 
 Barcha muhim o'zgarishlar shu faylda. Ilovaning o'zida ham «Yangiliklar» oynasida ko'rinadi.
 
+## Kelgusi versiya
+
+### Rasm yuklash
+
+- **Rasm va karusel postlari.** TikTok photo, Instagram, Pinterest va boshqa saytlardagi rasmlarni asl sifatida galereyadagi V-Port albomiga saqlang. Kerakli rasmlarni belgilab olish mumkin
+- **TikTok musiqasi.** Rasm postidagi musiqani ham (MP3) yuklash mumkin
+- **Yangi tugma.** Pastdagi panelda «Rasm» tugmasi paydo bo'ldi: yuklangan rasmlar alohida sahifada
+- **Dvigatelni tekshirish.** Sozlamalar → Muammolarni tekshirish bo'limida rasm dvigateli ishlayaptimi yo'qmi ko'rinadi
+
 ## Versiya 1.3.0 (8-dekabr 2026)
 
 ### Sozlamalar

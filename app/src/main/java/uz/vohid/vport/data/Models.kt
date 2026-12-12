@@ -46,6 +46,8 @@ enum class MusicQuality(val label: String, val arg: String) {
 enum class MediaFormat(val label: String) {
     MP4("MP4"),
     MP3("MP3"),
+    /** Rasm va karusel postlari (galereyaga saqlanadi). */
+    PHOTO("Rasm"),
 }
 
 enum class NetworkMode(val label: String, val hint: String) {
@@ -224,3 +226,27 @@ data class MediaInfo(
     /** Playlist videolari ro'yxati (playlist bo'lmasa bo'sh). */
     val entries: List<PlaylistEntry> = emptyList(),
 )
+
+/** Rasm postidagi bitta fayl: rasm, musiqa (masalan, TikTok) yoki video. [index] 1 dan boshlanadi. */
+@Immutable
+data class PhotoItem(
+    val index: Int,
+    val url: String,
+    val kind: PhotoKind,
+    val ext: String,
+    /** Rasmni ekranda ko'rsatishda kerak bo'ladigan Referer (ba'zi saytlar usiz rasm bermaydi). */
+    val referer: String? = null,
+)
+
+enum class PhotoKind { IMAGE, AUDIO, VIDEO }
+
+/** Rasm posti haqida ma'lumot. */
+@Immutable
+data class PhotoInfo(
+    val title: String,
+    val uploader: String?,
+    val items: List<PhotoItem>,
+) {
+    val imageCount: Int get() = items.count { it.kind == PhotoKind.IMAGE }
+    val thumbnail: String? get() = items.firstOrNull { it.kind == PhotoKind.IMAGE }?.url
+}

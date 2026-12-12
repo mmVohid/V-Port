@@ -31,6 +31,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -121,6 +123,9 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
         }
         Caption("Tuzatgach ortga qaytsangiz, ro'yxat avtomatik yangilanadi.")
 
+        SectionLabel("Rasm dvigateli")
+        PhotoEngineCard()
+
         SectionLabel("Yordam va aloqa")
         SettingsCard {
             ActionRow(
@@ -207,4 +212,47 @@ private fun runChecks(context: Context, saveTree: String?, engineVersion: String
         ),
         Check("Xato jurnali", !errors, if (errors) "Jurnalda xatolar bor: Ilova haqida › Xato jurnali" else "Xatolar yo'q"),
     )
+}
+
+/** Rasm/karusel yuklash dvigateli (gallery-dl) telefonda ishlayaptimi: bir bosishda sinab ko'riladi. */
+@Composable
+private fun PhotoEngineCard() {
+    val scope = rememberCoroutineScope()
+    var running by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
+    SettingsCard {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val ok = result?.first
+            Icon(
+                if (ok == false) Icons.Rounded.Warning else Icons.Rounded.CheckCircle,
+                contentDescription = null,
+                tint = when (ok) {
+                    false -> MaterialTheme.colorScheme.error
+                    true -> MaterialTheme.colorScheme.primary
+                    null -> MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                modifier = Modifier.size(24.dp),
+            )
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Rasm yuklash dvigateli", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    result?.second ?: "TikTok, Instagram va Pinterest rasmlari uchun. Ishlashini tekshiring",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            TextButton(onClick = {
+                if (running) return@TextButton
+                running = true
+                scope.launch {
+                    result = uz.vohid.vport.download.PhotoEngine.selfTest()
+                    running = false
+                }
+            }) { Text(if (running) "Tekshirilmoqda…" else "Tekshirish") }
+        }
+    }
 }

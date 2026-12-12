@@ -448,10 +448,15 @@ object DownloadManager {
 
             mutate(id) { it.copy(detail = "Saqlanmoqda…", progress = 1f) }
             val music = item.format == MediaFormat.MP3
-            // Musiqa: alohida papka, bo'lmasa umumiy papka; standartda Download/V-Port/Musiqa
-            val treeUri = if (music) (s.musicTreeUri ?: s.saveTreeUri) else s.saveTreeUri
-            val defaultFolder = if (music) "$DEFAULT_FOLDER/Musiqa" else DEFAULT_FOLDER
-            val saved = if (treeUri != null) saveToTree(dir, Uri.parse(treeUri)) else saveToDownloads(dir, defaultFolder)
+            val photo = item.format == MediaFormat.PHOTO
+            // Musiqa: alohida papka, bo'lmasa umumiy papka; standartda Download/V-Port/Musiqa. Rasmlar galereyaga tushadi.
+            val treeUri = if (photo) null else if (music) (s.musicTreeUri ?: s.saveTreeUri) else s.saveTreeUri
+            val defaultFolder = if (photo) PHOTO_FOLDER else if (music) "$DEFAULT_FOLDER/Musiqa" else DEFAULT_FOLDER
+            val saved = when {
+                photo -> saveToGallery(dir)
+                treeUri != null -> saveToTree(dir, Uri.parse(treeUri))
+                else -> saveToDownloads(dir, defaultFolder)
+            }
             if (saved.isEmpty()) {
                 // Playlistdagi hamma video avval yuklangan: xato emas, shunchaki yangisi yo'q
                 if (item.playlist && item.skipDownloaded && !item.incognito && skipped > 0) {
@@ -478,6 +483,8 @@ object DownloadManager {
                         if (saved.size > 1) "${saved.size} ta fayl" else null,
                         if (skipped > 0) "$skipped ta o'tkazildi" else null,
                     ).joinToString(" · "),
+                    // Rasmlar: kichik rasm sifatida saqlangan faylning o'zi ko'rsatiladi (tashqi havola ochilmay qolishi mumkin)
+                    thumbnail = if (photo && saved.first().second.startsWith("image/")) saved.first().first else it.thumbnail,
                     savedUri = saved.first().first,
                     mime = saved.first().second,
                     savedTo = if (treeUri != null) describeTree(Uri.parse(treeUri)) else defaultFolder,
@@ -506,7 +513,24 @@ object DownloadManager {
         }
     }
 
+    /** Rasm posti: gallery-dl plagini orqali; fayllar asl holatida (qayta kodlanmaydi) yuklanadi. */
+    private fun buildPhotoRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
+        YoutubeDLRequest("vportphoto:${item.url}").apply {
+            addOption("-o", "${dir.absolutePath}/%(title).60s [%(id)s].%(ext)s")
+            s.speedLimit.arg?.let { addOption("--limit-rate", it) }
+            addOption("--no-mtime")
+            addOption("--no-warnings")
+            addOption("--retries", "5")
+            addOption("--socket-timeout", "20")
+            addOption("--yes-playlist")
+            item.playlistItems?.let { addOption("--playlist-items", it) }
+            PhotoEngine.applyPlugin(this, item.url)
+        }
+
     private fun buildRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
+        if (item.format == MediaFormat.PHOTO) buildPhotoRequest(item, dir, s) else buildVideoRequest(item, dir, s)
+
+    private fun buildVideoRequest(item: DownloadItem, dir: File, s: AppSettings): YoutubeDLRequest =
         YoutubeDLRequest(item.url).apply {
             // Playlistda bir xil sarlavhalar bir-birini bosib ketmasligi uchun shablonda [id] bo'lmasa, qo'shiladi
             val base = FileNameBuilder.patternFor(s.fileNameTemplate, s.customFileName)
@@ -563,8 +587,10 @@ object DownloadManager {
             }
         }
 
-    private fun listResultFiles(dir: File): List<File> {
-        val skip = setOf("part", "ytdl", "temp", "tmp", "json", "jpg", "jpeg", "png", "webp", "vtt", "srt")
+    private fun listResultFiles(dir: File, photo: Boolean = false): List<File> {
+        // Video/musiqada rasmlar muqova (thumbnail) bo'lgani uchun o'tkaziladi; rasm postida esa ular asosiy natija
+        val skip = if (photo) setOf("part", "ytdl", "temp", "tmp", "json", "vtt", "srt")
+        else setOf("part", "ytdl", "temp", "tmp", "json", "jpg", "jpeg", "png", "webp", "vtt", "srt")
         return dir.listFiles { f -> f.isFile && f.extension.lowercase() !in skip }
             ?.sortedBy { it.name }
             .orEmpty()
@@ -588,21 +614,47 @@ object DownloadManager {
     }
 
     /** Vaqtinchalik papkadagi tayyor fayllarni MediaStore orqali Download/V-Port ga ko'chiradi. */
-    private fun saveToDownloads(dir: File, folder: String = DEFAULT_FOLDER): List<Pair<String, String>> {
+    private fun saveToDownloads(dir: File, folder: String = DEFAULT_FOLDER): List<Pair<String, String>> =
+        listResultFiles(dir).map { file -> insertIntoDownloads(file, folder) }
+
+    private fun insertIntoDownloads(file: File, folder: String): Pair<String, String> {
         val resolver = app.contentResolver
-        return listResultFiles(dir).map { file ->
+        val mime = mimeOf(file)
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, file.name)
+            put(MediaStore.Downloads.MIME_TYPE, mime)
+            put(MediaStore.Downloads.RELATIVE_PATH, folder)
+            put(MediaStore.Downloads.IS_PENDING, 1)
+        }
+        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+            ?: throw IllegalStateException("Faylni saqlab bo'lmadi")
+        copyFast(file, uri)
+        resolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
+        return uri.toString() to mime
+    }
+
+    /** Rasmlar galereyadagi Pictures/V-Port albomiga (asl holatda) tushadi; musiqa va video Download/V-Port ga. */
+    private fun saveToGallery(dir: File): List<Pair<String, String>> {
+        val resolver = app.contentResolver
+        return listResultFiles(dir, photo = true).map { file ->
             val mime = mimeOf(file)
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, file.name)
-                put(MediaStore.Downloads.MIME_TYPE, mime)
-                put(MediaStore.Downloads.RELATIVE_PATH, folder)
-                put(MediaStore.Downloads.IS_PENDING, 1)
+            when {
+                mime.startsWith("image/") -> {
+                    val values = ContentValues().apply {
+                        put(MediaStore.Images.Media.DISPLAY_NAME, file.name)
+                        put(MediaStore.Images.Media.MIME_TYPE, mime)
+                        put(MediaStore.Images.Media.RELATIVE_PATH, PHOTO_FOLDER)
+                        put(MediaStore.Images.Media.IS_PENDING, 1)
+                    }
+                    val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                        ?: throw IllegalStateException("Rasmni galereyaga saqlab bo'lmadi")
+                    copyFast(file, uri)
+                    resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
+                    uri.toString() to mime
+                }
+                mime.startsWith("audio/") -> insertIntoDownloads(file, "$DEFAULT_FOLDER/Musiqa")
+                else -> insertIntoDownloads(file, DEFAULT_FOLDER)
             }
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                ?: throw IllegalStateException("Faylni saqlab bo'lmadi")
-            copyFast(file, uri)
-            resolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-            uri.toString() to mime
         }
     }
 

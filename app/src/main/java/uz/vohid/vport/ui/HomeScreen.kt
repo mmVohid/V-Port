@@ -74,6 +74,18 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material.icons.rounded.LibraryMusic
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import uz.vohid.vport.data.PhotoInfo
+import uz.vohid.vport.data.PhotoItem
+import uz.vohid.vport.data.PhotoKind
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -162,23 +174,27 @@ fun HomeScreen(
             .map { list -> list.filter { it.isActive }.map { it.id } }
             .distinctUntilChanged()
     }.collectAsStateWithLifecycle(initialValue = emptyList())
-    // Pastdagi Video / Musiqa tugmalaridagi faol yuklashlar soni
+    // Pastdagi Rasm / Musiqa / Video tugmalaridagi faol yuklashlar soni (video, musiqa, rasm)
     val activeByType by remember {
         DownloadManager.items
             .map { list ->
                 val active = list.filter { it.isActive }
-                active.count { it.format == uz.vohid.vport.data.MediaFormat.MP4 } to active.count { it.format == uz.vohid.vport.data.MediaFormat.MP3 }
+                Triple(
+                    active.count { it.format == uz.vohid.vport.data.MediaFormat.MP4 },
+                    active.count { it.format == uz.vohid.vport.data.MediaFormat.MP3 },
+                    active.count { it.format == uz.vohid.vport.data.MediaFormat.PHOTO },
+                )
             }
             .distinctUntilChanged()
-    }.collectAsStateWithLifecycle(initialValue = 0 to 0)
+    }.collectAsStateWithLifecycle(initialValue = Triple(0, 0, 0))
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val focus = LocalFocusManager.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Ma'lumot kelganda klaviatura yopiladi: "Yuklash" tugmasi va sifat tanlovi ko'rinib qoladi
-    LaunchedEffect(ui.info != null) {
-        if (ui.info != null) {
+    LaunchedEffect(ui.info != null || ui.photo != null) {
+        if (ui.info != null || ui.photo != null) {
             keyboard?.hide()
             focus.clearFocus()
         }
@@ -339,6 +355,35 @@ fun HomeScreen(
                 }
             }
 
+            ui.photo?.let { photo ->
+                item(key = "photo-header") {
+                    PhotoHeader(
+                        photo = photo,
+                        selected = ui.photoSelected.size,
+                        onCancel = { vm.onUrlChange("") },
+                        onAll = { vm.setAllPhotos(true) },
+                        onNone = { vm.setAllPhotos(false) },
+                    )
+                }
+                val rows = photo.items.chunked(PHOTO_COLUMNS)
+                items(rows.size, key = { "photo-row-$it" }, contentType = { "photo-row" }) { i ->
+                    PhotoRow(
+                        row = rows[i],
+                        selected = ui.photoSelected,
+                        onToggle = vm::togglePhoto,
+                        modifier = Modifier.animateItem(),
+                    )
+                }
+                item(key = "photo-note") {
+                    Text(
+                        text = "Rasmlar asl sifatida galereyadagi V-Port albomiga saqlanadi. Boshqalarning rasmlarini ruxsatsiz qayta joylamang.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
+            }
+
             if (activeIds.isNotEmpty()) {
                 item(key = "active-header") {
                     Text(
@@ -350,7 +395,7 @@ fun HomeScreen(
                 items(activeIds, key = { it }, contentType = { "download" }) { id ->
                     ActiveDownloadRow(id = id, modifier = Modifier.animateItem())
                 }
-            } else if (ui.info == null && !ui.fetching && ui.error == null) {
+            } else if (ui.info == null && ui.photo == null && !ui.fetching && ui.error == null) {
                 item(key = "empty") { EmptyState() }
             }
         }
@@ -362,14 +407,17 @@ fun HomeScreen(
         ) {
             FloatingBar(
                 onPaste = pasteFromClipboard,
+                onPhotos = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.PHOTO) },
                 onVideos = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP4) },
                 onMusic = { onOpenDownloads(uz.vohid.vport.data.MediaFormat.MP3) },
                 videoActive = activeByType.first,
                 musicActive = activeByType.second,
+                photoActive = activeByType.third,
                 downloadLabel = run {
                     val bulk = ui.bulk
                     val info = ui.info
                     when {
+                        ui.photo != null -> "Rasmlarni yuklash (${ui.photoSelected.size})"
                         bulk != null ->
                             if (bulk.selectable) "Tanlanganlarni yuklash (${bulk.selected.size})" else "${bulk.urls.size} ta havolani yuklash"
                         info != null ->
@@ -377,12 +425,17 @@ fun HomeScreen(
                         else -> null
                     }
                 },
-                downloadEnabled = (ui.bulk?.selected?.isNotEmpty() ?: true) && ui.selectedEntries?.isEmpty() != true,
+                downloadEnabled = (ui.bulk?.selected?.isNotEmpty() ?: true) && ui.selectedEntries?.isEmpty() != true &&
+                    (ui.photo == null || ui.photoSelected.isNotEmpty()),
                 onDownload = {
                     focus.clearFocus()
                     keyboard?.hide()
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    if (ui.bulk != null) vm.downloadBulk() else vm.download()
+                    when {
+                        ui.bulk != null -> vm.downloadBulk()
+                        ui.photo != null -> vm.downloadPhoto()
+                        else -> vm.download()
+                    }
                 },
             )
         }
@@ -769,10 +822,12 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
 @Composable
 private fun FloatingBar(
     onPaste: () -> Unit,
+    onPhotos: () -> Unit,
     onVideos: () -> Unit,
     onMusic: () -> Unit,
     videoActive: Int,
     musicActive: Int,
+    photoActive: Int,
     /** null bo'lsa — oddiy panel; bo'lmasa asosiy tugma "yuklash" ga aylanadi. */
     downloadLabel: String?,
     downloadEnabled: Boolean,
@@ -782,6 +837,7 @@ private fun FloatingBar(
     val downloadSource = remember { MutableInteractionSource() }
     val setSource = remember { MutableInteractionSource() }
     val dlSource = remember { MutableInteractionSource() }
+    val photoSource = remember { MutableInteractionSource() }
     val side = adaptiveSidePadding()
     Row(
         modifier = Modifier
@@ -805,7 +861,12 @@ private fun FloatingBar(
                 ) {
                     Icon(Icons.Rounded.ContentPaste, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Havolani joylash", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    Text(
+                        "Havolani joylash",
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             } else {
                 Button(
@@ -825,10 +886,21 @@ private fun FloatingBar(
         }
         if (downloadLabel == null) {
             FilledTonalIconButton(
+                onClick = onPhotos,
+                interactionSource = photoSource,
+                modifier = Modifier
+                    .size(48.dp)
+                    .pressScale(photoSource),
+            ) {
+                BadgedBox(badge = { if (photoActive > 0) Badge { Text("$photoActive") } }) {
+                    Icon(Icons.Rounded.PhotoLibrary, contentDescription = "Rasm yuklashlari")
+                }
+            }
+            FilledTonalIconButton(
                 onClick = onMusic,
                 interactionSource = dlSource,
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(48.dp)
                     .pressScale(dlSource),
             ) {
                 BadgedBox(badge = { if (musicActive > 0) Badge { Text("$musicActive") } }) {
@@ -839,7 +911,7 @@ private fun FloatingBar(
                 onClick = onVideos,
                 interactionSource = setSource,
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(48.dp)
                     .pressScale(setSource),
             ) {
                 BadgedBox(badge = { if (videoActive > 0) Badge { Text("$videoActive") } }) {
@@ -1042,6 +1114,139 @@ private fun PlaylistPickerSheet(
                     .height(52.dp),
             ) {
                 Text("Tayyor (${selected.size})", style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}
+
+private const val PHOTO_COLUMNS = 3
+
+/** Rasm posti sarlavhasi: nechta fayl topilgani va hammasini belgilash/bekor qilish. */
+@Composable
+private fun PhotoHeader(photo: PhotoInfo, selected: Int, onCancel: () -> Unit, onAll: () -> Unit, onNone: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)),
+        shape = RoundedCornerShape(20.dp),
+        colors = glassCardColors(),
+    ) {
+        Column(Modifier.padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = photo.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    val audio = photo.items.count { it.kind == PhotoKind.AUDIO }
+                    val parts = listOfNotNull(
+                        photo.uploader,
+                        "${photo.imageCount} ta rasm".takeIf { photo.imageCount > 0 },
+                        "musiqa bor".takeIf { audio > 0 },
+                    )
+                    Text(
+                        text = parts.joinToString(" · ").ifBlank { "Fayllar topildi" },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                TextButton(onClick = onCancel) { Text("Bekor qilish") }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onAll) { Text("Hammasi") }
+                TextButton(onClick = onNone) { Text("Hech biri") }
+                Spacer(Modifier.weight(1f))
+                Text(
+                    text = "$selected/${photo.items.size} tanlandi",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(end = 8.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PhotoRow(row: List<PhotoItem>, selected: Set<Int>, onToggle: (Int) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        row.forEach { item ->
+            PhotoCell(
+                item = item,
+                checked = item.index in selected,
+                onToggle = { onToggle(item.index) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+        // Oxirgi qator to'lmasa, kataklar bir xil kenglikda qoladi
+        repeat(PHOTO_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+    }
+}
+
+/** Bitta rasm (yoki musiqa/video) katagi: bosilganda belgilanadi. */
+@Composable
+private fun PhotoCell(item: PhotoItem, checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(14.dp)
+    val context = LocalContext.current
+    val label = when (item.kind) {
+        PhotoKind.IMAGE -> "Rasm ${item.index}"
+        PhotoKind.AUDIO -> "Musiqa"
+        PhotoKind.VIDEO -> "Video ${item.index}"
+    }
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .clip(shape)
+            .background(scheme.surfaceContainerHighest)
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (item.kind == PhotoKind.IMAGE) {
+            AsyncImage(
+                model = ImageRequest.Builder(context)
+                    .data(item.url)
+                    .apply { item.referer?.let { addHeader("Referer", it) } }
+                    .crossfade(true)
+                    .build(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Icon(
+                    imageVector = if (item.kind == PhotoKind.AUDIO) Icons.Rounded.MusicNote else Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    tint = scheme.onSurfaceVariant,
+                    modifier = Modifier.size(32.dp),
+                )
+                Text(
+                    text = if (item.kind == PhotoKind.AUDIO) "Musiqa" else "Video",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (checked) {
+            Box(Modifier.fillMaxSize().border(3.dp, scheme.primary, shape))
+        }
+        // Belgi: tanlanganda ichida galochka bor (faqat rangga tayanmaydi)
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(8.dp)
+                .size(24.dp)
+                .clip(CircleShape)
+                .background(if (checked) scheme.primary else Color.Black.copy(alpha = 0.35f))
+                .border(1.5.dp, if (checked) scheme.primary else Color.White, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checked) {
+                Icon(Icons.Rounded.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(16.dp))
             }
         }
     }

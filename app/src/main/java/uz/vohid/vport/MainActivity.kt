@@ -314,8 +314,12 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                             }
                         },
                         onPlay = { id ->
-                            val isMusic = DownloadManager.items.value.firstOrNull { it.id == id }?.format == uz.vohid.vport.data.MediaFormat.MP3
-                            nav.navigate(if (isMusic) "music/$id" else "player/$id")
+                            val item = DownloadManager.items.value.firstOrNull { it.id == id }
+                            when {
+                                item?.format == uz.vohid.vport.data.MediaFormat.PHOTO -> uz.vohid.vport.ui.openFile(context, item)
+                                item?.format == uz.vohid.vport.data.MediaFormat.MP3 -> nav.navigate("music/$id")
+                                else -> nav.navigate("player/$id")
+                            }
                         },
                         onBack = { nav.popBackStack() },
                     )
