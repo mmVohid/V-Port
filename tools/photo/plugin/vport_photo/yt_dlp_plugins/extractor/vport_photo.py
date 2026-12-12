@@ -6,6 +6,7 @@ Yuklashni yt-dlp o'zi bajaradi: shu sababli progress, bekor qilish va qayta urin
 
 Maxsus havola: "vportphoto:selftest" — dvigatel sinovi (Python, gallery-dl va requests versiyalari).
 """
+import logging
 import os
 import sys
 
@@ -28,6 +29,23 @@ def _prepare_path():
     cert = os.environ.get('SSL_CERT_FILE')
     if cert and os.path.isfile(cert):
         os.environ.setdefault('REQUESTS_CA_BUNDLE', cert)
+
+
+class _LogCollector(logging.Handler):
+    """gallery-dl xabarlarini yig'adi: u xatolarni tashlamay, jurnalga yozadi. Sababi foydalanuvchiga ko'rsatiladi."""
+
+    def __init__(self):
+        super().__init__(level=logging.WARNING)
+        self.lines = []
+
+    def emit(self, record):
+        try:
+            self.lines.append(record.getMessage())
+        except Exception:  # noqa: BLE001
+            pass
+
+    def summary(self):
+        return '; '.join(dict.fromkeys(self.lines[-3:]))[:300]
 
 
 def _text(value):
@@ -77,6 +95,8 @@ class VPortPhotoIE(InfoExtractor):
         meta = {}
         entries = []
         post_id = None
+        collector = _LogCollector()
+        logging.getLogger().addHandler(collector)
         try:
             for msg in extr:
                 kind = msg[0]
@@ -118,11 +138,17 @@ class VPortPhotoIE(InfoExtractor):
             raise
         except Exception as e:  # noqa: BLE001
             if not entries:
-                raise ExtractorError(f'Rasmlarni olib bo\'lmadi: {type(e).__name__}: {e}', expected=False)
+                why = collector.summary()
+                raise ExtractorError(
+                    f'Rasmlarni olib bo\'lmadi: {type(e).__name__}: {e}' + (f' ({why})' if why else ''), expected=False)
+        finally:
+            logging.getLogger().removeHandler(collector)
 
         if not entries:
+            why = collector.summary()
             raise ExtractorError(
-                "Rasm topilmadi. Post yopiq bo'lishi yoki sayt kirishni (cookie) talab qilishi mumkin", expected=True)
+                "Rasm topilmadi. Post yopiq bo'lishi yoki sayt kirishni (cookie) talab qilishi mumkin"
+                + (f'. Sayt javobi: {why}' if why else ''), expected=True)
 
         title = _text(meta.get('title')) or _text(meta.get('description')) or entries[0]['title']
         return self.playlist_result(

@@ -441,12 +441,14 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 // Yangi kiritish tufayli bekor qilingan bo'lsa, xato ko'rsatilmaydi
                 currentCoroutineContext().ensureActive()
                 // Video topilmadi: bu rasm posti bo'lishi mumkin (Instagram, TikTok...). Rasm dvigateli sinab ko'riladi
+                var photoFailure: Throwable? = null
                 if (!PhotoEngine.isPhotoOnly(url) && PhotoEngine.mayHavePhotos(url)) {
                     val photo = try {
                         PhotoEngine.fetch(url)
                     } catch (c: CancellationException) {
                         throw c
-                    } catch (_: Throwable) {
+                    } catch (t: Throwable) {
+                        photoFailure = t
                         null
                     }
                     if (photo != null) {
@@ -454,7 +456,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                         return@launch
                     }
                 }
-                _ui.update { it.copy(fetching = false, error = friendlyError(e), errorDetail = errorReport(e)) }
+                // "Video formati yo'q" — bu odatda rasm posti: shunda rasm dvigatelining xatosi (sababi bilan) ko'rsatiladi
+                val noVideo = e.message.orEmpty().contains("No video", ignoreCase = true)
+                val shown = if (noVideo && photoFailure != null) photoFailure else e
+                val detail = errorReport(e) + (photoFailure?.let { "\n\n[Rasm dvigateli]\n" + errorReport(it) }.orEmpty())
+                _ui.update { it.copy(fetching = false, error = friendlyError(shown), errorDetail = detail) }
             }
         }
     }
