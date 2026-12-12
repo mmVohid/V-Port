@@ -219,18 +219,11 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 },
             )
             RowDivider()
-            ActionRow(
-                icon = Icons.Rounded.Notifications,
-                title = "Tizim sozlamalari",
-                subtitle = "Kanallar va qulf ekrani",
-                onClick = { openNotificationSettings() },
-            )
-            RowDivider()
             var more by remember { mutableStateOf(false) }
             ActionRow(
                 icon = Icons.Rounded.Tune,
                 title = "Qöşimça sozlamalar",
-                subtitle = "Tovuş, jim soatlar, tebraniş, xabar körinişi",
+                subtitle = "Buferdan yuklaş, tovuş, jim soatlar, tebraniş",
                 onClick = { more = !more },
                 trailing = {
                     Icon(
@@ -248,20 +241,6 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 subtitle = "Bildirişnoma panelida havolani bir bosişda yuklaydi",
                 checked = settings.clipShortcut,
                 onChange = vm::setClipShortcut,
-            )
-            RowDivider()
-            SwitchRow(
-                title = "Hamma tugaganda bitta xabar",
-                subtitle = if (settings.notifySummary) "Navbat tugaganda umumiy xabar" else "Har yuklaş uçun alohida xabar",
-                checked = settings.notifySummary,
-                onChange = vm::setNotifySummary,
-            )
-            RowDivider()
-            SwitchRow(
-                title = "Batafsil xabar",
-                subtitle = "Tugmalar (Pauza, Oçiş, Ulaşiş) va yuklaş tezligi",
-                checked = settings.notifyProgressActions || settings.notifyResultActions || settings.notifyDetail,
-                onChange = vm::setNotifyRich,
             )
             RowDivider()
             SoundRow("Tugaş tovuşi", settings.doneSound, uz.vohid.vport.notify.ResultChannels.KIND_DONE, vm::setDoneSound)

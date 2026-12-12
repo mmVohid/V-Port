@@ -74,10 +74,9 @@ class DownloadService : Service() {
                 notified += item.id
                 val want = if (item.status == Status.DONE) cfg.notifyOnDone else cfg.notifyOnError
                 if (!want) return@forEach
-                if (cfg.notifySummary) batch += item else nm.notify(resultId(item.id), buildResult(item))
+                batch += item
             }
         }
-        if (!cfg.notifySummary) batch.clear()
 
         val waiting = items.count { it.status == Status.FAILED && DownloadManager.willAutoRetry(it.id) }
         val queueEnded = prevActive > 0 && active.isEmpty() && waiting == 0
@@ -109,7 +108,7 @@ class DownloadService : Service() {
             val current = active.firstOrNull { it.status == Status.RUNNING } ?: active.first()
             val pct = (current.progress * 100).toInt()
             val title = if (active.size > 1) "Yuklanmoqda (${active.size} ta)" else "Yuklanmoqda"
-            nm.notify(NOTIF_ID, build(title, current.title, pct, sub = current.detail.takeIf { cfg.notifyDetail && it.isNotBlank() }, actions = cfg.notifyProgressActions))
+            nm.notify(NOTIF_ID, build(title, current.title, pct, sub = current.detail.takeIf { it.isNotBlank() }, actions = true))
         }
     }
 
@@ -143,7 +142,7 @@ class DownloadService : Service() {
             .setAutoCancel(true)
             .setContentIntent(openApp())
         val uri = item.savedUri
-        if (ok && cfg.notifyResultActions && uri != null) {
+        if (ok && uri != null) {
             val code = (item.id.hashCode() and 0x7fffffff) % 500_000
             val data = android.net.Uri.parse(uri)
             val mime = item.mime ?: "*/*"

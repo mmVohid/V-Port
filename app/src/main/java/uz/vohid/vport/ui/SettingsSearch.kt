@@ -38,8 +38,6 @@ object SettingsIndex {
         SettingsEntry("Bildirişnomalar", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "xabar bildirişnoma ruxsat", section = "Bildirişnomalar"),
         SettingsEntry("Bildirişnoma tovuşi", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "tovuş melodiya ovoz signal xabar", section = "Qöşimça sozlamalar"),
         SettingsEntry("Jim soatlar", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "jim tun uyqu bezovta qilmang tovuşsiz vaqt", section = "Qöşimça sozlamalar"),
-        SettingsEntry("Hamma tugaganda bitta xabar", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "umumiy xabar yiğma navbat", section = "Qöşimça sozlamalar"),
-        SettingsEntry("Batafsil xabar (tugmalar, tezlik)", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "tugma pauza bekor oçiş ulaşiş davom tezlik qolgan vaqt batafsil", section = "Qöşimça sozlamalar"),
         SettingsEntry("Tugaş signali (tebraniş)", "Bildirişnomalar", SettingsRoutes.DL_COMFORT, "vibratsiya tebraniş signal", section = "Qöşimça sozlamalar"),
         SettingsEntry("Keşni tozalaş", "Yuklaş va xotira › Xotira va batareya", SettingsRoutes.DL_STORAGE, "keş xotira tozalaş vaqtinçalik", section = "Keş"),
         SettingsEntry("Inkognito rejimi", "Maxfiylik", SettingsRoutes.PRIVACY, "inkognito maxfiy tarix"),
