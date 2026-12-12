@@ -2,10 +2,11 @@
 
 Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynasida körinadi.
 
-## Kelgusi versiya
+## Versiya 1.4.0 (12-dekabr 2026)
 
 ### Sozlamalar ixçamlaştirildi
 
+- **«Yangiliklar» oynasi ixçam.** Faqat oxirgi versiya oçiq, har bir yangilikning matni bosilsa oçiladi. «Ilova haqida»da «Qöllab-quvvatlaş» bölimi (GitHub yulduzça)
 - **«Yuklovçi va yangilaniş» ixçam.** Ikkala yuklovçi bitta kartada, yonida «Yangilaş» tugmasi. Kanal va mutaxassis sozlamalari «Qöşimça»da
 - **«Yuklaş va xotira» 4 bölimga qisqardi.** Video va musiqa bitta sahifada. Tezlaştiriş va batareya «Tarmoq va tezlik»da, fayl nomi «Fayllar va xotira»da
 - **Yangi versiya xabari doimiy yoqilgan.** Tumbler olib taşlandi

@@ -40,6 +40,8 @@ import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.PlaylistAddCheck
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.TabletAndroid
 import androidx.compose.material.icons.rounded.Speed
@@ -75,6 +77,43 @@ data class ChangeEntry(val id: String, val title: String, val date: String?, val
 /** "Yangiliklar" ro'yxati. Yangi yozuv qo'shilganda [LATEST_ID] o'zgaradi va belgi (nuqta) yana chiqadi. */
 object Changelog {
     val entries: List<ChangeEntry> = listOf(
+        ChangeEntry(
+            id = "v1.4.0",
+            title = "Versiya 1.4.0",
+            date = "12-dekabr 2026",
+            items = listOf(
+                ChangeItem(
+                    Icons.Rounded.Image,
+                    "Rasm yuklaş",
+                    "TikTok, Instagram va Pinterest rasmlari asl sifatida galereyadagi V-Port albomiga saqlanadi. Akkaunt kerak emas, oçiq postlar yuklanadi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Bolt,
+                    "Tezkor yuklaş avtomatik",
+                    "Havola video yoki rasm ekanini ilova özi aniqlaydi. Pastdagi panelda «Rasm» tugmasi paydo böldi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Translate,
+                    "Yangi özbek alifbosi",
+                    "Ö, Ğ, Ş, Ç harflari va tutuq belgisi. Qidiruv eski va yangi yozuvda işlaydi",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    "Sozlamalar ixçam",
+                    "Yuklaş va xotira 4 bölimga qisqardi: Video va musiqa, Tarmoq va tezlik, Havolalar va playlist, Fayllar va xotira",
+                ),
+                ChangeItem(
+                    Icons.Rounded.SystemUpdate,
+                    "Yuklovçi va yangilaniş",
+                    "Video va rasm yuklovçisini bir joydan yangilaş mumkin. Muammolarni tekşiriş şu yerda",
+                ),
+                ChangeItem(
+                    Icons.Rounded.Notifications,
+                    "Bildirişnomalar sodda",
+                    "Batafsil xabar doimiy yoqilgan, ortiqça sozlamalar olib taşlandi",
+                ),
+            ),
+        ),
         ChangeEntry(
             id = "v1.3.0",
             title = "Versiya 1.3.0",
