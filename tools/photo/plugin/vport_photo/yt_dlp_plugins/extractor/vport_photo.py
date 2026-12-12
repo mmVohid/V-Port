@@ -6,9 +6,13 @@ Yuklashni yt-dlp o'zi bajaradi: shu sababli progress, bekor qilish va qayta urin
 
 Maxsus havola: "vportphoto:selftest" — dvigatel sinovi (Python, gallery-dl va requests versiyalari).
 """
+import html as _html
+import json
 import logging
 import os
+import re
 import sys
+import urllib.request
 
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import ExtractorError
@@ -52,6 +56,52 @@ def _text(value):
     return value.strip() if isinstance(value, str) and value.strip() else None
 
 
+_IG_URL = re.compile(r'https?://(?:www\.)?instagram\.com/(?:[^/?#]+/)?(?:p|tv)/(?P<code>[\w-]+)')
+_IG_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
+          'Chrome/124.0.0.0 Safari/537.36')
+
+
+def _ig_fetch(code):
+    req = urllib.request.Request(
+        f'https://www.instagram.com/p/{code}/embed/captioned/',
+        headers={'User-Agent': _IG_UA, 'Accept-Language': 'en-US,en;q=0.9'})
+    with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310
+        return r.read().decode('utf-8', 'replace')
+
+
+def _ig_parse_embed(page):
+    """Instagram'ning ochiq "embed" sahifasidan rasmlarni oladi (akkaunt kerak emas).
+    Qaytaradi: (sarlavha, muallif, [(url, 'image'|'video'), ...])."""
+    title = user = None
+    items = []
+    m = re.search(r'"contextJSON"\s*:\s*"((?:[^"\\]|\\.)*)"', page)
+    if m:
+        try:
+            ctx = json.loads(json.loads('"' + m.group(1) + '"'))
+            media = ((ctx.get('gql_data') or {}).get('shortcode_media')) or ctx.get('shortcode_media') or {}
+            user = _text(((media.get('owner') or {}).get('username')))
+            cap = ((media.get('edge_media_to_caption') or {}).get('edges') or [])
+            if cap:
+                title = _text(((cap[0].get('node') or {}).get('text')))
+            nodes = [e.get('node') or {} for e in ((media.get('edge_sidecar_to_children') or {}).get('edges') or [])]
+            for n in nodes or [media]:
+                if n.get('is_video') and n.get('video_url'):
+                    items.append((n['video_url'], 'video'))
+                elif n.get('display_url'):
+                    items.append((n['display_url'], 'image'))
+        except Exception:  # noqa: BLE001
+            items = []
+    if not items:
+        for mm in re.finditer(r'<img[^>]+class="[^"]*EmbeddedMediaImage[^"]*"[^>]*>', page):
+            src = re.search(r'\ssrc="([^"]+)"', mm.group(0))
+            if src:
+                items.append((_html.unescape(src.group(1)), 'image'))
+    if not user:
+        u = re.search(r'class="[^"]*UsernameText[^"]*"[^>]*>([^<]+)<', page)
+        user = _text(u.group(1)) if u else None
+    return title, user, items
+
+
 class VPortPhotoIE(InfoExtractor):
     IE_NAME = 'vportphoto'
     _VALID_URL = r'vportphoto:(?P<target>.+)'
@@ -61,6 +111,29 @@ class VPortPhotoIE(InfoExtractor):
         _prepare_path()
         if target == 'selftest':
             return self._selftest()
+
+        ig = _IG_URL.match(target)
+        if ig:
+            code = ig.group('code')
+            try:
+                title, user, found = _ig_parse_embed(_ig_fetch(code))
+            except Exception as e:  # noqa: BLE001
+                self.to_screen(f'Instagram embed: {type(e).__name__}: {e}')
+                found = []
+            if found:
+                entries = []
+                for n, (u, kind) in enumerate(found[:MAX_ENTRIES], 1):
+                    ext = u.split('?')[0].rsplit('.', 1)[-1].lower()
+                    if len(ext) > 5 or not ext.isalnum():
+                        ext = 'mp4' if kind == 'video' else 'jpg'
+                    e = {'id': f'{code}_{n:02d}', 'title': (title or 'Instagram')[:80], 'url': u, 'ext': ext,
+                         'http_headers': {'User-Agent': _IG_UA, 'Referer': 'https://www.instagram.com/'},
+                         'vport_kind': kind, 'uploader': user}
+                    if kind == 'image':
+                        e['thumbnail'] = u
+                    entries.append(e)
+                return self.playlist_result(entries, playlist_id=code,
+                                            playlist_title=(title or 'Instagram')[:80], uploader=user)
 
         try:
             from gallery_dl import config, extractor

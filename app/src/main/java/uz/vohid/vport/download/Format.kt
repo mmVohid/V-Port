@@ -53,7 +53,7 @@ private fun classify(msg: String): ErrorKind? {
     val low = msg.lowercase()
     return when {
         isLoginError(msg) ->
-            ErrorKind("Bu post uchun akkauntga kirish kerak (masalan, Instagram). Sozlamalar → Maxfiylik → Cookies bo'limidan saytga kiring", ErrorAction.OPEN_COOKIES)
+            ErrorKind("Bu post yopiq yoki sayt uni loginsiz bermadi. Ochiq postlar akkauntsiz yuklanadi; yopiq postlar uchun Sozlamalar → Maxfiylik → Cookies bo'limi ixtiyoriy", ErrorAction.OPEN_COOKIES)
         "unsupported url" in low -> ErrorKind("Bu havola qo'llab-quvvatlanmaydi")
         isNetworkText(low) -> ErrorKind("Internet aloqasini tekshiring")
         "no space left" in low -> ErrorKind("Telefon xotirasi to'ldi. Joy bo'shatib qayta urinib ko'ring")
