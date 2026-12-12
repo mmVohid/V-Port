@@ -82,7 +82,7 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Tezkor video yuklash"
+            android:label="Tezkor yuklash"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">

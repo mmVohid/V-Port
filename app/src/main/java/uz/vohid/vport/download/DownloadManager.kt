@@ -161,9 +161,10 @@ object DownloadManager {
 
     /**
      * "Tezkor yuklash": havola ulashilganda ilova ochilmasdan, sozlamalardagi standart
-     * tur/sifat bilan orqa fonda yuklashni boshlaydi.
+     * tur/sifat bilan orqa fonda yuklashni boshlaydi. [auto] bo'lsa: video bo'lsa video (MP4),
+     * rasm post bo'lsa barcha rasmlar yuklanadi.
      */
-    fun quickDownload(rawUrl: String, format: MediaFormat? = null) {
+    fun quickDownload(rawUrl: String, format: MediaFormat? = null, auto: Boolean = false) {
         val url = UrlCleaner.clean(rawUrl)
         val id = UUID.randomUUID().toString()
         scope.launch {
@@ -185,23 +186,64 @@ object DownloadManager {
             startService()
             try {
                 val noPlaylist = url.contains("v=") && url.contains("list=")
-                // processId = id: shu id bilan "Bekor qilish" ma'lumot olishni ham to'xtatadi
-                val info = infoGate.withPermit {
-                    if (get(id)?.status == Status.CANCELED) return@launch
-                    InfoFetcher.fetch(
-                        url, noPlaylist, processId = id,
-                        cancelled = { get(id)?.status == Status.CANCELED },
-                    )
+                var info: uz.vohid.vport.data.MediaInfo? = null
+                var photo: uz.vohid.vport.data.PhotoInfo? = null
+                if (auto && PhotoEngine.isPhotoOnly(url)) {
+                    photo = infoGate.withPermit {
+                        if (get(id)?.status == Status.CANCELED) return@launch
+                        PhotoEngine.fetch(url, cancelled = { get(id)?.status == Status.CANCELED })
+                    }
+                } else {
+                    try {
+                        // processId = id: shu id bilan "Bekor qilish" ma'lumot olishni ham to'xtatadi
+                        info = infoGate.withPermit {
+                            if (get(id)?.status == Status.CANCELED) return@launch
+                            InfoFetcher.fetch(
+                                url, noPlaylist, processId = id,
+                                cancelled = { get(id)?.status == Status.CANCELED },
+                            )
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        // Avtomatik rejim: video topilmasa, post rasm bo'lishi mumkin
+                        if (!auto || !PhotoEngine.mayHavePhotos(url)) throw e
+                        photo = try {
+                            infoGate.withPermit {
+                                if (get(id)?.status == Status.CANCELED) return@launch
+                                PhotoEngine.fetch(url, cancelled = { get(id)?.status == Status.CANCELED })
+                            }
+                        } catch (pe: CancellationException) {
+                            throw pe
+                        } catch (pe: Throwable) {
+                            throw if (e.message.orEmpty().contains("no video", ignoreCase = true)) pe else e
+                        }
+                    }
                 }
                 if (get(id)?.status == Status.CANCELED) return@launch
-                mutate(id) {
-                    it.copy(
-                        title = info.title,
-                        thumbnail = info.thumbnail,
-                        uploader = info.uploader,
-                        playlist = info.isPlaylist,
-                        detail = "",
-                    )
+                val ph = photo
+                val mi = info
+                if (ph != null) {
+                    mutate(id) {
+                        it.copy(
+                            title = ph.title,
+                            thumbnail = ph.thumbnail,
+                            uploader = ph.uploader,
+                            format = MediaFormat.PHOTO,
+                            playlist = ph.items.size > 1,
+                            detail = "",
+                        )
+                    }
+                } else if (mi != null) {
+                    mutate(id) {
+                        it.copy(
+                            title = mi.title,
+                            thumbnail = mi.thumbnail,
+                            uploader = mi.uploader,
+                            playlist = mi.isPlaylist,
+                            detail = "",
+                        )
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e

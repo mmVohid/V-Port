@@ -445,7 +445,7 @@ internal fun openUrl(context: android.content.Context, url: String) {
 internal val GUIDE = listOf(
     "1. Yuklash" to "Havolani nusxalang va «Joylash» ni bosing, so'ng «Videoni yuklash». " +
         "Yoki boshqa ilovada «Ulashish» → «V-Port».",
-    "2. Tezkor yuklash" to "Ulashishda «Tezkor video yuklash» yoki «Tezkor musiqa yuklash» ni tanlasangiz, ilova ochilmasdan fonda MP4 yoki MP3 yuklanadi. «Ilovani ochish» havolani ilovaga qo'yadi.",
+    "2. Tezkor yuklash" to "Ulashishda «Tezkor yuklash» ni tanlasangiz, ilova ochilmasdan fonda yuklanadi: video bo'lsa MP4, rasm post bo'lsa barcha rasmlar. «Tezkor musiqa yuklash» MP3 yuklaydi. «Ilovani ochish» havolani ilovaga qo'yadi.",
     "3. Yuklashlar" to "Pastdagi yuklashlar ikonkasi ro'yxatni ochadi. Bir vaqtda 2 ta video yuklanadi, qolganlari " +
         "navbatda kutadi. Tugaganini chapga surib o'chirasiz.",
     "4. Video ochilmasa" to "Instagram kabi saytlar uchun Maxfiylik → Cookies bo'limida saytga kiring.",

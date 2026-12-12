@@ -9,6 +9,7 @@ Barcha muhim o'zgarishlar shu faylda. Ilovaning o'zida ham «Yangiliklar» oynas
 - **Rasm va karusel postlari.** TikTok photo, Instagram, Pinterest va boshqa saytlardagi rasmlarni asl sifatida galereyadagi V-Port albomiga saqlang. Kerakli rasmlarni belgilab olish mumkin
 - **TikTok musiqasi.** Rasm postidagi musiqani ham (MP3) yuklash mumkin
 - **Yangi tugma.** Pastdagi panelda «Rasm» tugmasi paydo bo'ldi: yuklangan rasmlar alohida sahifada
+- **Tezkor yuklash avtomatik.** Ulashish menyusidagi «Tezkor yuklash» havola videomi yoki rasm postmi, o'zi aniqlaydi: video MP4 bo'ladi, rasmlar galereyaga tushadi
 - **Dvigatelni tekshirish.** Sozlamalar → Muammolarni tekshirish bo'limida rasm dvigateli ishlayaptimi yo'qmi ko'rinadi
 
 ## Versiya 1.3.0 (8-dekabr 2026)
