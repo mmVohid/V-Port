@@ -862,8 +862,8 @@ private fun FloatingBar(
                     Icon(Icons.Rounded.ContentPaste, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "Havolani joylash",
-                        style = MaterialTheme.typography.titleSmall,
+                        "Joylash",
+                        style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

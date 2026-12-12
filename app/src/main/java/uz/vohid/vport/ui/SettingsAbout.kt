@@ -443,7 +443,7 @@ internal fun openUrl(context: android.content.Context, url: String) {
 // ======================= Umumiy qismlar =======================
 
 internal val GUIDE = listOf(
-    "1. Yuklash" to "Havolani nusxalang va «Havolani joylash» ni bosing, so'ng «Videoni yuklash». " +
+    "1. Yuklash" to "Havolani nusxalang va «Joylash» ni bosing, so'ng «Videoni yuklash». " +
         "Yoki boshqa ilovada «Ulashish» → «V-Port».",
     "2. Tezkor yuklash" to "Ulashishda «Tezkor video yuklash» yoki «Tezkor musiqa yuklash» ni tanlasangiz, ilova ochilmasdan fonda MP4 yoki MP3 yuklanadi. «Ilovani ochish» havolani ilovaga qo'yadi.",
     "3. Yuklashlar" to "Pastdagi yuklashlar ikonkasi ro'yxatni ochadi. Bir vaqtda 2 ta video yuklanadi, qolganlari " +
@@ -462,7 +462,7 @@ fun GuideScreen(onBack: () -> Unit) {
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 QuickStep(1, Icons.Rounded.ContentCopy, "Havolani nusxalang")
-                QuickStep(2, Icons.Rounded.Link, "«Havolani joylash» ni bosing")
+                QuickStep(2, Icons.Rounded.Link, "«Joylash» ni bosing")
                 QuickStep(3, Icons.Rounded.CloudDownload, "Yuklashni kuzating")
             }
         }

@@ -53,7 +53,7 @@ private fun classify(msg: String): ErrorKind? {
     val low = msg.lowercase()
     return when {
         isLoginError(msg) ->
-            ErrorKind("Bu video uchun akkauntga kirish kerak. Sozlamalar → Maxfiylik → Cookies bo'limidan saytga kiring", ErrorAction.OPEN_COOKIES)
+            ErrorKind("Bu post uchun akkauntga kirish kerak (masalan, Instagram). Sozlamalar → Maxfiylik → Cookies bo'limidan saytga kiring", ErrorAction.OPEN_COOKIES)
         "unsupported url" in low -> ErrorKind("Bu havola qo'llab-quvvatlanmaydi")
         isNetworkText(low) -> ErrorKind("Internet aloqasini tekshiring")
         "no space left" in low -> ErrorKind("Telefon xotirasi to'ldi. Joy bo'shatib qayta urinib ko'ring")
@@ -118,7 +118,8 @@ fun isNetworkFailure(e: Throwable): Boolean =
 fun isLoginError(msg: String): Boolean {
     val low = msg.lowercase()
     return "empty media response" in low || "login required" in low || "log in" in low ||
-        "logged-in" in low || "rate-limit reached" in low || "--cookies" in low
+        "logged-in" in low || "rate-limit reached" in low || "--cookies" in low ||
+        "401 unauthorized" in low || "'401'" in low
 }
 
 /** Texnik xato matni (nusxalash uchun): oxirgi qismi, qisqartirilgan. */
