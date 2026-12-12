@@ -38,8 +38,8 @@ class FormatTest {
         assertFalse(isLoginError("ERROR: Private video"))
     }
 
-    @Test fun loginErrorMessageMentionsCookies() {
-        assertTrue(err("ERROR: empty media response").contains("Cookies"))
+    @Test fun loginErrorMessageSaysOnlyPublicPosts() {
+        assertTrue(err("ERROR: empty media response").contains("akkauntsiz"))
     }
 
     @Test fun commonErrorsAreFriendly() {
