@@ -410,42 +410,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         Caption("Playlistda nomlar takrorlanmasligi uçun oxiriga [id] qöşiladi. Özgariş keyingi yuklaşlarga taʼsir qiladi")
         }
         if (page == "comfort") {
-        SectionLabel("Bildirişnoma tugmasi")
-        SettingsCard {
-            SwitchRow(
-                icon = Icons.Rounded.ContentPaste,
-                title = "Bildirişnomada «Buferdan yuklaş» tugmasi",
-                subtitle = "Havolani nusxalang, panelni tuşirib tugmani bosing. Tezkor sozlamalarga ham plitka qöşişingiz mumkin",
-                checked = settings.clipShortcut,
-                onChange = vm::setClipShortcut,
-            )
-        }
-
         NotificationsSection(vm)
-
-        NotificationsSection(vm)
-
-        CollapsibleSection("Tugaş signali", summary = settings.doneVibration.label, startExpanded = false) {
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val modes = uz.vohid.vport.data.DoneVibration.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    modes.forEachIndexed { i, mode ->
-                        SegmentedButton(
-                            selected = settings.doneVibration == mode,
-                            onClick = {
-                                vm.setDoneVibration(mode)
-                                uz.vohid.vport.download.VibrationPlayer.play(context, mode)
-                            },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                            icon = {},
-                        ) { Text(mode.label, maxLines = 1) }
-                    }
-                }
-            }
-        }
-        }
-        Caption("Hamma yuklaşlar tugaganda telefon tebranadi. Tanlaganingizda namuna tebranadi")
         }
         if (page == "storage") {
         SectionLabel("Batareya")
