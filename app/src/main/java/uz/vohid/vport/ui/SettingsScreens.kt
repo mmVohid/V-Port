@@ -288,7 +288,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryRow(
                 icon = Icons.Rounded.Notifications,
                 title = "Bildirişnomalar",
-                subtitle = "Xabarlar · tovuş · jim soatlar",
+                subtitle = "Xabarlar · jim soatlar · tebraniş",
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
                 changed = "comfort" in changedPages,
             )
@@ -308,7 +308,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryRow(
                 icon = Icons.Rounded.Download,
                 title = "Yuklaş va xotira",
-                subtitle = "Video ${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $networkShort",
+                subtitle = "Video · tarmoq · fayllar · xotira",
                 onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
                 changed = listOf("video", "music", "network", "links", "storage").any { it in changedPages },
             )
@@ -316,14 +316,14 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryRow(
                 icon = Icons.Rounded.Shield,
                 title = "Maxfiylik va qulf",
-                subtitle = privacySubtitle,
+                subtitle = "Inkognito · qulf · tarix",
                 onClick = { onNavigate(SettingsRoutes.PRIVACY) },
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Memory,
                 title = "Yuklovçi va yangilaniş",
-                subtitle = "Yangilaş · muammolarni tekşiriş · xato jurnali",
+                subtitle = "Yangilaş · muammolarni tekşiriş",
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
                 changed = "engine" in changedPages,
             )
