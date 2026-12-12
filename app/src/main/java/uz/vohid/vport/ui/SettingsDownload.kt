@@ -510,7 +510,6 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
         Caption("Playlistda nomlar takrorlanmasligi uçun oxiriga [id] qöşiladi. Özgariş keyingi yuklaşlarga taʼsir qiladi")
-        }
         SectionLabel("Xotira")
         SettingsCard {
             val storage by vm.storage.collectAsStateWithLifecycle()
