@@ -36,17 +36,17 @@ class ClipboardDownloadActivity : ComponentActivity() {
                 if (u != null) {
                     AlertDialog(
                         onDismissRequest = { finish() },
-                        title = { Text(tr(tr("Havolani yuklaymi?"))) },
-                        text = { Text(tr(tr("Salom, olgan havolangizni yuklaymi?\n\n{0}"), (ClipLink.host(u)))) },
+                        title = { Text(tr("Havolani yuklaymi?")) },
+                        text = { Text(tr("Salom, olgan havolangizni yuklaymi?\n\n{0}", (ClipLink.host(u)))) },
                         confirmButton = {
                             TextButton(onClick = {
                                 DownloadManager.quickDownload(u)
-                                Toast.makeText(this@ClipboardDownloadActivity, tr(tr("Yuklaş boşlandi")), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@ClipboardDownloadActivity, tr("Yuklaş boşlandi"), Toast.LENGTH_SHORT).show()
                                 finish()
-                            }) { Text(tr(tr("Ha, yuklaşni boşla"))) }
+                            }) { Text(tr("Ha, yuklaşni boşla")) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { finish() }) { Text(tr(tr("Yöq, hozir emas"))) }
+                            TextButton(onClick = { finish() }) { Text(tr("Yöq, hozir emas")) }
                         },
                     )
                 }
@@ -60,7 +60,7 @@ class ClipboardDownloadActivity : ComponentActivity() {
         checked = true
         val found = ClipLink.read(this)
         if (found == null) {
-            Toast.makeText(this, tr(tr("Buferda havola yöq. Avval videoning havolasini nusxalang")), Toast.LENGTH_LONG).show()
+            Toast.makeText(this, tr("Buferda havola yöq. Avval videoning havolasini nusxalang"), Toast.LENGTH_LONG).show()
             finish()
         } else {
             url = found

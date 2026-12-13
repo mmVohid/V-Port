@@ -79,7 +79,7 @@ object EngineUpdater {
             } catch (e: Throwable) {
                 if (e is CancellationException) throw e
                 runCatching { ErrorLog.add("yt-dlp yangilaş", errorReport(e)) }
-                UpdateResult(tr(tr("Yangilab bölmadi: {0}"), (reason(e))), ok = false, updated = false)
+                UpdateResult(tr("Yangilab bölmadi: {0}", (reason(e))), ok = false, updated = false)
             }
         }
     }
@@ -132,8 +132,8 @@ object EngineUpdater {
 
     private fun isNetworkError(e: Throwable): Boolean {
         val msg = e.message.orEmpty()
-        return tr(tr("Unable to resolve host")) in msg || tr(tr("Network is unreachable")) in msg ||
-            "timed out" in msg || tr(tr("No address associated")) in msg || tr(tr("Connection reset")) in msg
+        return tr("Unable to resolve host") in msg || tr("Network is unreachable") in msg ||
+            "timed out" in msg || tr("No address associated") in msg || tr("Connection reset") in msg
     }
 
     // ---------- To'g'ridan-to'g'ri yangilash ----------
@@ -146,10 +146,10 @@ object EngineUpdater {
 
         if (current == latest && target.exists()) {
             repo.setLastUpdate(System.currentTimeMillis())
-            return UpdateResult(tr(tr("Allaqaçon eng sönggi versiya ({0})"), latest), ok = true, updated = false)
+            return UpdateResult(tr("Allaqaçon eng sönggi versiya ({0})", latest), ok = true, updated = false)
         }
 
-        val dir = target.parentFile ?: throw IOException(tr(tr("Dvigatel papkasi topilmadi")))
+        val dir = target.parentFile ?: throw IOException(tr("Dvigatel papkasi topilmadi"))
         dir.mkdirs()
         val tmp = File(dir, "yt-dlp.new")
 
@@ -159,7 +159,7 @@ object EngineUpdater {
                 download(assetUrl(channel), tmp)
                 // Qaytish uchun joriy versiyaning nusxasi: yangilash muvaffaqiyatli bo'lgandagina almashtiriladi
                 val backupTmp = File(dir, "yt-dlp.prev.new")
-                val prevLabel = current ?: runCatching { YoutubeDL.getInstance().version(context) }.getOrNull() ?: tr(tr("nomaʼlum"))
+                val prevLabel = current ?: runCatching { YoutubeDL.getInstance().version(context) }.getOrNull() ?: tr("nomaʼlum")
                 val hadBackup = runCatching {
                     if (target.exists()) { target.copyTo(backupTmp, overwrite = true); true } else false
                 }.getOrDefault(false)
@@ -175,7 +175,7 @@ object EngineUpdater {
                 repo.setYtdlpVersion(latest)
                 repo.setLastUpdate(System.currentTimeMillis())
                 epoch++
-                return UpdateResult(tr(tr("Yangilandi: {0}"), latest), ok = true, updated = true)
+                return UpdateResult(tr("Yangilandi: {0}", latest), ok = true, updated = true)
             } catch (e: CancellationException) {
                 tmp.delete()
                 throw e
@@ -185,7 +185,7 @@ object EngineUpdater {
                 if (attempt < 3) delay(1500L * attempt)
             }
         }
-        throw last ?: IOException(tr(tr("Nomaʼlum xato")))
+        throw last ?: IOException(tr("Nomaʼlum xato"))
     }
 
     /** Oxirgi yangilashdan oldingi versiyani qaytaradi (zaxira fayl bo'lsa). */
@@ -198,7 +198,7 @@ object EngineUpdater {
                 val prev = File(target.parentFile, "yt-dlp.prev")
                 val label = repo.settings.first().ytdlpPrevVersion
                 if (!prev.exists() || prev.length() < MIN_SIZE || label == null) {
-                    return@withContext UpdateResult(tr(tr("Qaytariladigan oldingi versiya yöq")), ok = false, updated = false)
+                    return@withContext UpdateResult(tr("Qaytariladigan oldingi versiya yöq"), ok = false, updated = false)
                 }
                 prev.copyTo(target, overwrite = true)
                 prev.delete()
@@ -207,10 +207,10 @@ object EngineUpdater {
                 // Avto-yangilash qaytarishni darrov bekor qilib yubormasligi uchun
                 repo.setLastUpdate(System.currentTimeMillis())
                 epoch++
-                UpdateResult(tr(tr("Oldingi versiyaga qaytarildi: {0}"), label), ok = true, updated = true)
+                UpdateResult(tr("Oldingi versiyaga qaytarildi: {0}", label), ok = true, updated = true)
             } catch (e: Throwable) {
                 if (e is CancellationException) throw e
-                UpdateResult(tr(tr("Qaytarib bölmadi: {0}"), (reason(e))), ok = false, updated = false)
+                UpdateResult(tr("Qaytarib bölmadi: {0}", (reason(e))), ok = false, updated = false)
             }
         }
     }
@@ -223,7 +223,7 @@ object EngineUpdater {
             c.connectTimeout = 15_000
             c.readTimeout = 15_000
             val location = c.getHeaderField("Location")
-                ?: throw IOException(tr(tr("Versiya aniqlanmadi (HTTP {0})"), c.responseCode))
+                ?: throw IOException(tr("Versiya aniqlanmadi (HTTP {0})", c.responseCode))
             return location.substringAfterLast('/')
         } finally {
             c.disconnect()
@@ -236,12 +236,12 @@ object EngineUpdater {
             c.instanceFollowRedirects = true
             c.connectTimeout = 20_000
             c.readTimeout = 30_000
-            if (c.responseCode !in 200..299) throw IOException(tr(tr("HTTP {0}"), c.responseCode))
+            if (c.responseCode !in 200..299) throw IOException(tr("HTTP {0}", c.responseCode))
             val expected = c.contentLengthLong
             c.inputStream.use { input -> out.outputStream().use { input.copyTo(it) } }
             val size = out.length()
             if (size < MIN_SIZE || (expected > 0 && size != expected)) {
-                throw IOException(tr(tr("Fayl töliq yuklanmadi ({0} bayt)"), size))
+                throw IOException(tr("Fayl töliq yuklanmadi ({0} bayt)", size))
             }
         } finally {
             c.disconnect()
@@ -249,7 +249,7 @@ object EngineUpdater {
     }
 
     private fun reason(e: Throwable): String = when (e) {
-        is UnknownHostException -> tr(tr("GitHubʼga ulanib bölmadi (internet yoki DNS)"))
+        is UnknownHostException -> tr("GitHubʼga ulanib bölmadi (internet yoki DNS)")
         else -> {
             val chain = generateSequence(e) { t -> t.cause?.takeIf { it !== t } }.take(4).toList()
             val kinds = chain.joinToString(" ← ") { t ->

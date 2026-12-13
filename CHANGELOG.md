@@ -2,7 +2,12 @@
 
 Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynasida körinadi.
 
-## Kelgusi versiya
+## Versiya 1.5.0 (13-dekabr 2026)
+
+### Köp tillilik
+
+- **Ilova tili.** «Taşqi köriniş → Ilova tili»da Özbekça (yangi alifbo) va O'zbekcha (eski lotin) tanlanadi. Rus va ingliz tillari tarjima tayyor bölganda qöşiladi
+- **Birinçi oçilişda telefon tiliga qarab** tanlanadi (tarjima bölsa)
 
 ### Liquid Glass dizayn
 

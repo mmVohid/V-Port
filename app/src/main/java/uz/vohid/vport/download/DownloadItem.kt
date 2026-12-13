@@ -76,7 +76,7 @@ data class DownloadItem(
             return DownloadItem(
                 id = o.getString("id"),
                 url = o.getString("url"),
-                title = o.optString("title", tr(tr("Nomsiz"))),
+                title = o.optString("title", tr("Nomsiz")),
                 thumbnail = s("thumbnail"),
                 uploader = s("uploader"),
                 quality = runCatching { Quality.valueOf(o.optString("quality")) }.getOrDefault(Quality.BEST),

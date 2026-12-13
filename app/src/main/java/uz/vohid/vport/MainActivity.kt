@@ -149,25 +149,25 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
         onDismissRequest = {},
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-        title = { Text(tr(tr("Boşlaşdan oldin"))) },
+        title = { Text(tr("Boşlaşdan oldin")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 PermissionRow(
                     icon = Icons.Rounded.SystemUpdate,
-                    title = tr(tr("yt-dlp yangilaş")),
-                    text = tr(tr("Sayt özgarganda video yuklanişi uçun yuklovçi (yt-dlp) kuniga bir marta ")) +
-                        tr(tr("avtomatik yangilanadi (internet sarflaydi). Sozlamalardan öçiriş mumkin.")),
+                    title = tr("yt-dlp yangilaş"),
+                    text = tr("Sayt özgarganda video yuklanişi uçun yuklovçi (yt-dlp) kuniga bir marta ") +
+                        tr("avtomatik yangilanadi (internet sarflaydi). Sozlamalardan öçiriş mumkin."),
                 )
                 PermissionRow(
                     icon = Icons.Rounded.Cookie,
-                    title = tr(tr("Cookieʼlarni avtomatik boşqariş")),
-                    text = tr(tr("Instagram kabi saytlar uçun kiriş belgilari avtomatik olinadi va yangilab turiladi. ")) +
-                        tr(tr("Parol saqlanmaydi, maʼlumot telefoningizda qoladi.")),
+                    title = tr("Cookieʼlarni avtomatik boşqariş"),
+                    text = tr("Instagram kabi saytlar uçun kiriş belgilari avtomatik olinadi va yangilab turiladi. ") +
+                        tr("Parol saqlanmaydi, maʼlumot telefoningizda qoladi."),
                 )
             }
         },
-        confirmButton = { Button(onClick = onAccept) { Text(tr(tr("Ruxsat beriş"))) } },
-        dismissButton = { TextButton(onClick = onSkip) { Text(tr(tr("Hozir emas"))) } },
+        confirmButton = { Button(onClick = onAccept) { Text(tr("Ruxsat beriş")) } },
+        dismissButton = { TextButton(onClick = onSkip) { Text(tr("Hozir emas")) } },
     )
 }
 

@@ -49,7 +49,7 @@ object InfoFetcher {
 
     internal fun parse(raw: String): MediaInfo {
         val json = raw.lineSequence().map { it.trim() }.lastOrNull { it.startsWith("{") }
-            ?: throw IllegalStateException(tr(tr("Maʼlumot olinmadi")))
+            ?: throw IllegalStateException(tr("Maʼlumot olinmadi"))
         val o = JSONObject(json)
         val isPlaylist = o.optString("_type") == "playlist"
         val entries = o.optJSONArray("entries")
@@ -73,7 +73,7 @@ object InfoFetcher {
         }
 
         return MediaInfo(
-            title = o.str("title") ?: tr(tr("Nomsiz")),
+            title = o.str("title") ?: tr("Nomsiz"),
             uploader = o.str("uploader") ?: o.str("channel"),
             thumbnail = thumb,
             durationSec = if (o.isNull("duration")) null else o.optDouble("duration").toLong(),

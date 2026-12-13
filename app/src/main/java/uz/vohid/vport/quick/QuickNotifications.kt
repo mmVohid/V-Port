@@ -19,7 +19,7 @@ object QuickNotifications {
     fun createChannels(nm: NotificationManager) {
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_SHORTCUT, "Buferdan yuklaş tugmasi", NotificationManager.IMPORTANCE_LOW).apply {
-                description = tr(tr("Bildirişnoma panelidagi doimiy tugma"))
+                description = tr("Bildirişnoma panelidagi doimiy tugma")
             }
         )
     }
@@ -34,13 +34,13 @@ object QuickNotifications {
         val n = NotificationCompat.Builder(context, CHANNEL_SHORTCUT)
             .setSmallIcon(R.drawable.ic_stat_penguin)
             .setContentTitle("V-Port")
-            .setContentText(tr(tr("Havolani nusxalang va şu yerni bosing")))
+            .setContentText(tr("Havolani nusxalang va şu yerni bosing"))
             .setOngoing(true)
             .setShowWhen(false)
             .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentIntent(go)
-            .addAction(0, tr(tr("Buferdan yuklaş")), go)
+            .addAction(0, tr("Buferdan yuklaş"), go)
             .build()
         context.getSystemService(NotificationManager::class.java).notify(ID_SHORTCUT, n)
     }

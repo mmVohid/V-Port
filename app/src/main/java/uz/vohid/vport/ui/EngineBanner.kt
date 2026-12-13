@@ -67,10 +67,10 @@ fun EngineBanner(
             Column(Modifier.weight(1f)) {
                 Text(
                     when (state.phase) {
-                        BannerPhase.UPDATING -> tr(tr("Yangilanmoqda…"))
-                        BannerPhase.DONE -> tr(tr("Yangilandi"))
-                        BannerPhase.FAILED -> tr(tr("Yangilab bölmadi"))
-                        else -> tr(tr("Yuklovçini yangilang"))
+                        BannerPhase.UPDATING -> tr("Yangilanmoqda…")
+                        BannerPhase.DONE -> tr("Yangilandi")
+                        BannerPhase.FAILED -> tr("Yangilab bölmadi")
+                        else -> tr("Yuklovçini yangilang")
                     },
                     style = MaterialTheme.typography.titleSmall,
                     color = onContainer,
@@ -78,10 +78,10 @@ fun EngineBanner(
                 )
                 Text(
                     when (state.phase) {
-                        BannerPhase.UPDATING -> tr(tr("Bir neça soniya kuting"))
-                        BannerPhase.DONE -> tr(tr("Endi yuklaş barqarorroq işlaydi"))
-                        BannerPhase.FAILED -> state.message.ifBlank { tr(tr("Internetni tekşirib qayta urinib köring")) }
-                        else -> tr(tr("Yuklaş barqaror va sifatli bölişi uçun"))
+                        BannerPhase.UPDATING -> tr("Bir neça soniya kuting")
+                        BannerPhase.DONE -> tr("Endi yuklaş barqarorroq işlaydi")
+                        BannerPhase.FAILED -> state.message.ifBlank { tr("Internetni tekşirib qayta urinib köring") }
+                        else -> tr("Yuklaş barqaror va sifatli bölişi uçun")
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = onContainer.copy(alpha = 0.85f),
@@ -98,7 +98,7 @@ fun EngineBanner(
                     Text(if (state.phase == BannerPhase.FAILED) "Qayta" else "Yangilaş", maxLines = 1)
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = tr(tr("Yopiş")), tint = onContainer)
+                    Icon(Icons.Rounded.Close, contentDescription = tr("Yopiş"), tint = onContainer)
                 }
             }
         }

@@ -276,15 +276,15 @@ internal fun SettingsPage(
     if (confirmReset && onReset != null) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text(tr(tr("Standartga qaytarilsinmi?"))) },
-            text = { Text(tr(tr("Şu sahifadagi sozlamalar boşlanğiç holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi."))) },
+            title = { Text(tr("Standartga qaytarilsinmi?")) },
+            text = { Text(tr("Şu sahifadagi sozlamalar boşlanğiç holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.")) },
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
                     confirmReset = false
                     onReset()
-                }) { Text(tr(tr("Qaytariş"))) }
+                }) { Text(tr("Qaytariş")) }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text(tr(tr("Bekor qiliş"))) } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text(tr("Bekor qiliş")) } },
         )
     }
     val side = adaptiveSidePadding()
@@ -301,7 +301,7 @@ internal fun SettingsPage(
                     onClick = onBack,
                     modifier = if (glassBar) Modifier.padding(start = 8.dp).glass(CircleShape) else Modifier,
                 ) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr(tr("Orqaga")))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Orqaga"))
                 }
             }
             val barActions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
@@ -309,7 +309,7 @@ internal fun SettingsPage(
                     if (onReset != null) {
                         IconButton(onClick = { confirmReset = true }) {
                             androidx.compose.material3.BadgedBox(badge = { if (changed) androidx.compose.material3.Badge() }) {
-                                Icon(Icons.Rounded.RestartAlt, contentDescription = tr(tr("Standartga qaytariş")))
+                                Icon(Icons.Rounded.RestartAlt, contentDescription = tr("Standartga qaytariş"))
                             }
                         }
                     }
@@ -601,7 +601,7 @@ internal fun CollapsibleSection(
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.Button, onClickLabel = if (expanded) tr(tr("Yiğiş")) else tr(tr("Oçiş"))) { expanded = !expanded },
+                .clickable(role = Role.Button, onClickLabel = if (expanded) tr("Yiğiş") else tr("Oçiş")) { expanded = !expanded },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(1f)) { SectionLabel(title) }

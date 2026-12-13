@@ -160,10 +160,10 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                 else -> {
                     when {
                         uz.vohid.vport.update.UpdateChecker.isNewer(latest.version, current) ->
-                            tr(tr("Yangi versiya bor: v{0}"), latest.version)
+                            tr("Yangi versiya bor: v{0}", latest.version)
                         uz.vohid.vport.update.UpdateChecker.parseVersion(current) == null ->
-                            tr(tr("Sinov versiyasi. Oxirgi reliz: v{0}"), latest.version)
-                        else -> tr(tr("Eng sönggi versiya örnatilgan"))
+                            tr("Sinov versiyasi. Oxirgi reliz: v{0}", latest.version)
+                        else -> tr("Eng sönggi versiya örnatilgan")
                     }
                 }
             }
@@ -221,7 +221,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun clearCache() {
         if (_cache.value.busy) return
         if (DownloadManager.items.value.any { it.isActive }) {
-            _cache.update { it.copy(message = tr(tr("Yuklaş davom etayotganda keşni tozalab bölmaydi"))) }
+            _cache.update { it.copy(message = tr("Yuklaş davom etayotganda keşni tozalab bölmaydi")) }
             return
         }
         _cache.update { it.copy(busy = true, message = null) }
@@ -251,14 +251,14 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                     YoutubeDL.getInstance().version(getApplication())
                 }.getOrNull()
             }
-            _engine.update { it.copy(version = v ?: tr(tr("nomaʼlum"))) }
+            _engine.update { it.copy(version = v ?: tr("nomaʼlum")) }
         }
     }
 
     fun loadPhotoVersion() {
         viewModelScope.launch {
             val v = runCatching { uz.vohid.vport.download.PhotoUpdater.currentVersion() }.getOrNull()
-            _photo.update { it.copy(version = v ?: tr(tr("nomaʼlum"))) }
+            _photo.update { it.copy(version = v ?: tr("nomaʼlum")) }
         }
     }
 

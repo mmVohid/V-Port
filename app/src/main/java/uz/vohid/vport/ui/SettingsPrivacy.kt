@@ -162,49 +162,49 @@ import uz.vohid.vport.download.formatBytes
 @Composable
 fun PrivacyScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
-    SettingsPage(title = tr(tr("Maxfiylik")), onBack = onBack) {
+    SettingsPage(title = tr("Maxfiylik"), onBack = onBack) {
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.VisibilityOff,
-                title = tr(tr("Inkognito")),
-                subtitle = tr(tr("Yuklaşlar tarixga saqlanmaydi")),
+                title = tr("Inkognito"),
+                subtitle = tr("Yuklaşlar tarixga saqlanmaydi"),
                 checked = settings.incognito,
                 onChange = vm::setIncognito,
             )
         }
 
-        SectionLabel(tr(tr("Qulf")))
+        SectionLabel(tr("Qulf"))
         val lockContext = LocalContext.current
         val lockAvailable = remember { AppLock.available(lockContext) }
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.Lock,
-                title = tr(tr("Yuklaşlarni qulflaş")),
+                title = tr("Yuklaşlarni qulflaş"),
                 subtitle = if (lockAvailable) {
-                    tr(tr("Video va Musiqa yuklaşlari sahifasi barmoq izi yoki ekran qulfi bilan oçiladi"))
+                    tr("Video va Musiqa yuklaşlari sahifasi barmoq izi yoki ekran qulfi bilan oçiladi")
                 } else {
-                    tr(tr("Telefonda ekran qulfi (PIN, grafik kalit yoki barmoq izi) örnatilmagan"))
+                    tr("Telefonda ekran qulfi (PIN, grafik kalit yoki barmoq izi) örnatilmagan")
                 },
                 checked = settings.lockDownloads && lockAvailable,
                 onChange = { on ->
                     if (!lockAvailable) return@SwitchRow
                     // Yoqishdan oldin tasdiqlanadi, shunda o'zingiz qulfdan chiqib qolmaysiz
-                    AppLock.authenticate(lockContext, if (on) tr(tr("Qulfni yoqiş")) else tr(tr("Qulfni öçiriş"))) {
+                    AppLock.authenticate(lockContext, if (on) tr("Qulfni yoqiş") else tr("Qulfni öçiriş")) {
                         vm.setLockDownloads(on)
                         if (on) AppLock.unlock()
                     }
                 },
             )
         }
-        Caption(tr(tr("Ilova fonga ketsa, qulf qayta yopiladi. Boş ekrandagi faol yuklaşlar röyxati qulflanmaydi.")))
+        Caption(tr("Ilova fonga ketsa, qulf qayta yopiladi. Boş ekrandagi faol yuklaşlar röyxati qulflanmaydi."))
 
-        SectionLabel(tr(tr("Tarix")))
+        SectionLabel(tr("Tarix"))
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.History)
                     Spacer(Modifier.width(16.dp))
-                    Text(tr(tr("Yuklaşlar tarixini saqlaş")), style = MaterialTheme.typography.bodyLarge)
+                    Text(tr("Yuklaşlar tarixini saqlaş"), style = MaterialTheme.typography.bodyLarge)
                 }
                 val options = uz.vohid.vport.data.Retention.entries
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
@@ -220,7 +220,7 @@ fun PrivacyScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 }
             }
         }
-        Caption(tr(tr("Faqat röyxatdagi eski yozuvlar öçadi. Yuklangan videolar telefonda qoladi.")))
+        Caption(tr("Faqat röyxatdagi eski yozuvlar öçadi. Yuklangan videolar telefonda qoladi."))
     }
 }
 

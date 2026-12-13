@@ -7,18 +7,18 @@ import android.net.NetworkCapabilities
 import android.os.StatFs
 import uz.vohid.vport.data.NetworkMode
 
-class OfflineException : Exception(tr(tr("Internet yöq. Ulanişni tekşiring")))
+class OfflineException : Exception(tr("Internet yöq. Ulanişni tekşiring"))
 
 class NetworkModeException(val mode: NetworkMode) : Exception(
     when (mode) {
-        NetworkMode.WIFI -> tr(tr("Faqat Wi‑Fi rejimi yoqilgan. Wi‑Fiʼga ulansangiz yuklaş davom etadi"))
-        NetworkMode.MOBILE -> tr(tr("Faqat mobil internet rejimi yoqilgan. Mobil internetni yoqsangiz yuklaş davom etadi"))
-        NetworkMode.ANY -> tr(tr("Internet yöq. Ulanişni tekşiring"))
+        NetworkMode.WIFI -> tr("Faqat Wi‑Fi rejimi yoqilgan. Wi‑Fiʼga ulansangiz yuklaş davom etadi")
+        NetworkMode.MOBILE -> tr("Faqat mobil internet rejimi yoqilgan. Mobil internetni yoqsangiz yuklaş davom etadi")
+        NetworkMode.ANY -> tr("Internet yöq. Ulanişni tekşiring")
     },
 )
 
 class StorageLowException(freeMb: Long) :
-    Exception(tr(tr("Xotira yetarli emas: {0} MB böş qoldi. Joy böşatib qayta urinib köring"), freeMb))
+    Exception(tr("Xotira yetarli emas: {0} MB böş qoldi. Joy böşatib qayta urinib köring", freeMb))
 
 /** Yuklashdan oldingi tekshiruvlar: internet va bo'sh joy. */
 object Preflight {

@@ -66,7 +66,7 @@ object AppLock {
         )
         val info = BiometricPrompt.PromptInfo.Builder()
             .setTitle(title)
-            .setSubtitle(tr(tr("Barmoq izi yoki ekran qulfi")))
+            .setSubtitle(tr("Barmoq izi yoki ekran qulfi"))
             .setAllowedAuthenticators(AUTH)
             .build()
         prompt.authenticate(info)
@@ -90,11 +90,11 @@ fun LockGate(enabled: Boolean, onBack: () -> Unit, content: @Composable () -> Un
         return
     }
     val context = LocalContext.current
-    val ask = { AppLock.authenticate(context, tr(tr("Yuklaşlarni oçiş"))) { AppLock.unlock() } }
+    val ask = { AppLock.authenticate(context, tr("Yuklaşlarni oçiş")) { AppLock.unlock() } }
     LaunchedEffect(Unit) { ask() }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp)) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr(tr("Orqaga"))) }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Orqaga")) }
         }
         Column(
             Modifier.weight(1f).fillMaxWidth().padding(32.dp),
@@ -102,15 +102,15 @@ fun LockGate(enabled: Boolean, onBack: () -> Unit, content: @Composable () -> Un
             verticalArrangement = Arrangement.Center,
         ) {
             Icon(Icons.Rounded.Lock, contentDescription = null, modifier = Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
-            Text(tr(tr("Yuklaşlar qulflangan")), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp))
+            Text(tr("Yuklaşlar qulflangan"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp))
             Text(
-                tr(tr("Oçiş uçun barmoq izi yoki ekran qulfini tasdiqlang")),
+                tr("Oçiş uçun barmoq izi yoki ekran qulfini tasdiqlang"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
             )
-            Button(onClick = { ask() }) { Text(tr(tr("Oçiş"))) }
+            Button(onClick = { ask() }) { Text(tr("Oçiş")) }
         }
     }
 }

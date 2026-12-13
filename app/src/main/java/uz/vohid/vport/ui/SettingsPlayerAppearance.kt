@@ -162,12 +162,12 @@ import uz.vohid.vport.download.formatBytes
 fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    SettingsPage(title = tr(tr("Taşqi köriniş")), onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
+    SettingsPage(title = tr("Taşqi köriniş"), onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
         LanguageCard()
 
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(tr(tr("Dizayn uslubi")), style = MaterialTheme.typography.titleMedium)
+                Text(tr("Dizayn uslubi"), style = MaterialTheme.typography.titleMedium)
                 androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     uz.vohid.vport.data.DesignStyle.entries.forEachIndexed { i, st ->
                         SegmentedButton(
@@ -184,7 +184,7 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
 
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(tr(tr("Rang mavzusi")), style = MaterialTheme.typography.titleMedium)
+                Text(tr("Rang mavzusi"), style = MaterialTheme.typography.titleMedium)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ThemeMode.entries.forEach { mode ->
                         ThemePreview(
@@ -197,9 +197,9 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 }
                 Text(
                     text = when (settings.themeMode) {
-                        ThemeMode.SYSTEM -> tr(tr("Telefon sozlamasiga qarab avtomatik özgaradi"))
-                        ThemeMode.LIGHT -> tr(tr("Doim yoruğ köriniş"))
-                        ThemeMode.DARK -> tr(tr("Doim qoronği köriniş"))
+                        ThemeMode.SYSTEM -> tr("Telefon sozlamasiga qarab avtomatik özgaradi")
+                        ThemeMode.LIGHT -> tr("Doim yoruğ köriniş")
+                        ThemeMode.DARK -> tr("Doim qoronği köriniş")
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -207,7 +207,7 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             }
         }
 
-        SectionLabel(tr(tr("Aksent rangi")))
+        SectionLabel(tr("Aksent rangi"))
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -226,14 +226,14 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 )
             }
         }
-        Caption(tr(tr("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi")))
+        Caption(tr("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi"))
 
-        SectionLabel(tr(tr("Qoronği rejim")))
+        SectionLabel(tr("Qoronği rejim"))
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.DarkMode,
-                title = tr(tr("Toza qora (AMOLED)")),
-                subtitle = tr(tr("Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi")),
+                title = tr("Toza qora (AMOLED)"),
+                subtitle = tr("Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi"),
                 checked = settings.amoled,
                 onChange = vm::setAmoled,
             )
@@ -335,7 +335,7 @@ private fun LanguageCard() {
     SettingsCard {
         Column {
             Text(
-                tr(tr("Ilova tili")),
+                tr("Ilova tili"),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp),
             )
@@ -360,7 +360,7 @@ private fun LanguageCard() {
                         Runtime.getRuntime().exit(0)
                     },
                     modifier = Modifier.fillMaxWidth().padding(16.dp).heightIn(min = 48.dp),
-                ) { Text(tr(tr("Qayta işga tuşirib qöllaş"))) }
+                ) { Text(tr("Qayta işga tuşirib qöllaş")) }
             }
         }
     }

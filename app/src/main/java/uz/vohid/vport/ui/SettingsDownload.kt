@@ -198,7 +198,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.HighQuality)
                     Spacer(Modifier.width(16.dp))
-                    Text(tr(tr("Standart video sifati")), style = MaterialTheme.typography.bodyLarge)
+                    Text(tr("Standart video sifati"), style = MaterialTheme.typography.bodyLarge)
                 }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -218,7 +218,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.MusicNote)
                     Spacer(Modifier.width(16.dp))
-                    Text(tr(tr("MP3 sifati")), style = MaterialTheme.typography.bodyLarge)
+                    Text(tr("MP3 sifati"), style = MaterialTheme.typography.bodyLarge)
                 }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -236,27 +236,27 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.Image,
-                title = tr(tr("Muqova rasmini joylaş")),
-                subtitle = tr(tr("Pleyerlarda albom rasmi körinadi")),
+                title = tr("Muqova rasmini joylaş"),
+                subtitle = tr("Pleyerlarda albom rasmi körinadi"),
                 checked = settings.musicCover,
                 onChange = vm::setMusicCover,
             )
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.ContentCut,
-                title = tr(tr("Aniq kesiş")),
-                subtitle = if (settings.preciseCut) tr(tr("Qism aniq kesiladi, lekin sekinroq")) else tr(tr("Tez, lekin kesiş joyi bir neça soniyaga farq qilişi mumkin")),
+                title = tr("Aniq kesiş"),
+                subtitle = if (settings.preciseCut) tr("Qism aniq kesiladi, lekin sekinroq") else tr("Tez, lekin kesiş joyi bir neça soniyaga farq qilişi mumkin"),
                 checked = settings.preciseCut,
                 onChange = vm::setPreciseCut,
             )
         }
 
-        SectionLabel(tr(tr("Saqlaş joyi")))
+        SectionLabel(tr("Saqlaş joyi"))
         SettingsCard {
             val treeUri = settings.saveTreeUri
             ActionRow(
                 icon = Icons.Rounded.Folder,
-                title = tr(tr("Video papkasi")),
+                title = tr("Video papkasi"),
                 subtitle = treeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER,
                 onClick = { pickFolder.launch(null) },
             )
@@ -264,7 +264,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 RowDivider()
                 ActionRow(
                     icon = Icons.Rounded.RestartAlt,
-                    title = tr(tr("Video: standart papkaga qaytariş")),
+                    title = tr("Video: standart papkaga qaytariş"),
                     subtitle = DEFAULT_FOLDER,
                     onClick = { vm.setSaveTree(null) },
                     trailing = null,
@@ -274,7 +274,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             val musicTree = settings.musicTreeUri
             ActionRow(
                 icon = Icons.Rounded.Folder,
-                title = tr(tr("Musiqa papkasi")),
+                title = tr("Musiqa papkasi"),
                 subtitle = musicTree?.let { describeTree(Uri.parse(it)) }
                     ?: (treeUri?.let { describeTree(Uri.parse(it)) } ?: "$DEFAULT_FOLDER/Musiqa"),
                 onClick = { pickMusicFolder.launch(null) },
@@ -283,7 +283,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 RowDivider()
                 ActionRow(
                     icon = Icons.Rounded.RestartAlt,
-                    title = tr(tr("Musiqa: standart joyga qaytariş")),
+                    title = tr("Musiqa: standart joyga qaytariş"),
                     subtitle = "$DEFAULT_FOLDER/Musiqa",
                     onClick = { vm.setMusicTree(null) },
                     trailing = null,
@@ -292,7 +292,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         }
         }
         if (page == "network") {
-        SectionLabel(tr(tr("Tarmoq")))
+        SectionLabel(tr("Tarmoq"))
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val modes = uz.vohid.vport.data.NetworkMode.entries
@@ -307,9 +307,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                         ) {
                             Text(
                                 when (mode) {
-                                    uz.vohid.vport.data.NetworkMode.ANY -> tr(tr("Hammasi"))
+                                    uz.vohid.vport.data.NetworkMode.ANY -> tr("Hammasi")
                                     uz.vohid.vport.data.NetworkMode.WIFI -> "Wi‑Fi"
-                                    uz.vohid.vport.data.NetworkMode.MOBILE -> tr(tr("Mobil"))
+                                    uz.vohid.vport.data.NetworkMode.MOBILE -> tr("Mobil")
                                 },
                                 maxLines = 1,
                             )
@@ -324,16 +324,16 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
 
-        SectionLabel(tr(tr("Tezlik")))
+        SectionLabel(tr("Tezlik"))
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Rounded.Layers)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(tr(tr("Bir vaqtda yuklaşlar")), style = MaterialTheme.typography.bodyLarge)
+                        Text(tr("Bir vaqtda yuklaşlar"), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            tr(tr("Qolganlari navbatda kutadi")),
+                            tr("Qolganlari navbatda kutadi"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -358,9 +358,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Speed)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(tr(tr("Tezlik çegarasi")), style = MaterialTheme.typography.bodyLarge)
+                        Text(tr("Tezlik çegarasi"), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            tr(tr("Har bir yuklaş uçun alohida")),
+                            tr("Har bir yuklaş uçun alohida"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -385,9 +385,9 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     RowIcon(Icons.Rounded.Bolt)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(tr(tr("Tezlaştiriş")), style = MaterialTheme.typography.bodyLarge)
+                        Text(tr("Tezlaştiriş"), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            tr(tr("Video bölaklab tuşadi. Faqat video va musiqaga")),
+                            tr("Video bölaklab tuşadi. Faqat video va musiqaga"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -407,7 +407,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
         }
 
-        SectionLabel(tr(tr("Fon rejimi")))
+        SectionLabel(tr("Fon rejimi"))
         SettingsCard {
             var unrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
             LifecycleResumeEffect(Unit) {
@@ -416,8 +416,8 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             }
             SwitchRow(
                 icon = Icons.Rounded.BatteryChargingFull,
-                title = tr(tr("Batareya çeklovisiz işlaş")),
-                subtitle = if (unrestricted) tr(tr("Yoqilgan")) else tr(tr("Ekran öçiq paytda yuklaş uzilmasligi uçun")),
+                title = tr("Batareya çeklovisiz işlaş"),
+                subtitle = if (unrestricted) tr("Yoqilgan") else tr("Ekran öçiq paytda yuklaş uzilmasligi uçun"),
                 checked = unrestricted,
                 onChange = { want ->
                     if (want) {
@@ -433,7 +433,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         }
         }
         if (page == "links") {
-        SectionLabel(tr(tr("Köp havola")))
+        SectionLabel(tr("Köp havola"))
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val bulkModes = uz.vohid.vport.data.BulkMode.entries
@@ -463,15 +463,15 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             var confirmClear by remember { mutableStateOf(false) }
             SwitchRow(
                 icon = Icons.Rounded.PlaylistAddCheck,
-                title = tr(tr("Yuklanganlarini ötkazib yuboriş")),
-                subtitle = tr(tr("Playlist qayta yuklanganda faqat yangi videolar tuşadi")),
+                title = tr("Yuklanganlarini ötkazib yuboriş"),
+                subtitle = tr("Playlist qayta yuklanganda faqat yangi videolar tuşadi"),
                 checked = settings.skipDownloaded,
                 onChange = vm::setSkipDownloaded,
             )
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
-                title = tr(tr("Yuklangan videolar röyxatini tozalaş")),
+                title = tr("Yuklangan videolar röyxatini tozalaş"),
                 subtitle = if (archived == 0) "Hozirça böş" else "$archived ta video röyxatda",
                 onClick = { if (archived > 0) confirmClear = true },
                 trailing = null,
@@ -479,16 +479,16 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             if (confirmClear) {
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirmClear = false },
-                    title = { Text(tr(tr("Röyxat tozalansinmi?"))) },
-                    text = { Text(tr(tr("Playlistlar keyingi yuklaşda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar öçmaydi."))) },
+                    title = { Text(tr("Röyxat tozalansinmi?")) },
+                    text = { Text(tr("Playlistlar keyingi yuklaşda hamma videolarni qaytadan yuklaydi. Telefondagi fayllar öçmaydi.")) },
                     confirmButton = {
                         TextButton(onClick = {
                             uz.vohid.vport.download.PlaylistArchive.clear(appContext)
                             archived = 0
                             confirmClear = false
-                        }) { Text(tr(tr("Tozalaş"))) }
+                        }) { Text(tr("Tozalaş")) }
                     },
-                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(tr(tr("Bekor qiliş"))) } },
+                    dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(tr("Bekor qiliş")) } },
                 )
             }
         }
@@ -498,7 +498,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         NotificationsSection(vm)
         }
         if (page == "storage") {
-        SectionLabel(tr(tr("Fayl nomi")))
+        SectionLabel(tr("Fayl nomi"))
         SettingsCard {
             uz.vohid.vport.data.FileNameTemplate.entries.forEachIndexed { i, t ->
                 if (i > 0) RowDivider()
@@ -514,22 +514,22 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                 CustomNameEditor(settings.customFileName, vm::setCustomFileName)
             }
         }
-        Caption(tr(tr("Playlistda nomlar takrorlanmasligi uçun oxiriga [id] qöşiladi. Özgariş keyingi yuklaşlarga taʼsir qiladi")))
-        SectionLabel(tr(tr("Xotira")))
+        Caption(tr("Playlistda nomlar takrorlanmasligi uçun oxiriga [id] qöşiladi. Özgariş keyingi yuklaşlarga taʼsir qiladi"))
+        SectionLabel(tr("Xotira"))
         SettingsCard {
             val storage by vm.storage.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { vm.refreshStorage() }
-            InfoRow(tr(tr("Video fayllar")), storage.video?.let { formatBytes(it) } ?: tr(tr("Hisoblanmoqda…")))
+            InfoRow(tr("Video fayllar"), storage.video?.let { formatBytes(it) } ?: tr("Hisoblanmoqda…"))
             RowDivider()
-            InfoRow(tr(tr("Musiqa fayllari")), storage.music?.let { formatBytes(it) } ?: tr(tr("Hisoblanmoqda…")))
+            InfoRow(tr("Musiqa fayllari"), storage.music?.let { formatBytes(it) } ?: tr("Hisoblanmoqda…"))
             RowDivider()
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
-                title = tr(tr("Keşni tozalaş")),
+                title = tr("Keşni tozalaş"),
                 subtitle = when {
-                    cache.busy -> tr(tr("Tozalanmoqda…"))
+                    cache.busy -> tr("Tozalanmoqda…")
                     cache.message != null -> cache.message.orEmpty()
-                    else -> tr(tr("Yuklab olingan fayllar saqlanib qoladi"))
+                    else -> tr("Yuklab olingan fayllar saqlanib qoladi")
                 },
                 onClick = vm::clearCache,
                 trailing = {
@@ -550,11 +550,11 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
 }
 
 internal fun downloadPageTitle(page: String) = when (page) {
-    "video" -> tr(tr("Video va musiqa"))
-    "network" -> tr(tr("Tarmoq va tezlik"))
-    "links" -> tr(tr("Havolalar va playlist"))
-    "storage" -> tr(tr("Fayllar va xotira"))
-    else -> tr(tr("Bildirişnomalar"))
+    "video" -> tr("Video va musiqa")
+    "network" -> tr("Tarmoq va tezlik")
+    "links" -> tr("Havolalar va playlist")
+    "storage" -> tr("Fayllar va xotira")
+    else -> tr("Bildirişnomalar")
 }
 
 /** «Yuklash» bo'limining bosh sahifasi: har bir mavzu alohida ichki sahifada. */
@@ -563,15 +563,15 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
     val settings by vm.settings.collectAsStateWithLifecycle()
     val videoFolder = settings.saveTreeUri?.let { describeTree(Uri.parse(it)) } ?: DEFAULT_FOLDER
     val networkShort = when (settings.networkMode) {
-        uz.vohid.vport.data.NetworkMode.ANY -> tr(tr("Hammasi"))
-        uz.vohid.vport.data.NetworkMode.WIFI -> tr(tr("Faqat Wi‑Fi"))
-        uz.vohid.vport.data.NetworkMode.MOBILE -> tr(tr("Faqat mobil"))
+        uz.vohid.vport.data.NetworkMode.ANY -> tr("Hammasi")
+        uz.vohid.vport.data.NetworkMode.WIFI -> tr("Faqat Wi‑Fi")
+        uz.vohid.vport.data.NetworkMode.MOBILE -> tr("Faqat mobil")
     }
-    SettingsPage(title = tr(tr("Yuklaş va xotira")), onBack = onBack) {
+    SettingsPage(title = tr("Yuklaş va xotira"), onBack = onBack) {
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Movie,
-                title = tr(tr("Video va musiqa")),
+                title = tr("Video va musiqa"),
                 subtitle = "${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $videoFolder",
                 onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
                 changed = "video" in settings.changedPages() || "music" in settings.changedPages(),
@@ -579,7 +579,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Speed,
-                title = tr(tr("Tarmoq va tezlik")),
+                title = tr("Tarmoq va tezlik"),
                 subtitle = "$networkShort · ${settings.maxParallel} ta parallel · ${settings.speedLimit.label}",
                 onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
                 changed = "network" in settings.changedPages(),
@@ -587,7 +587,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Link,
-                title = tr(tr("Havolalar va playlist")),
+                title = tr("Havolalar va playlist"),
                 subtitle = "${settings.bulkMode.label} · playlist",
                 onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
                 changed = "links" in settings.changedPages(),
@@ -595,8 +595,8 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Storage,
-                title = tr(tr("Fayllar va xotira")),
-                subtitle = tr(tr("Fayl nomi · band joy · keş")),
+                title = tr("Fayllar va xotira"),
+                subtitle = tr("Fayl nomi · band joy · keş"),
                 onClick = { onNavigate(SettingsRoutes.DL_STORAGE) },
                 changed = "storage" in settings.changedPages(),
             )
@@ -620,14 +620,14 @@ internal fun CustomNameEditor(saved: String, onSave: (String) -> Unit) {
             onValueChange = { text = it.take(max) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            label = { Text(tr(tr("Şablon"))) },
+            label = { Text(tr("Şablon")) },
             placeholder = { Text("{uploader} - {title}") },
             isError = check is uz.vohid.vport.download.FileNameBuilder.Check.Bad,
             supportingText = {
                 Text(
                     when (check) {
                         is uz.vohid.vport.download.FileNameBuilder.Check.Bad -> check.reason
-                        else -> tr(tr("Körinişi: {0}"), (preview.orEmpty()))
+                        else -> tr("Körinişi: {0}", (preview.orEmpty()))
                     },
                 )
             },
@@ -647,6 +647,6 @@ internal fun CustomNameEditor(saved: String, onSave: (String) -> Unit) {
             onClick = { onSave(text) },
             enabled = check is uz.vohid.vport.download.FileNameBuilder.Check.Ok && text.trim() != saved,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) { Text(tr(tr("Saqlaş"))) }
+        ) { Text(tr("Saqlaş")) }
     }
 }
