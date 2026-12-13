@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.rounded.DeleteSweep
@@ -179,7 +180,7 @@ fun DownloadsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     androidx.compose.material3.Checkbox(checked = deleteFiles, onCheckedChange = { deleteFiles = it })
-                    Text("Telefondagi fayllar ham öçirilsin")
+                    Text(tr(tr("Telefondagi fayllar ham öçirilsin")))
                 }
             },
             confirmButton = {
@@ -192,9 +193,9 @@ fun DownloadsScreen(
                         ids.forEach { DownloadManager.remove(it) }
                         snackbar.showSnackbar("${ids.size} ta öçirildi")
                     }
-                }) { Text("Öçiriş") }
+                }) { Text(tr(tr("Öçiriş"))) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Bekor qiliş") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(tr(tr("Bekor qiliş"))) } },
         )
     }
     Scaffold(
@@ -208,7 +209,7 @@ fun DownloadsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconButton(onClick = { selected = emptySet() }) {
-                            Icon(Icons.Rounded.Close, contentDescription = "Tanlovni bekor qiliş")
+                            Icon(Icons.Rounded.Close, contentDescription = tr(tr("Tanlovni bekor qiliş")))
                         }
                         Text(
                             text = "${selected.size} ta tanlandi",
@@ -217,16 +218,16 @@ fun DownloadsScreen(
                             modifier = Modifier.weight(1f).padding(start = 4.dp),
                         )
                         IconButton(onClick = { selected = ordered.filter { !it.isActive }.map { it.id }.toSet() }) {
-                            Icon(Icons.Rounded.SelectAll, contentDescription = "Hammasini tanlaş")
+                            Icon(Icons.Rounded.SelectAll, contentDescription = tr(tr("Hammasini tanlaş")))
                         }
                         IconButton(onClick = { shareFiles(context, items.filter { it.id in selected }) }) {
-                            Icon(Icons.Rounded.Share, contentDescription = "Ulaşiş")
+                            Icon(Icons.Rounded.Share, contentDescription = tr(tr("Ulaşiş")))
                         }
                         IconButton(onClick = {
                             deleteFiles = false
                             confirmDelete = true
                         }) {
-                            Icon(Icons.Rounded.Delete, contentDescription = "Öçiriş")
+                            Icon(Icons.Rounded.Delete, contentDescription = tr(tr("Öçiriş")))
                         }
                     }
                 } else {
@@ -235,10 +236,10 @@ fun DownloadsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr(tr("Orqaga")))
                         }
                         Text(
-                            text = if (isPhoto) "Rasm" else if (isMusic) "Musiqa" else "Video",
+                            text = if (isPhoto) tr(tr("Rasm")) else if (isMusic) tr(tr("Musiqa")) else "Video",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -249,14 +250,14 @@ fun DownloadsScreen(
                                 searching = !searching
                                 if (!searching) query = ""
                             }) {
-                                Icon(Icons.Rounded.Search, contentDescription = "Qidiriş")
+                                Icon(Icons.Rounded.Search, contentDescription = tr(tr("Qidiriş")))
                             }
                         }
                         var moreMenu by remember { mutableStateOf(false) }
                         if (items.isNotEmpty()) {
                             Box {
                                 IconButton(onClick = { moreMenu = true }) {
-                                    Icon(Icons.Rounded.MoreVert, contentDescription = "Boşqa amallar")
+                                    Icon(Icons.Rounded.MoreVert, contentDescription = tr(tr("Boşqa amallar")))
                                 }
                                 androidx.compose.material3.DropdownMenu(expanded = moreMenu, onDismissRequest = { moreMenu = false }) {
                                     SortMode.entries.forEach { m ->
@@ -279,7 +280,7 @@ fun DownloadsScreen(
                                     if (items.any { !it.isActive }) {
                                         androidx.compose.material3.HorizontalDivider()
                                         androidx.compose.material3.DropdownMenuItem(
-                                            text = { Text("Tugaganlarni tozalaş") },
+                                            text = { Text(tr(tr("Tugaganlarni tozalaş"))) },
                                             leadingIcon = { Icon(Icons.Rounded.DeleteSweep, contentDescription = null) },
                                             onClick = {
                                                 moreMenu = false
@@ -300,11 +301,11 @@ fun DownloadsScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 4.dp)
                             .focusRequester(searchFocus),
-                        placeholder = { Text("Nom yoki muallif böyiça qidiriş") },
+                        placeholder = { Text(tr(tr("Nom yoki muallif böyiça qidiriş"))) },
                         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
-                                IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalaş") }
+                                IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = tr(tr("Tozalaş"))) }
                             }
                         },
                         singleLine = true,
@@ -331,9 +332,9 @@ fun DownloadsScreen(
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
-                    Text(if (isPhoto) "Hozirça rasm yöq" else if (isMusic) "Hozirça musiqa yöq" else "Hozirça video yöq", style = MaterialTheme.typography.titleMedium)
+                    Text(if (isPhoto) tr(tr("Hozirça rasm yöq")) else if (isMusic) tr(tr("Hozirça musiqa yöq")) else tr(tr("Hozirça video yöq")), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        if (isPhoto) "Yuklangan rasmlar şu yerda çiqadi" else if (isMusic) "Yuklangan musiqalar şu yerda çiqadi" else "Yuklangan videolar şu yerda çiqadi",
+                        if (isPhoto) tr(tr("Yuklangan rasmlar şu yerda çiqadi")) else if (isMusic) tr(tr("Yuklangan musiqalar şu yerda çiqadi")) else tr(tr("Yuklangan videolar şu yerda çiqadi")),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -356,7 +357,7 @@ fun DownloadsScreen(
                 if (ordered.isEmpty()) {
                     item(key = "empty") {
                         Text(
-                            "Heç narsa topilmadi",
+                            tr(tr("Heç narsa topilmadi")),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -454,8 +455,8 @@ private fun SwipeDownloadRow(
                 DownloadManager.remove(item.id)
                 scope.launch {
                     val result = snackbar.showSnackbar(
-                        message = "Öçirildi",
-                        actionLabel = "Qaytariş",
+                        message = tr(tr("Öçirildi")),
+                        actionLabel = tr(tr("Qaytariş")),
                         duration = SnackbarDuration.Short,
                     )
                     if (result == SnackbarResult.ActionPerformed) DownloadManager.restore(item)
@@ -484,7 +485,7 @@ private fun SwipeDownloadRow(
                 ) {
                     Icon(
                         Icons.Rounded.Delete,
-                        contentDescription = "Öçiriş",
+                        contentDescription = tr(tr("Öçiriş")),
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                     )
                 }
@@ -558,7 +559,7 @@ private fun SwipeDownloadRow(
                         .background(MaterialTheme.colorScheme.primary, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Rounded.Check, contentDescription = "Tanlangan", tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Check, contentDescription = tr(tr("Tanlangan")), tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
                 }
             }
             }
@@ -602,7 +603,7 @@ private fun DragHandleBox(onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: (
     ) {
         Icon(
             Icons.Rounded.DragHandle,
-            contentDescription = "Tartibni özgartiriş (sudrang)",
+            contentDescription = tr(tr("Tartibni özgartiriş (sudrang)")),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

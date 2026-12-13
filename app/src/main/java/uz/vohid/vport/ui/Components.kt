@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -167,11 +168,11 @@ fun DownloadRow(
                     // Tugagan yuklash: butun karta bosiladi, qolgan amallar bitta menyuda
                     Box {
                         IconButton(onClick = { menuOpen = true }) {
-                            Icon(Icons.Rounded.MoreVert, contentDescription = "Boşqa amallar")
+                            Icon(Icons.Rounded.MoreVert, contentDescription = tr(tr("Boşqa amallar")))
                         }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(
-                                text = { Text("Ulaşiş") },
+                                text = { Text(tr(tr("Ulaşiş"))) },
                                 leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
                                 onClick = {
                                     menuOpen = false
@@ -180,7 +181,7 @@ fun DownloadRow(
                             )
                             if (onPlay != null) {
                                 DropdownMenuItem(
-                                    text = { Text("Boşqa ilovada oçiş") },
+                                    text = { Text(tr(tr("Boşqa ilovada oçiş"))) },
                                     leadingIcon = { Icon(Icons.Rounded.OpenInNew, contentDescription = null) },
                                     onClick = {
                                         menuOpen = false
@@ -189,7 +190,7 @@ fun DownloadRow(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text("Tafsilotlar") },
+                                text = { Text(tr(tr("Tafsilotlar"))) },
                                 leadingIcon = { Icon(Icons.Rounded.Info, contentDescription = null) },
                                 onClick = {
                                     menuOpen = false
@@ -197,7 +198,7 @@ fun DownloadRow(
                                 },
                             )
                             DropdownMenuItem(
-                                text = { Text("Röyxatdan olib taşlaş") },
+                                text = { Text(tr(tr("Röyxatdan olib taşlaş"))) },
                                 leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
                                 onClick = {
                                     menuOpen = false
@@ -206,7 +207,7 @@ fun DownloadRow(
                             )
                             if (!item.playlist) {
                                 DropdownMenuItem(
-                                    text = { Text("Telefondan ham öçiriş") },
+                                    text = { Text(tr(tr("Telefondan ham öçiriş"))) },
                                     leadingIcon = { Icon(Icons.Rounded.DeleteForever, contentDescription = null) },
                                     onClick = {
                                         menuOpen = false
@@ -219,7 +220,7 @@ fun DownloadRow(
                 } else if (item.status == Status.DONE) {
                     // Yangi video bo'lmagan: ochiladigan fayl yo'q, faqat ro'yxatdan olib tashlash
                     IconButton(onClick = onRemove) {
-                        Icon(Icons.Rounded.Delete, contentDescription = "Röyxatdan olib taşlaş")
+                        Icon(Icons.Rounded.Delete, contentDescription = tr(tr("Röyxatdan olib taşlaş")))
                     }
                 }
             }
@@ -234,20 +235,20 @@ fun DownloadRow(
                         TextButton(onClick = onMoveToFront) {
                             Icon(Icons.Rounded.ArrowUpward, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Birinçi")
+                            Text(tr(tr("Birinçi")))
                         }
                     }
                     if (item.status == Status.RUNNING) {
                         TextButton(onClick = { DownloadManager.pause(item.id) }) {
                             Icon(Icons.Rounded.Pause, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Pauza")
+                            Text(tr(tr("Pauza")))
                         }
                     }
                     TextButton(onClick = onCancel) {
                         Icon(Icons.Rounded.Close, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Bekor qiliş")
+                        Text(tr(tr("Bekor qiliş")))
                     }
                     dragHandle?.invoke()
                 }
@@ -264,28 +265,28 @@ fun DownloadRow(
                             Spacer(Modifier.width(8.dp))
                         }
                         if (item.status == Status.CANCELED && item.paused) {
-                            TextButton(onClick = { DownloadManager.resume(item.id) }) { Text("Davom ettiriş") }
+                            TextButton(onClick = { DownloadManager.resume(item.id) }) { Text(tr(tr("Davom ettiriş"))) }
                         } else {
-                            TextButton(onClick = onRetry) { Text("Qayta") }
+                            TextButton(onClick = onRetry) { Text(tr(tr("Qayta"))) }
                         }
                         Box {
                             IconButton(onClick = { menuOpen = true }) {
-                                Icon(Icons.Rounded.MoreVert, contentDescription = "Boşqa amallar")
+                                Icon(Icons.Rounded.MoreVert, contentDescription = tr(tr("Boşqa amallar")))
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 if (item.status == Status.FAILED && !item.errorDetail.isNullOrBlank()) {
                                     DropdownMenuItem(
-                                        text = { Text("Xato matnini nusxalaş") },
+                                        text = { Text(tr(tr("Xato matnini nusxalaş"))) },
                                         leadingIcon = { Icon(Icons.Rounded.ContentCopy, contentDescription = null) },
                                         onClick = {
                                             menuOpen = false
                                             clipboard.setText(AnnotatedString("${item.url}\n${item.errorDetail}"))
-                                            Toast.makeText(context, "Xato matni nusxalandi", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, tr(tr("Xato matni nusxalandi")), Toast.LENGTH_SHORT).show()
                                         },
                                     )
                                 }
                                 DropdownMenuItem(
-                                    text = { Text("Röyxatdan olib taşlaş") },
+                                    text = { Text(tr(tr("Röyxatdan olib taşlaş"))) },
                                     leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
                                     onClick = {
                                         menuOpen = false
@@ -303,24 +304,24 @@ fun DownloadRow(
     if (details) {
         AlertDialog(
             onDismissRequest = { details = false },
-            title = { Text("Tafsilotlar") },
+            title = { Text(tr(tr("Tafsilotlar"))) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DetailLine("Nomi", item.title)
-                    DetailLine("Havola", item.url)
-                    DetailLine("Joy", item.savedTo ?: DEFAULT_FOLDER)
+                    DetailLine(tr(tr("Nomi")), item.title)
+                    DetailLine(tr(tr("Havola")), item.url)
+                    DetailLine(tr(tr("Joy")), item.savedTo ?: DEFAULT_FOLDER)
                     if (item.format == uz.vohid.vport.data.MediaFormat.MP4) DetailLine("Sifat", item.quality.label)
-                    if (item.detail.isNotBlank()) DetailLine("Izoh", item.detail)
+                    if (item.detail.isNotBlank()) DetailLine(tr(tr("Izoh")), item.detail)
                 }
             },
-            confirmButton = { TextButton(onClick = { details = false }) { Text("Yopiş") } },
+            confirmButton = { TextButton(onClick = { details = false }) { Text(tr(tr("Yopiş"))) } },
         )
     }
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Faylni öçirasizmi?") },
-            text = { Text("«${displayTitle(item)}» telefondan butunlay öçadi. Buni qaytarib bölmaydi.") },
+            title = { Text(tr(tr("Faylni öçirasizmi?"))) },
+            text = { Text(tr(tr("«{0}» telefondan butunlay öçadi. Buni qaytarib bölmaydi."), (displayTitle(item)))) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
@@ -328,15 +329,15 @@ fun DownloadRow(
                         val ok = DownloadManager.deleteFile(item.id)
                         Toast.makeText(
                             context,
-                            if (ok) "Fayl öçirildi" else "Faylni öçirib bölmadi",
+                            if (ok) tr(tr("Fayl öçirildi")) else tr(tr("Faylni öçirib bölmadi")),
                             Toast.LENGTH_SHORT,
                         ).show()
                         if (ok) onRemove()
                     }
-                }) { Text("Öçiriş", color = MaterialTheme.colorScheme.error) }
+                }) { Text(tr(tr("Öçiriş")), color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text("Bekor qiliş") }
+                TextButton(onClick = { confirmDelete = false }) { Text(tr(tr("Bekor qiliş"))) }
             },
         )
     }
@@ -458,7 +459,7 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
             } to scheme.primary
         }
         Status.DONE -> if (item.savedUri == null) {
-            item.detail.ifBlank { "Tayyor" } to scheme.onSurfaceVariant
+            item.detail.ifBlank { tr(tr("Tayyor")) } to scheme.onSurfaceVariant
         } else {
             // Ixcham meta: fayl yo'li emas, foydali ma'lumot (yo'l "Tafsilotlar"da)
             listOfNotNull(
@@ -472,11 +473,11 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
                 shortDate(item.createdAt),
             ).joinToString(" · ") to scheme.onSurfaceVariant
         }
-        Status.FAILED -> (item.error ?: "Xatolik") to scheme.error
+        Status.FAILED -> (item.error ?: tr(tr("Xatolik"))) to scheme.error
         Status.CANCELED -> if (item.paused) {
-            (if (item.progress > 0f) "Pauzada · ${(item.progress * 100).toInt()}%" else "Pauzada") to scheme.onSurfaceVariant
+            (if (item.progress > 0f) tr(tr("Pauzada · {0}%"), ((item.progress * 100).toInt())) else tr(tr("Pauzada"))) to scheme.onSurfaceVariant
         } else {
-            "Bekor qilindi" to scheme.onSurfaceVariant
+            tr(tr("Bekor qilindi")) to scheme.onSurfaceVariant
         }
     }
     Row(verticalAlignment = Alignment.CenterVertically) {

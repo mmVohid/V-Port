@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
@@ -43,7 +44,7 @@ class DownloadService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForeground(
             NOTIF_ID,
-            build("Yuklaş boşlanmoqda…", null, 0),
+            build(tr(tr("Yuklaş boşlanmoqda…")), null, 0),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
         )
         if (job == null) {
@@ -103,11 +104,11 @@ class DownloadService : Service() {
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         } else if (active.isEmpty()) {
-            nm.notify(NOTIF_ID, build("Internet kutilmoqda", "$waiting ta yuklaş aloqa qaytganda davom etadi", 0))
+            nm.notify(NOTIF_ID, build(tr(tr("Internet kutilmoqda")), "$waiting ta yuklaş aloqa qaytganda davom etadi", 0))
         } else {
             val current = active.firstOrNull { it.status == Status.RUNNING } ?: active.first()
             val pct = (current.progress * 100).toInt()
-            val title = if (active.size > 1) "Yuklanmoqda (${active.size} ta)" else "Yuklanmoqda"
+            val title = if (active.size > 1) tr(tr("Yuklanmoqda ({0} ta)"), active.size) else tr(tr("Yuklanmoqda"))
             nm.notify(NOTIF_ID, build(title, current.title, pct, sub = current.detail.takeIf { it.isNotBlank() }, actions = true))
         }
     }
@@ -133,7 +134,7 @@ class DownloadService : Service() {
         val text = if (ok) name else "$name\n${item.error ?: "Yuklab bölmadi"}"
         val b = NotificationCompat.Builder(this, resultChannel(ok))
             .setSmallIcon(R.drawable.ic_stat_penguin)
-            .setContentTitle(if (!ok) "Yuklab bölmadi" else if (item.savedUri == null) "Yangi video yöq" else "Yuklandi")
+            .setContentTitle(if (!ok) tr(tr("Yuklab bölmadi")) else if (item.savedUri == null) "Yangi video yöq" else "Yuklandi")
             .setContentText(name)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -154,8 +155,8 @@ class DownloadService : Service() {
                 null,
             ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            b.addAction(0, "Oçiş", PendingIntent.getActivity(this, 10 + code, view, flags))
-            b.addAction(0, "Ulaşiş", PendingIntent.getActivity(this, 600_000 + code, send, flags))
+            b.addAction(0, tr(tr("Oçiş")), PendingIntent.getActivity(this, 10 + code, view, flags))
+            b.addAction(0, tr(tr("Ulaşiş")), PendingIntent.getActivity(this, 600_000 + code, send, flags))
         }
         return b.build()
     }
@@ -173,7 +174,7 @@ class DownloadService : Service() {
             else -> "$done ta yuklandi, $failed ta xato"
         }
         val names = results.take(5).joinToString("\n") { if (it.incognito) "Video" else it.title }
-        val more = if (results.size > 5) "\n…va yana ${results.size - 5} ta" else ""
+        val more = if (results.size > 5) tr(tr("\n…va yana {0} ta"), (results.size - 5)) else ""
         val n = NotificationCompat.Builder(this, resultChannel(done > 0))
             .setSmallIcon(R.drawable.ic_stat_penguin)
             .setContentTitle(title)
@@ -197,11 +198,11 @@ class DownloadService : Service() {
     private fun buildPaused(count: Int) =
         NotificationCompat.Builder(this, VPortApp.CHANNEL_PROGRESS)
             .setSmallIcon(R.drawable.ic_stat_penguin)
-            .setContentTitle("Pauzada")
+            .setContentTitle(tr(tr("Pauzada")))
             .setContentText("$count ta yuklaş davom ettirişni kutmoqda")
             .setAutoCancel(true)
             .setContentIntent(openApp())
-            .addAction(0, "Davom etiş", actionIntent(NotificationActionReceiver.ACTION_RESUME, 3))
+            .addAction(0, tr(tr("Davom etiş")), actionIntent(NotificationActionReceiver.ACTION_RESUME, 3))
             .build()
 
     private fun build(title: String, text: String?, percent: Int, done: Boolean = false, sub: String? = null, actions: Boolean = false) =
@@ -223,8 +224,8 @@ class DownloadService : Service() {
             .apply {
                 if (!done) setProgress(100, percent.coerceAtLeast(0), percent <= 0)
                 if (actions && !done) {
-                    addAction(0, "Pauza", actionIntent(NotificationActionReceiver.ACTION_PAUSE, 1))
-                    addAction(0, "Bekor qiliş", actionIntent(NotificationActionReceiver.ACTION_CANCEL, 2))
+                    addAction(0, tr(tr("Pauza")), actionIntent(NotificationActionReceiver.ACTION_PAUSE, 1))
+                    addAction(0, tr(tr("Bekor qiliş")), actionIntent(NotificationActionReceiver.ACTION_CANCEL, 2))
                 }
             }
             .build()

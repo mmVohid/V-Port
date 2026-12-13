@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import android.content.Context
 import android.net.Uri
 import android.os.Handler
@@ -28,7 +29,7 @@ object CookieStore {
         QuickSite("Instagram", "https://www.instagram.com/accounts/login/"),
         QuickSite("Facebook", "https://m.facebook.com/login"),
         QuickSite("TikTok", "https://www.tiktok.com/login"),
-        QuickSite("X (Twitter)", "https://x.com/i/flow/login"),
+        QuickSite(tr(tr("X (Twitter)")), "https://x.com/i/flow/login"),
     )
 
     private lateinit var app: Context
@@ -179,12 +180,12 @@ object CookieStore {
                 val n = input.read(chunk)
                 if (n < 0) break
                 buf.write(chunk, 0, n)
-                if (buf.size() > CookieParser.MAX_BYTES) return "Fayl juda katta (2 MB dan oşmasin)"
+                if (buf.size() > CookieParser.MAX_BYTES) return tr(tr("Fayl juda katta (2 MB dan oşmasin)"))
             }
-        } ?: return "Faylni oçib bölmadi"
+        } ?: return tr(tr("Faylni oçib bölmadi"))
         val parsed = CookieParser.parse(String(buf.toByteArray(), Charsets.UTF_8))
         if (parsed.cookies.isEmpty()) {
-            "Faylda cookie topilmadi. Netscape formatidagi cookies.txt kerak"
+            tr(tr("Faylda cookie topilmadi. Netscape formatidagi cookies.txt kerak"))
         } else {
             val all = read()
             all.putAll(parsed.cookies)
@@ -192,12 +193,12 @@ object CookieStore {
             val sites = parsed.cookies.keys.map { it.substringBefore('|') }.distinct().size
             buildString {
                 append("${parsed.cookies.size} ta cookie qöşildi ($sites ta sayt)")
-                if (parsed.expired > 0) append(" · ${parsed.expired} tasi muddati ötgan")
-                if (parsed.skipped > 0) append(" · ${parsed.skipped} qator öqilmadi")
+                if (parsed.expired > 0) append(tr(tr(" · {0} tasi muddati ötgan"), parsed.expired))
+                if (parsed.skipped > 0) append(tr(tr(" · {0} qator öqilmadi"), parsed.skipped))
             }
         }
     } catch (e: Exception) {
-        "Öqişda xato: ${e.message.orEmpty().take(80)}"
+        tr(tr("Öqişda xato: {0}"), (e.message.orEmpty().take(80)))
     }
     }
 

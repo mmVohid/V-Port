@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import android.content.Context
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
@@ -89,7 +90,7 @@ object PhotoEngine {
             }
             val out = YoutubeDL.getInstance().execute(request, TEST_PROCESS_ID).out
             val json = out.lineSequence().map { it.trim() }.lastOrNull { it.startsWith("{") }
-                ?: return@withContext false to "Javob böş"
+                ?: return@withContext false to tr(tr("Javob böş"))
             val title = JSONObject(json).optString("title")
             title.endsWith("| OK") to title
         } catch (e: kotlinx.coroutines.CancellationException) {
@@ -107,7 +108,7 @@ object PhotoEngine {
 
     internal fun parse(raw: String): PhotoInfo {
         val json = raw.lineSequence().map { it.trim() }.lastOrNull { it.startsWith("{") }
-            ?: throw IllegalStateException("Rasm maʼlumoti olinmadi")
+            ?: throw IllegalStateException(tr(tr("Rasm maʼlumoti olinmadi")))
         val o = JSONObject(json)
         val entries = o.optJSONArray("entries")
         val items = buildList {
@@ -131,9 +132,9 @@ object PhotoEngine {
                 }
             }
         }
-        if (items.isEmpty()) throw IllegalStateException("ERROR: Rasm topilmadi")
+        if (items.isEmpty()) throw IllegalStateException(tr(tr("ERROR: Rasm topilmadi")))
         return PhotoInfo(
-            title = o.optString("title").ifBlank { "Rasm" },
+            title = o.optString("title").ifBlank { tr(tr("Rasm")) },
             uploader = o.optString("uploader").takeIf { it.isNotBlank() && it != "null" },
             items = items,
         )

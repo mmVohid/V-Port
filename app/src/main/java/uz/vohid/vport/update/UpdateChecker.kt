@@ -1,5 +1,6 @@
 package uz.vohid.vport.update
 
+import uz.vohid.vport.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -28,7 +29,7 @@ object UpdateChecker {
             try {
                 conn.connectTimeout = 8000
                 conn.readTimeout = 8000
-                conn.setRequestProperty("Accept", "application/vnd.github+json")
+                conn.setRequestProperty("Accept", tr(tr("application/vnd.github+json")))
                 conn.setRequestProperty("User-Agent", "V-Port")
                 if (!etag.isNullOrBlank()) conn.setRequestProperty("If-None-Match", etag)
                 when (conn.responseCode) {

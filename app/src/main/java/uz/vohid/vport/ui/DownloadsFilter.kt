@@ -1,12 +1,13 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import uz.vohid.vport.download.DownloadItem
 
 /** Yuklashlar sahifasidagi tartib: faqat tugaganlar tartiblanadi, faol yuklashlar tepada qoladi. */
 enum class SortMode(val label: String) {
-    NEW("Yangilari avval"),
-    OLD("Eskilari avval"),
-    NAME("Nomi böyiça"),
+    NEW(tr(tr("Yangilari avval"))),
+    OLD(tr(tr("Eskilari avval"))),
+    NAME(tr(tr("Nomi böyiça"))),
 }
 
 private fun norm(s: String) = uz.vohid.vport.UzAlphabet.fold(s)
@@ -49,9 +50,9 @@ private fun dayDiff(ms: Long): Int {
 
 /** Ro'yxat guruhi: Bugun / Kecha / Avvalroq. */
 fun dayGroup(ms: Long): String = when (dayDiff(ms)) {
-    0 -> "Bugun"
-    1 -> "Keça"
-    else -> "Avvalroq"
+    0 -> tr(tr("Bugun"))
+    1 -> tr(tr("Keça"))
+    else -> tr(tr("Avvalroq"))
 }
 
 private val MONTHS = listOf("yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek")
@@ -61,7 +62,7 @@ fun shortDate(ms: Long): String {
     val c = cal(ms)
     return when (dayDiff(ms)) {
         0 -> "%02d:%02d".format(c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE))
-        1 -> "keça"
+        1 -> tr(tr("keça"))
         else -> "${c.get(java.util.Calendar.DAY_OF_MONTH)} ${MONTHS[c.get(java.util.Calendar.MONTH)]}"
     }
 }

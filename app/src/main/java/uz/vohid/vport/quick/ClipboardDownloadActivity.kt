@@ -1,5 +1,6 @@
 package uz.vohid.vport.quick
 
+import uz.vohid.vport.tr
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -35,17 +36,17 @@ class ClipboardDownloadActivity : ComponentActivity() {
                 if (u != null) {
                     AlertDialog(
                         onDismissRequest = { finish() },
-                        title = { Text("Havolani yuklaymi?") },
-                        text = { Text("Salom, olgan havolangizni yuklaymi?\n\n${ClipLink.host(u)}") },
+                        title = { Text(tr(tr("Havolani yuklaymi?"))) },
+                        text = { Text(tr(tr("Salom, olgan havolangizni yuklaymi?\n\n{0}"), (ClipLink.host(u)))) },
                         confirmButton = {
                             TextButton(onClick = {
                                 DownloadManager.quickDownload(u)
-                                Toast.makeText(this@ClipboardDownloadActivity, "Yuklaş boşlandi", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@ClipboardDownloadActivity, tr(tr("Yuklaş boşlandi")), Toast.LENGTH_SHORT).show()
                                 finish()
-                            }) { Text("Ha, yuklaşni boşla") }
+                            }) { Text(tr(tr("Ha, yuklaşni boşla"))) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { finish() }) { Text("Yöq, hozir emas") }
+                            TextButton(onClick = { finish() }) { Text(tr(tr("Yöq, hozir emas"))) }
                         },
                     )
                 }
@@ -59,7 +60,7 @@ class ClipboardDownloadActivity : ComponentActivity() {
         checked = true
         val found = ClipLink.read(this)
         if (found == null) {
-            Toast.makeText(this, "Buferda havola yöq. Avval videoning havolasini nusxalang", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, tr(tr("Buferda havola yöq. Avval videoning havolasini nusxalang")), Toast.LENGTH_LONG).show()
             finish()
         } else {
             url = found

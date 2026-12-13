@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -79,288 +80,288 @@ object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
             id = "v1.4.0",
-            title = "Versiya 1.4.0",
-            date = "12-dekabr 2026",
+            title = tr(tr("Versiya 1.4.0")),
+            date = tr(tr("12-dekabr 2026")),
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Image,
-                    "Rasm yuklaş",
-                    "TikTok, Instagram va Pinterest rasmlari asl sifatida galereyadagi V-Port albomiga saqlanadi. Akkaunt kerak emas, oçiq postlar yuklanadi",
+                    tr(tr("Rasm yuklaş")),
+                    tr(tr("TikTok, Instagram va Pinterest rasmlari asl sifatida galereyadagi V-Port albomiga saqlanadi. Akkaunt kerak emas, oçiq postlar yuklanadi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Bolt,
-                    "Tezkor yuklaş avtomatik",
-                    "Havola video yoki rasm ekanini ilova özi aniqlaydi. Pastdagi panelda «Rasm» tugmasi paydo böldi",
+                    tr(tr("Tezkor yuklaş avtomatik")),
+                    tr(tr("Havola video yoki rasm ekanini ilova özi aniqlaydi. Pastdagi panelda «Rasm» tugmasi paydo böldi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Translate,
-                    "Yangi özbek alifbosi",
-                    "Ö, Ğ, Ş, Ç harflari va tutuq belgisi. Qidiruv eski va yangi yozuvda işlaydi",
+                    tr(tr("Yangi özbek alifbosi")),
+                    tr(tr("Ö, Ğ, Ş, Ç harflari va tutuq belgisi. Qidiruv eski va yangi yozuvda işlaydi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Sozlamalar ixçam",
-                    "Yuklaş va xotira 4 bölimga qisqardi: Video va musiqa, Tarmoq va tezlik, Havolalar va playlist, Fayllar va xotira",
+                    tr(tr("Sozlamalar ixçam")),
+                    tr(tr("Yuklaş va xotira 4 bölimga qisqardi: Video va musiqa, Tarmoq va tezlik, Havolalar va playlist, Fayllar va xotira")),
                 ),
                 ChangeItem(
                     Icons.Rounded.SystemUpdate,
-                    "Yuklovçi va yangilaniş",
-                    "Video va rasm yuklovçisini bir joydan yangilaş mumkin. Muammolarni tekşiriş şu yerda",
+                    tr(tr("Yuklovçi va yangilaniş")),
+                    tr(tr("Video va rasm yuklovçisini bir joydan yangilaş mumkin. Muammolarni tekşiriş şu yerda")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Notifications,
-                    "Bildirişnomalar sodda",
-                    "Batafsil xabar doimiy yoqilgan, ortiqça sozlamalar olib taşlandi",
+                    tr(tr("Bildirişnomalar sodda")),
+                    tr(tr("Batafsil xabar doimiy yoqilgan, ortiqça sozlamalar olib taşlandi")),
                 ),
             ),
         ),
         ChangeEntry(
             id = "v1.3.0",
-            title = "Versiya 1.3.0",
-            date = "8-dekabr 2026",
+            title = tr(tr("Versiya 1.3.0")),
+            date = tr(tr("8-dekabr 2026")),
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Sozlamalar tartibga solindi",
-                    "Hamma sozlamalar bitta röyxatda va mavzular böyiça guruhlangan: Yuklaş, Ilova, Xavfsizlik, Qöşimça va Yordam. Video, Musiqa va boşqa sahifalar endi bir bosişda oçiladi",
+                    tr(tr("Sozlamalar tartibga solindi")),
+                    tr(tr("Hamma sozlamalar bitta röyxatda va mavzular böyiça guruhlangan: Yuklaş, Ilova, Xavfsizlik, Qöşimça va Yordam. Video, Musiqa va boşqa sahifalar endi bir bosişda oçiladi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Notifications,
-                    "Bildirişnomalar topiş oson",
-                    "«Qulaylik va xotira» sahifasi «Bildirişnomalar va xotira» deb qayta nomlandi, qidiruvdagi yöllar ham yangilandi",
+                    tr(tr("Bildirişnomalar topiş oson")),
+                    tr(tr("«Qulaylik va xotira» sahifasi «Bildirişnomalar va xotira» deb qayta nomlandi, qidiruvdagi yöllar ham yangilandi")),
                 ),
             ),
         ),
         ChangeEntry(
             id = "v1.2.0",
-            title = "Versiya 1.2.0",
-            date = "29-noyabr 2026",
+            title = tr(tr("Versiya 1.2.0")),
+            date = tr(tr("29-noyabr 2026")),
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Sozlamalar sodda va tuşunarli",
-                    "Uzun sahifalarda ikkinçi darajali bölimlar yiğiladi, nomlar oddiylaştirildi. Sarlavhadagi «?» tugmasi har bir bölim nima uçunligini körsatadi. Pastda «Hamma sozlamalarni standartga qaytariş» tugmasi bor",
+                    tr(tr("Sozlamalar sodda va tuşunarli")),
+                    tr(tr("Uzun sahifalarda ikkinçi darajali bölimlar yiğiladi, nomlar oddiylaştirildi. Sarlavhadagi «?» tugmasi har bir bölim nima uçunligini körsatadi. Pastda «Hamma sozlamalarni standartga qaytariş» tugmasi bor")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Qöllanma va Yangiliklar oynalari",
-                    "Töliq ekranda oçiladi va pastga tortilganda siljimaydi: ✕ yoki orqaga tugmasi bilan yopiladi",
+                    tr(tr("Qöllanma va Yangiliklar oynalari")),
+                    tr(tr("Töliq ekranda oçiladi va pastga tortilganda siljimaydi: ✕ yoki orqaga tugmasi bilan yopiladi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Xato xabarlari aniqroq",
-                    "Xatoning sababi va qayerda yuz bergani körsatiladi, şuning uçun muammoni tezroq topiş mumkin. Instagram va boşqa saytlardagi yuklaş xatosi tuzatildi",
+                    tr(tr("Xato xabarlari aniqroq")),
+                    tr(tr("Xatoning sababi va qayerda yuz bergani körsatiladi, şuning uçun muammoni tezroq topiş mumkin. Instagram va boşqa saytlardagi yuklaş xatosi tuzatildi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Speed,
-                    "Bildirişnomalar sozlamalari",
-                    "Jim soatlar, tugaş va xato tovuşini tanlaş, hamma tugaganda bitta xabar, xabarda Pauza/Bekor qiliş/Davom etiş va Oçiş/Ulaşiş tugmalari",
+                    tr(tr("Bildirişnomalar sozlamalari")),
+                    tr(tr("Jim soatlar, tugaş va xato tovuşini tanlaş, hamma tugaganda bitta xabar, xabarda Pauza/Bekor qiliş/Davom etiş va Oçiş/Ulaşiş tugmalari")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Speed,
-                    "Öz fayl nomi şabloni",
-                    "Yuklaş sozlamalarida {uploader} - {title} kabi şablon yozing: oldindan köriş va tez qöşiş tugmalari bor",
+                    tr(tr("Öz fayl nomi şabloni")),
+                    tr(tr("Yuklaş sozlamalarida {uploader} - {title} kabi şablon yozing: oldindan köriş va tez qöşiş tugmalari bor")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Speed,
-                    "yt-dlp kanallari va qaytiş",
-                    "Barqaror, Nightly yoki Master kanalini tanlang. Yangi versiya buzsa, oldingi versiyaga qaytiş mumkin",
+                    tr(tr("yt-dlp kanallari va qaytiş")),
+                    tr(tr("Barqaror, Nightly yoki Master kanalini tanlang. Yangi versiya buzsa, oldingi versiyaga qaytiş mumkin")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Speed,
-                    "cookies.txt import",
-                    "Kiriş talab qiladigan saytlar uçun brauzerdan saqlangan cookies.txt faylini qöşing",
+                    tr(tr("cookies.txt import")),
+                    tr(tr("Kiriş talab qiladigan saytlar uçun brauzerdan saqlangan cookies.txt faylini qöşing")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Speed,
-                    "Ilova tezroq oçiladi",
-                    "Oğir yuklovçi dvigatel birinçi ekran çizilgaç işga tuşadi, şuning uçun oçiliş yengilroq",
+                    tr(tr("Ilova tezroq oçiladi")),
+                    tr(tr("Oğir yuklovçi dvigatel birinçi ekran çizilgaç işga tuşadi, şuning uçun oçiliş yengilroq")),
                 ),
                 ChangeItem(
                     Icons.Rounded.SystemUpdate,
-                    "Ilova içida yangilaş",
-                    "Yangi versiya çiqsa, «Ilova haqida» da karta paydo böladi: bitta bosişda yuklab, imzosini tekşirib, örnatişni boşlaydi. Şuningdek: köp söraladigan savollar va vizual «Tez boşlaş»",
+                    tr(tr("Ilova içida yangilaş")),
+                    tr(tr("Yangi versiya çiqsa, «Ilova haqida» da karta paydo böladi: bitta bosişda yuklab, imzosini tekşirib, örnatişni boşlaydi. Şuningdek: köp söraladigan savollar va vizual «Tez boşlaş»")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Yangilangan «Ilova haqida»",
-                    "Çiroyli tepa karta (bosilsa versiya va qurilma maʼlumoti), yuklangan fayllar statistikasi, Telegram kanal, muallif va oçiq manba litsenziyalari. Yordam va aloqa «Muammolarni tekşiriş» ga, maxfiylik izohi «Maxfiylik» ga köçdi",
+                    tr(tr("Yangilangan «Ilova haqida»")),
+                    tr(tr("Çiroyli tepa karta (bosilsa versiya va qurilma maʼlumoti), yuklangan fayllar statistikasi, Telegram kanal, muallif va oçiq manba litsenziyalari. Yordam va aloqa «Muammolarni tekşiriş» ga, maxfiylik izohi «Maxfiylik» ga köçdi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Shield,
-                    "Yuklaşlarni qulflaş",
-                    "Maxfiylik bölimida yoqing: Video va Musiqa yuklaşlari sahifasi barmoq izi yoki ekran qulfi bilan oçiladi",
+                    tr(tr("Yuklaşlarni qulflaş")),
+                    tr(tr("Maxfiylik bölimida yoqing: Video va Musiqa yuklaşlari sahifasi barmoq izi yoki ekran qulfi bilan oçiladi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Yuklaşni pauza qiliş",
-                    "Yuklanayotgan faylni «Pauza» bilan töxtating va keyin «Davom ettiriş» bosing: yarim fayl saqlanadi, noldan boşlanmaydi",
+                    tr(tr("Yuklaşni pauza qiliş")),
+                    tr(tr("Yuklanayotgan faylni «Pauza» bilan töxtating va keyin «Davom ettiriş» bosing: yarim fayl saqlanadi, noldan boşlanmaydi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Ilğor sozlamalar va yordam",
-                    "Yuklovçida qöşimça yt-dlp argumentlari va jonli log. «Muammolarni tekşiriş» ruxsatlar, internet, joy va dvigatelni tekşiradi. Xato jurnalini Telegramda yuboriş mumkin. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi",
+                    tr(tr("Ilğor sozlamalar va yordam")),
+                    tr(tr("Yuklovçida qöşimça yt-dlp argumentlari va jonli log. «Muammolarni tekşiriş» ruxsatlar, internet, joy va dvigatelni tekşiradi. Xato jurnalini Telegramda yuboriş mumkin. Standartdan farq qilgan sozlamalar nuqta bilan belgilanadi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Sozlamalarda yangiliklar",
-                    "Qidiruvdan kerakli bölimga ötiladi va u ajratib körsatiladi. Har sahifada «Standartga qaytariş» tugmasi, aniq kesiş, xato xabarlari, band joy va Pleer sahifasi bor",
+                    tr(tr("Sozlamalarda yangiliklar")),
+                    tr(tr("Qidiruvdan kerakli bölimga ötiladi va u ajratib körsatiladi. Har sahifada «Standartga qaytariş» tugmasi, aniq kesiş, xato xabarlari, band joy va Pleer sahifasi bor")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Musiqa pleeri",
-                    "Alohida pleer: muqova, navbat, aralaştiriş, takrorlaş, tezlik va uyqu taymeri. Ilovadan çiqsangiz ham, ekran öçsa ham çalinadi; pastdagi mini-pleer va bildirişnomadan boşqariladi",
+                    tr(tr("Musiqa pleeri")),
+                    tr(tr("Alohida pleer: muqova, navbat, aralaştiriş, takrorlaş, tezlik va uyqu taymeri. Ilovadan çiqsangiz ham, ekran öçsa ham çalinadi; pastdagi mini-pleer va bildirişnomadan boşqariladi")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Videoning bir qismini yuklaş",
-                    "Havolani tekşirgaç, boşlaniş va tugaş vaqtini yozing: faqat kerakli lavha tez yuklanadi (kesiş joyi bir neça soniyaga farq qilişi mumkin)",
+                    tr(tr("Videoning bir qismini yuklaş")),
+                    tr(tr("Havolani tekşirgaç, boşlaniş va tugaş vaqtini yozing: faqat kerakli lavha tez yuklanadi (kesiş joyi bir neça soniyaga farq qilişi mumkin)")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Yuklaşlarda qidiruv va tanlaş",
-                    "Nom yoki muallif böyiça qidiring, tartiblang. Faylni uzoq bosib bir neçtasini tanlang va birdan ulaşing yoki öçiring",
+                    tr(tr("Yuklaşlarda qidiruv va tanlaş")),
+                    tr(tr("Nom yoki muallif böyiça qidiring, tartiblang. Faylni uzoq bosib bir neçtasini tanlang va birdan ulaşing yoki öçiring")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Sozlamalar tartibli va qidiruvli",
-                    "Yuklaş bölimi mavzular böyiça bölindi, tepada qidiruv paydo böldi. Musiqa uçun alohida sahifa: MP3 sifati, muqova rasmi va alohida papka.",
+                    tr(tr("Sozlamalar tartibli va qidiruvli")),
+                    tr(tr("Yuklaş bölimi mavzular böyiça bölindi, tepada qidiruv paydo böldi. Musiqa uçun alohida sahifa: MP3 sifati, muqova rasmi va alohida papka.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.MusicNote,
-                    "MP3: faqat ovoz",
-                    "Ulaşiş menyusidagi «Tezkor musiqa yuklaş» orqali faqat ovozni MP3 qilib yuklang. Musiqalar alohida sahifada körinadi.",
+                    tr(tr("MP3: faqat ovoz")),
+                    tr(tr("Ulaşiş menyusidagi «Tezkor musiqa yuklaş» orqali faqat ovozni MP3 qilib yuklang. Musiqalar alohida sahifada körinadi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.MusicNote,
-                    "Video va musiqa alohida",
-                    "Pastdagi panelda musiqa va video yuklaşlari uçun alohida tugma bor. Sozlamalar yuqoriga, yangiliklar yoniga köçdi.",
+                    tr(tr("Video va musiqa alohida")),
+                    tr(tr("Pastdagi panelda musiqa va video yuklaşlari uçun alohida tugma bor. Sozlamalar yuqoriga, yangiliklar yoniga köçdi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Link,
-                    "Yangi ulaşiş variantlari",
-                    "Ulaşiş menyusida «Tezkor video yuklaş», «Tezkor musiqa yuklaş» va «Ilovani oçiş» çiqadi.",
+                    tr(tr("Yangi ulaşiş variantlari")),
+                    tr(tr("Ulaşiş menyusida «Tezkor video yuklaş», «Tezkor musiqa yuklaş» va «Ilovani oçiş» çiqadi.")),
                 ),
             ),
         ),
         ChangeEntry(
             id = "v1.1.0",
-            title = "Versiya 1.1.0: yangi imkoniyatlar",
-            date = "28-noyabr 2026",
+            title = tr(tr("Versiya 1.1.0: yangi imkoniyatlar")),
+            date = tr(tr("28-noyabr 2026")),
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.PlayCircle,
-                    "Ilova içida pleer",
-                    "Yuklangan videoni galereyaga ötmay, Yuklaşlar sahifasidagi «Köriş» tugmasi bilan köring.",
+                    tr(tr("Ilova içida pleer")),
+                    tr(tr("Yuklangan videoni galereyaga ötmay, Yuklaşlar sahifasidagi «Köriş» tugmasi bilan köring.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.PlayCircle,
-                    "Boyitilgan pleer",
-                    "Ikki marta bosib 10 soniya oldinga yoki orqaga suring, tezlikni 0,5× dan 2× gaça tanlang. Ekran ustida ijro (PiP) va gorizontal töliq ekran ham bor.",
+                    tr(tr("Boyitilgan pleer")),
+                    tr(tr("Ikki marta bosib 10 soniya oldinga yoki orqaga suring, tezlikni 0,5× dan 2× gaça tanlang. Ekran ustida ijro (PiP) va gorizontal töliq ekran ham bor.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.PlaylistAddCheck,
-                    "Playlistdan tanlab yuklaş",
-                    "Playlistdagi kerakli videolarni belgilab, faqat şularni yuklang.",
+                    tr(tr("Playlistdan tanlab yuklaş")),
+                    tr(tr("Playlistdagi kerakli videolarni belgilab, faqat şularni yuklang.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Link,
-                    "Playlist: faqat yangilari",
-                    "Playlistni qayta qöysangiz, avval yuklangan videolar ötkazib yuboriladi. Sozlamalar → Yuklaş bölimida boşqariladi.",
+                    tr(tr("Playlist: faqat yangilari")),
+                    tr(tr("Playlistni qayta qöysangiz, avval yuklangan videolar ötkazib yuboriladi. Sozlamalar → Yuklaş bölimida boşqariladi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.ContentPaste,
-                    "Köp havolani birdan joylaş",
-                    "Bir neçta havola qöyilsa, röyxat çiqadi. Rejimni Sozlamalar → Yuklaş bölimidan tanlang.",
+                    tr(tr("Köp havolani birdan joylaş")),
+                    tr(tr("Bir neçta havola qöyilsa, röyxat çiqadi. Rejimni Sozlamalar → Yuklaş bölimidan tanlang.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.SwapVert,
-                    "Navbatni boşqariş",
-                    "Kutayotgan yuklaşlarni sudrab tartiblang yoki «Birinçi» tugmasi bilan oldinga olib çiqing.",
+                    tr(tr("Navbatni boşqariş")),
+                    tr(tr("Kutayotgan yuklaşlarni sudrab tartiblang yoki «Birinçi» tugmasi bilan oldinga olib çiqing.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.ErrorOutline,
-                    "Xatolar tuşunarli",
-                    "Xato sababi oddiy tilda yoziladi, yonida esa kerakli joyga olib boradigan tugma çiqadi.",
+                    tr(tr("Xatolar tuşunarli")),
+                    tr(tr("Xato sababi oddiy tilda yoziladi, yonida esa kerakli joyga olib boradigan tugma çiqadi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Link,
-                    "Toza havolalar",
-                    "Havoladagi kuzatuv qismlari olib taşlanadi, bir xil video qayta yuklanmaydi.",
+                    tr(tr("Toza havolalar")),
+                    tr(tr("Havoladagi kuzatuv qismlari olib taşlanadi, bir xil video qayta yuklanmaydi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.SystemUpdate,
-                    "Yangi versiya haqida xabar",
-                    "Yangi reliz çiqsa, boş sahifada bildiriladi.",
+                    tr(tr("Yangi versiya haqida xabar")),
+                    tr(tr("Yangi reliz çiqsa, boş sahifada bildiriladi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Notifications,
-                    "Yangiliklar oynasi",
-                    "Sarlavhadagi qönğiroqça va Ilova haqida bölimida özgarişlar röyxati.",
+                    tr(tr("Yangiliklar oynasi")),
+                    tr(tr("Sarlavhadagi qönğiroqça va Ilova haqida bölimida özgarişlar röyxati.")),
                 ),
             ),
         ),
         ChangeEntry(
             id = "v1.1.0-improve",
-            title = "Versiya 1.1.0: qulaylik va köriniş",
+            title = tr(tr("Versiya 1.1.0: qulaylik va köriniş")),
             date = null,
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Palette,
-                    "Aksent rang va AMOLED",
-                    "Taşqi körinişda ilova rangini tanlang va qoronği rejimda sof qora fonni yoqing.",
+                    tr(tr("Aksent rang va AMOLED")),
+                    tr(tr("Taşqi körinişda ilova rangini tanlang va qoronği rejimda sof qora fonni yoqing.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Vibration,
-                    "Tugaş tebranişi",
-                    "Hamma yuklaşlar tugaganda telefon tebranadi. Sozlamalar → Yuklaş bölimida sozlanadi.",
+                    tr(tr("Tugaş tebranişi")),
+                    tr(tr("Hamma yuklaşlar tugaganda telefon tebranadi. Sozlamalar → Yuklaş bölimida sozlanadi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Speed,
-                    "Yuklaş tezligi",
-                    "Parça oqimlarini 4, 8 yoki 16 qilib tanlang. Bir vaqtda 1–3 ta yuklaş va tezlik çegarasi ham bor.",
+                    tr(tr("Yuklaş tezligi")),
+                    tr(tr("Parça oqimlarini 4, 8 yoki 16 qilib tanlang. Bir vaqtda 1–3 ta yuklaş va tezlik çegarasi ham bor.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Tune,
-                    "Fayl nomi şabloni",
-                    "Saqlanadigan fayl nomini özingizga moslang. Yuklangan faylni ulaşiş va öçiriş ham mumkin.",
+                    tr(tr("Fayl nomi şabloni")),
+                    tr(tr("Saqlanadigan fayl nomini özingizga moslang. Yuklangan faylni ulaşiş va öçiriş ham mumkin.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.TabletAndroid,
-                    "Katta ekran va gorizontal köriniş",
-                    "Planşet, katlanuvçi telefon va yotiq holatda kontent markazga yiğiladi.",
+                    tr(tr("Katta ekran va gorizontal köriniş")),
+                    tr(tr("Planşet, katlanuvçi telefon va yotiq holatda kontent markazga yiğiladi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Palette,
-                    "Yangilangan Sozlamalar",
-                    "Tartibli bölimlar, ikonkali qatorlar, mavzu körinişi va yuklovçi holat kartasi.",
+                    tr(tr("Yangilangan Sozlamalar")),
+                    tr(tr("Tartibli bölimlar, ikonkali qatorlar, mavzu körinişi va yuklovçi holat kartasi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.ContentPaste,
-                    "Qulayroq boş sahifa",
-                    "Yuklaş tugmasi pastda, bitta joylaş tugmasi, yuklaniş paytida skelet va toza sarlavha.",
+                    tr(tr("Qulayroq boş sahifa")),
+                    tr(tr("Yuklaş tugmasi pastda, bitta joylaş tugmasi, yuklaniş paytida skelet va toza sarlavha.")),
                 ),
             ),
         ),
         ChangeEntry(
             id = "v1.1.0-tech",
-            title = "Versiya 1.1.0: tezlik va işonçlilik",
+            title = tr(tr("Versiya 1.1.0: tezlik va işonçlilik")),
             date = null,
             items = listOf(
                 ChangeItem(
                     Icons.Rounded.Bolt,
-                    "Tezroq va yengilroq",
-                    "Ilova silliqroq işlaydi, örnatiş fayli ança kiçraydi.",
+                    tr(tr("Tezroq va yengilroq")),
+                    tr(tr("Ilova silliqroq işlaydi, örnatiş fayli ança kiçraydi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Shield,
-                    "Play Protect bilan muammo yöq",
-                    "Maxsus imkoniyatlar xizmati olib taşlandi: faqat plitka va doimiy tugma qoldi.",
+                    tr(tr("Play Protect bilan muammo yöq")),
+                    tr(tr("Maxsus imkoniyatlar xizmati olib taşlandi: faqat plitka va doimiy tugma qoldi.")),
                 ),
                 ChangeItem(
                     Icons.Rounded.Bolt,
-                    "Barqaror işlaş",
-                    "Tarix xavfsiz yoziladi, röyxatlar kamroq qayta çiziladi, suriş foni faqat suriş paytida körinadi.",
+                    tr(tr("Barqaror işlaş")),
+                    tr(tr("Tarix xavfsiz yoziladi, röyxatlar kamroq qayta çiziladi, suriş foni faqat suriş paytida körinadi.")),
                 ),
             ),
         ),
@@ -385,7 +386,7 @@ fun NewsButton(hasNews: Boolean, onClick: () -> Unit, modifier: Modifier = Modif
         ) {
             Icon(
                 Icons.Rounded.Notifications,
-                contentDescription = "Xabarlar",
+                contentDescription = tr(tr("Xabarlar")),
                 tint = scheme.primary,
                 modifier = Modifier.size(22.dp),
             )
@@ -426,9 +427,9 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
                     Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Yangiliklar", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text(tr(tr("Yangiliklar")), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     androidx.compose.material3.IconButton(onClick = onDismiss) {
-                        Icon(Icons.Rounded.Close, contentDescription = "Yopiş", tint = scheme.onSurfaceVariant)
+                        Icon(Icons.Rounded.Close, contentDescription = tr(tr("Yopiş")), tint = scheme.onSurfaceVariant)
                     }
                 }
                 LazyColumn(
@@ -470,7 +471,7 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier 
                     if (isLatest) {
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            "Yangi",
+                            tr(tr("Yangi")),
                             style = MaterialTheme.typography.labelSmall,
                             color = scheme.onPrimaryContainer,
                             modifier = Modifier
@@ -488,7 +489,7 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier 
             }
             Icon(
                 if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                contentDescription = if (open) "Yopiş" else "Oçiş",
+                contentDescription = if (open) tr(tr("Yopiş")) else tr(tr("Oçiş")),
                 tint = scheme.onSurfaceVariant,
             )
         }

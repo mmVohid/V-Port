@@ -1,5 +1,6 @@
 package uz.vohid.vport.update
 
+import uz.vohid.vport.tr
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -44,7 +45,7 @@ object ApkInstaller {
         job = scope.launch {
             _state.value = runCatching { download(app) }.fold(
                 onSuccess = { State.Ready(it) },
-                onFailure = { State.Failed(it.message ?: "Yuklab bölmadi") },
+                onFailure = { State.Failed(it.message ?: tr(tr("Yuklab bölmadi"))) },
             )
         }
     }
@@ -87,12 +88,12 @@ object ApkInstaller {
             }
             if (part.length() < MIN_BYTES || (total > 0 && part.length() != total)) {
                 part.delete()
-                throw IllegalStateException("Fayl töliq yuklanmadi")
+                throw IllegalStateException(tr(tr("Fayl töliq yuklanmadi")))
             }
         } finally {
             conn.disconnect()
         }
-        if (!part.renameTo(target)) throw IllegalStateException("Faylni saqlab bölmadi")
+        if (!part.renameTo(target)) throw IllegalStateException(tr(tr("Faylni saqlab bölmadi")))
         verify(app, target)
         return target
     }
@@ -103,17 +104,17 @@ object ApkInstaller {
     private fun verify(app: Context, file: File) {
         val pm = app.packageManager
         val archive = pm.getPackageArchiveInfo(file.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)
-            ?: throw IllegalStateException("APK fayli buzuq")
+            ?: throw IllegalStateException(tr(tr("APK fayli buzuq")))
         if (archive.packageName != app.packageName) {
             file.delete()
-            throw IllegalStateException("Bu boşqa ilovaning fayli")
+            throw IllegalStateException(tr(tr("Bu boşqa ilovaning fayli")))
         }
         val newSigs = archive.signingInfo?.apkContentsSigners?.map { sha(it.toByteArray()) }.orEmpty()
         val ownSigs = pm.getPackageInfo(app.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
             .signingInfo?.apkContentsSigners?.map { sha(it.toByteArray()) }.orEmpty()
         if (newSigs.isEmpty() || newSigs.intersect(ownSigs.toSet()).isEmpty()) {
             file.delete()
-            throw IllegalStateException("Imzo mos kelmadi: şu qurilmadagi versiya boşqa kalit bilan imzolangan. Yuklab oliş sahifasidan örnating")
+            throw IllegalStateException(tr(tr("Imzo mos kelmadi: şu qurilmadagi versiya boşqa kalit bilan imzolangan. Yuklab oliş sahifasidan örnating")))
         }
     }
 

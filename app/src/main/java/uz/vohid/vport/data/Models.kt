@@ -1,39 +1,40 @@
 package uz.vohid.vport.data
 
+import uz.vohid.vport.tr
 import androidx.compose.runtime.Immutable
 
 /** Ilovaning dizayn uslubi: oddiy (Klassik) yoki shaffof gradientli (Liquid Glass). */
 enum class DesignStyle(val label: String) {
-    CLASSIC("Klassik"),
-    GLASS("Liquid Glass"),
+    CLASSIC(tr(tr("Klassik"))),
+    GLASS(tr(tr("Liquid Glass"))),
 }
 
 enum class ThemeMode(val label: String) {
-    SYSTEM("Tizim"),
-    LIGHT("Yoruğ"),
-    DARK("Qoronği"),
+    SYSTEM(tr(tr("Tizim"))),
+    LIGHT(tr(tr("Yoruğ"))),
+    DARK(tr(tr("Qoronği"))),
 }
 
 /** Ilovaning aksent rangi. [argb] null bo'lsa, oddiy (oq/qora) ko'rinish. */
 enum class AccentColor(val label: String, val argb: Long?) {
-    MONO("Oddiy", null),
-    BLUE("Kök", 0xFF3B82F6),
-    GREEN("Yaşil", 0xFF22A06B),
-    PURPLE("Binafşa", 0xFF8B5CF6),
-    ROSE("Puşti", 0xFFEC4899),
-    ORANGE("Töq sariq", 0xFFF59E0B),
+    MONO(tr(tr("Oddiy")), null),
+    BLUE(tr(tr("Kök")), 0xFF3B82F6),
+    GREEN(tr(tr("Yaşil")), 0xFF22A06B),
+    PURPLE(tr(tr("Binafşa")), 0xFF8B5CF6),
+    ROSE(tr(tr("Puşti")), 0xFFEC4899),
+    ORANGE(tr(tr("Töq sariq")), 0xFFF59E0B),
 }
 
 /** Hamma yuklashlar tugaganda tebranish: [pattern] — kutish/tebranish davomiyligi (ms). */
 enum class DoneVibration(val label: String, val pattern: LongArray?) {
-    OFF("Öçiq", null),
-    SHORT("Qisqa", longArrayOf(0, 120)),
-    DOUBLE("2 marta", longArrayOf(0, 100, 120, 100)),
-    LONG("Uzun", longArrayOf(0, 450)),
+    OFF(tr(tr("Öçiq")), null),
+    SHORT(tr(tr("Qisqa")), longArrayOf(0, 120)),
+    DOUBLE(tr(tr("2 marta")), longArrayOf(0, 100, 120, 100)),
+    LONG(tr(tr("Uzun")), longArrayOf(0, 450)),
 }
 
 enum class Quality(val label: String, val height: Int?) {
-    BEST("Eng yaxşi", null),
+    BEST(tr(tr("Eng yaxşi")), null),
     P1080("1080p", 1080),
     P720("720p", 720),
     P480("480p", 480),
@@ -42,10 +43,10 @@ enum class Quality(val label: String, val height: Int?) {
 
 /** MP3 sifati (yt-dlp --audio-quality): eng yaxshi VBR yoki aniq bitrate. */
 enum class MusicQuality(val label: String, val arg: String) {
-    BEST("Eng yaxşi", "0"),
-    K320("320 kbps", "320K"),
-    K192("192 kbps", "192K"),
-    K128("128 kbps", "128K"),
+    BEST(tr(tr("Eng yaxşi")), "0"),
+    K320(tr(tr("320 kbps")), "320K"),
+    K192(tr(tr("192 kbps")), "192K"),
+    K128(tr(tr("128 kbps")), "128K"),
 }
 
 /** Yuklanadigan fayl turi: video (MP4) yoki faqat ovoz (MP3). */
@@ -53,52 +54,52 @@ enum class MediaFormat(val label: String) {
     MP4("MP4"),
     MP3("MP3"),
     /** Rasm va karusel postlari (galereyaga saqlanadi). */
-    PHOTO("Rasm"),
+    PHOTO(tr(tr("Rasm"))),
 }
 
 enum class NetworkMode(val label: String, val hint: String) {
-    ANY("Wi‑Fi va mobil internet", "Qaysi biri ulangan bölsa, öşa orqali yuklanadi"),
-    WIFI("Faqat Wi‑Fi", "Mobil internet sarflanmaydi. Wi‑Fiʼga ulansangiz yuklaş davom etadi"),
-    MOBILE("Faqat mobil internet", "Wi‑Fiʼda yuklanmaydi. Mobil internet yoqilganda davom etadi"),
+    ANY(tr(tr("Wi‑Fi va mobil internet")), tr(tr("Qaysi biri ulangan bölsa, öşa orqali yuklanadi"))),
+    WIFI(tr(tr("Faqat Wi‑Fi")), tr(tr("Mobil internet sarflanmaydi. Wi‑Fiʼga ulansangiz yuklaş davom etadi"))),
+    MOBILE(tr(tr("Faqat mobil internet")), tr(tr("Wi‑Fiʼda yuklanmaydi. Mobil internet yoqilganda davom etadi"))),
 }
 
 enum class Retention(val label: String, val millis: Long?) {
-    FOREVER("Çeksiz", null),
-    DAYS_30("30 kun", 30L * 24 * 3600 * 1000),
-    DAYS_7("7 kun", 7L * 24 * 3600 * 1000),
-    HOURS_24("24 soat", 24L * 3600 * 1000),
+    FOREVER(tr(tr("Çeksiz")), null),
+    DAYS_30(tr(tr("30 kun")), 30L * 24 * 3600 * 1000),
+    DAYS_7(tr(tr("7 kun")), 7L * 24 * 3600 * 1000),
+    HOURS_24(tr(tr("24 soat")), 24L * 3600 * 1000),
 }
 
 /** Har bir yuklash uchun tezlik chegarasi (yt-dlp --limit-rate). */
 enum class SpeedLimit(val label: String, val arg: String?) {
-    NONE("Çeksiz", null),
-    MB5("5 MB/s", "5M"),
-    MB2("2 MB/s", "2M"),
-    MB1("1 MB/s", "1M"),
-    KB500("500 KB/s", "500K"),
+    NONE(tr(tr("Çeksiz")), null),
+    MB5(tr(tr("5 MB/s")), "5M"),
+    MB2(tr(tr("2 MB/s")), "2M"),
+    MB1(tr(tr("1 MB/s")), "1M"),
+    KB500(tr(tr("500 KB/s")), "500K"),
 }
 
 /** Fayl nomi shabloni (yt-dlp chiqish shabloni, kengaytmasiz). */
 enum class FileNameTemplate(val label: String, val example: String, val pattern: String) {
-    TITLE_ID("Sarlavha [id]", "Video nomi [dQw4w9WgXcQ].mp4", "%(title).80s [%(id)s]"),
-    TITLE("Faqat sarlavha", "Video nomi.mp4", "%(title).80s"),
-    UPLOADER_TITLE("Muallif – Sarlavha", "Kanal nomi - Video nomi.mp4", "%(uploader|Nomaʼlum).40s - %(title).80s"),
-    DATE_TITLE("Sana – Sarlavha", "2026-11-27 - Video nomi.mp4", "%(upload_date>%Y-%m-%d|Sanasiz)s - %(title).80s"),
-    CUSTOM("Öz şablonim", "Quyida özingiz yozasiz", "%(title).80s [%(id)s]"),
+    TITLE_ID(tr(tr("Sarlavha [id]")), tr(tr("Video nomi [dQw4w9WgXcQ].mp4")), "%(title).80s [%(id)s]"),
+    TITLE(tr(tr("Faqat sarlavha")), tr(tr("Video nomi.mp4")), "%(title).80s"),
+    UPLOADER_TITLE(tr(tr("Muallif – Sarlavha")), tr(tr("Kanal nomi - Video nomi.mp4")), "%(uploader|Nomaʼlum).40s - %(title).80s"),
+    DATE_TITLE(tr(tr("Sana – Sarlavha")), tr(tr("2026-11-27 - Video nomi.mp4")), "%(upload_date>%Y-%m-%d|Sanasiz)s - %(title).80s"),
+    CUSTOM(tr(tr("Öz şablonim")), tr(tr("Quyida özingiz yozasiz")), "%(title).80s [%(id)s]"),
 }
 
 /** yt-dlp yangilanish kanali. */
 enum class EngineChannel(val label: String, val hint: String) {
-    STABLE("Barqaror", "Sinalgan reliz. Köpçilik uçun eng maʼqul"),
-    NIGHTLY("Nightly", "Har kuni çiqadi, sayt tuzatişlari tezroq keladi, baʼzan beqaror"),
-    MASTER("Master", "Eng yangi tuzatişlar, har özgarişdan keyin yiğiladi. Eng xavfli"),
+    STABLE(tr(tr("Barqaror")), tr(tr("Sinalgan reliz. Köpçilik uçun eng maʼqul"))),
+    NIGHTLY("Nightly", tr(tr("Har kuni çiqadi, sayt tuzatişlari tezroq keladi, baʼzan beqaror"))),
+    MASTER("Master", tr(tr("Eng yangi tuzatişlar, har özgarişdan keyin yiğiladi. Eng xavfli"))),
 }
 
 /** Ko'p havola joylanganda nima qilinishi. */
 enum class BulkMode(val label: String, val hint: String) {
-    INSTANT("Darrov", "Topilgan hamma havola darrov navbatga qöşiladi"),
-    CONFIRM("Tasdiq bilan", "Röyxat çiqadi, tasdiqlasangiz hammasi yuklanadi"),
-    MANUAL("Qölda", "Röyxatdan kerakli havolalarni özingiz tanlaysiz"),
+    INSTANT(tr(tr("Darrov")), tr(tr("Topilgan hamma havola darrov navbatga qöşiladi"))),
+    CONFIRM(tr(tr("Tasdiq bilan")), tr(tr("Röyxat çiqadi, tasdiqlasangiz hammasi yuklanadi"))),
+    MANUAL(tr(tr("Qölda")), tr(tr("Röyxatdan kerakli havolalarni özingiz tanlaysiz"))),
 }
 
 /** Playlistdagi bitta video (tanlash oynasi uchun). [index] 1 dan boshlanadi. */
