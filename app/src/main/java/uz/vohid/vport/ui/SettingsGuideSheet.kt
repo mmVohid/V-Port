@@ -116,7 +116,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
         val glassOn = isGlass()
         val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
         Surface(
-            modifier = if (glassOn) Modifier.fillMaxSize().glassBackground(dark) else Modifier.fillMaxSize(),
+            modifier = if (glassOn) Modifier.fillMaxSize().bgStyleBackground(LocalBgStyle.current, dark) else Modifier.fillMaxSize(),
             color = if (glassOn) Color.Transparent else MaterialTheme.colorScheme.surface,
         ) {
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {

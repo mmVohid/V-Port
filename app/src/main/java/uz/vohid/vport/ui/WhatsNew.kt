@@ -80,6 +80,23 @@ data class ChangeEntry(val id: String, val title: String, val date: String?, val
 object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
+            id = "v1.5.1",
+            title = tr("Versiya 1.5.1"),
+            date = tr("13-dekabr 2026"),
+            items = listOf(
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    tr("31 ta fon uslubi"),
+                    tr("Taşqi köriniş › Fon uslubida Kun va Tun rejimli fonlar, rang fonga moslanadi. Defolt: Qora va oq"),
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    tr("Birinçi oçilişda dizayn tanlovi"),
+                    tr("Klassik yoki Liquid Glass; Liquid Glass yaxşilandi, pastdagi tizim tugmalari yaşirin"),
+                ),
+            ),
+        ),
+        ChangeEntry(
             id = "v1.5.0",
             title = tr("Versiya 1.5.0"),
             date = tr("13-dekabr 2026"),
@@ -444,7 +461,7 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
         EdgeToEdgeDialogWindow()
         val dark = scheme.surface.luminance() < 0.5f
         androidx.compose.material3.Surface(
-            modifier = if (isGlass()) Modifier.fillMaxSize().glassBackground(dark) else Modifier.fillMaxSize(),
+            modifier = if (isGlass()) Modifier.fillMaxSize().bgStyleBackground(LocalBgStyle.current, dark) else Modifier.fillMaxSize(),
             color = if (isGlass()) Color.Transparent else scheme.surface,
         ) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {

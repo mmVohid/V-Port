@@ -2,6 +2,20 @@
 
 Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynasida körinadi.
 
+## Versiya 1.5.1 (13-dekabr 2026)
+
+### Fon uslublari
+
+- **31 ta fon uslubi.** «Taşqi köriniş → Fon uslubi»da Aysberg, Synthwave, Çizma, Lava, Saturn va boşqa fonlar. Har biri Kun va Tun rejimida alohida körinadi, tugma va belgilar rangi fonga moslanadi. Naqşli fonlarda matn o'qilişi uçun kartalar ostiga yengil fon qöşiladi
+- **Yangi defolt: «Qora va oq».** «Standartga qaytariş» endi dvigateldagi avto-yangilaşni ham qaytaradi
+
+### Birinçi oçiliş va dizayn
+
+- **Dizayn uslubi birinçi oçilişda tanlanadi.** Klassik yoki Liquid Glass; keyin Taşqi körinişdan özgartiriş mumkin
+- **Liquid Glass yaxşilandi.** Şaffof sirt, töq ko'k nur, Sozlamalar qidiruvi va yo'riqnoma oynasi şisha uslubida, ikonka plitkalari rangli
+- **Pastdagi tizim tugmalari yaşirin.** Pastdan yuqoriga surilsa vaqtincha çiqadi
+- **«Yangiliklar» oynasi.** Biri oçilsa, oldingisi yopiladi; pastgaça to'liq surilsa bölad
+
 ## Versiya 1.5.0 (13-dekabr 2026)
 
 ### Köp tillilik
