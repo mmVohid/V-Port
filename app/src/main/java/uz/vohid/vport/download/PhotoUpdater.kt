@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -87,7 +88,7 @@ object PhotoUpdater {
                     wheel = f.getString("url")
                 }
             }
-            Latest(version, wheel ?: error("Paket topilmadi"))
+            Latest(version, wheel ?: error(tr("Paket topilmadi")))
         } finally {
             conn.disconnect()
         }
@@ -103,7 +104,7 @@ object PhotoUpdater {
                 val current = currentVersion()
                 val latest = latest()
                 if (current != null && compare(latest.version, current) <= 0) {
-                    return@withContext Triple("Eng sönggi versiya örnatilgan", true, false)
+                    return@withContext Triple(tr("Eng sönggi versiya örnatilgan"), true, false)
                 }
                 val base = overrideDir()
                 val fresh = File(base.parentFile, "photo-gdl.new")
@@ -124,7 +125,7 @@ object PhotoUpdater {
                                 val n = zip.copyTo(out)
                                 total += n
                             }
-                            if (total > MAX_SIZE) error("Fayl juda katta")
+                            if (total > MAX_SIZE) error(tr("Fayl juda katta"))
                         }
                     }
                 } finally {
@@ -144,14 +145,14 @@ object PhotoUpdater {
                     base.deleteRecursively()
                     if (old.exists()) old.renameTo(base)
                     PhotoEngine.resetInstall()
-                    return@withContext Triple("Yangi versiya işlamadi, avvalgisi qoldirildi ($why)", false, false)
+                    return@withContext Triple(tr("Yangi versiya işlamadi, avvalgisi qoldirildi ({0})", why), false, false)
                 }
                 old.deleteRecursively()
-                Triple("Yangilandi: gallery-dl ${latest.version}", true, true)
+                Triple(tr("Yangilandi: gallery-dl {0}", latest.version), true, true)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Throwable) {
-                Triple("Yangilab bölmadi: ${friendlyError(e)}", false, false)
+                Triple(tr("Yangilab bölmadi: {0}", (friendlyError(e))), false, false)
             }
         }
     }

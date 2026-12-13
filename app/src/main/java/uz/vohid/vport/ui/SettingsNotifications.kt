@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -189,11 +190,11 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             // "o'chirish" ilova ichida (natija xabarlarini to'xtatish) bajariladi, tizim sozlamalari ochilmaydi.
             SwitchRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Bildirişnoma ruxsati",
+                title = tr("Bildirişnoma ruxsati"),
                 subtitle = when {
-                    !enabled -> "Tizimda öçirilgan. Yoqiş uçun bosing"
-                    settings.notifyOnDone -> "Yuklaş tugaganda xabar çiqadi"
-                    else -> "Öçirilgan: natija xabari çiqmaydi"
+                    !enabled -> tr("Tizimda öçirilgan. Yoqiş uçun bosing")
+                    settings.notifyOnDone -> tr("Yuklaş tugaganda xabar çiqadi")
+                    else -> tr("Öçirilgan: natija xabari çiqmaydi")
                 },
                 checked = enabled && settings.notifyOnDone,
                 onChange = { want ->
@@ -210,8 +211,8 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.ErrorOutline,
-                title = "Xatolik haqida xabar",
-                subtitle = if (settings.notifyOnError) "Yuklab bölmasa, sababi bilan" else "Xato xabarlari çiqmaydi",
+                title = tr("Xatolik haqida xabar"),
+                subtitle = if (settings.notifyOnError) tr("Yuklab bölmasa, sababi bilan") else tr("Xato xabarlari çiqmaydi"),
                 checked = enabled && settings.notifyOnError,
                 onChange = { want ->
                     vm.setNotifyOnError(want)
@@ -221,34 +222,34 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.Bedtime,
-                title = "Jim soatlar",
+                title = tr("Jim soatlar"),
                 subtitle = if (settings.quietEnabled) {
                     "${uz.vohid.vport.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.vport.notify.QuietHours.format(settings.quietEnd)} oraliğida tovuşsiz"
                 } else {
-                    "Tunda xabarlar uyğotmasligi uçun"
+                    tr("Tunda xabarlar uyğotmasligi uçun")
                 },
                 checked = settings.quietEnabled,
                 onChange = vm::setQuietEnabled,
             )
             if (settings.quietEnabled) {
                 RowDivider()
-                QuietTimeRow("Boşlanişi", settings.quietStart, vm::setQuietStart)
+                QuietTimeRow(tr("Boşlanişi"), settings.quietStart, vm::setQuietStart)
                 RowDivider()
-                QuietTimeRow("Tugaşi", settings.quietEnd, vm::setQuietEnd)
+                QuietTimeRow(tr("Tugaşi"), settings.quietEnd, vm::setQuietEnd)
             }
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.ContentPaste,
-                title = "«Buferdan yuklaş» tugmasi",
-                subtitle = "Bildirişnoma panelida havolani bir bosişda yuklaydi",
+                title = tr("«Buferdan yuklaş» tugmasi"),
+                subtitle = tr("Bildirişnoma panelida havolani bir bosişda yuklaydi"),
                 checked = settings.clipShortcut,
                 onChange = vm::setClipShortcut,
             )
             RowDivider()
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Tugaş tebranişi", style = MaterialTheme.typography.bodyLarge)
+                Text(tr("Tugaş tebranişi"), style = MaterialTheme.typography.bodyLarge)
                 val modes = uz.vohid.vport.data.DoneVibration.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     modes.forEachIndexed { i, mode ->
                         SegmentedButton(
                             selected = settings.doneVibration == mode,
@@ -256,7 +257,8 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                                 vm.setDoneVibration(mode)
                                 uz.vohid.vport.download.VibrationPlayer.play(context, mode)
                             },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            shape = glassItemShape(i, modes.size),
+                            colors = glassSegmentedColors(),
                             icon = {},
                         ) { Text(mode.label, maxLines = 1) }
                     }
@@ -280,11 +282,11 @@ internal fun QuietTimeRow(title: String, minutes: Int, onPick: (Int) -> Unit) {
 }
 
 internal fun soundLabel(context: android.content.Context, value: String): String = when (value) {
-    "" -> "Tizim standarti"
-    "none" -> "Tovuşsiz"
+    "" -> tr("Tizim standarti")
+    "none" -> tr("Tovuşsiz")
     else -> runCatching {
         android.media.RingtoneManager.getRingtone(context, Uri.parse(value)).getTitle(context)
-    }.getOrNull() ?: "Tanlangan melodiya"
+    }.getOrNull() ?: tr("Tanlangan melodiya")
 }
 
 /** Tizim melodiya tanlash oynasini ochadi; natija kanalga yoziladi. */

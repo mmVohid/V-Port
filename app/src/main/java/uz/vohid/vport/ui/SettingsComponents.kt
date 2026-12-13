@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -275,15 +276,15 @@ internal fun SettingsPage(
     if (confirmReset && onReset != null) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text("Standartga qaytarilsinmi?") },
-            text = { Text("Şu sahifadagi sozlamalar boşlanğiç holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.") },
+            title = { Text(tr("Standartga qaytarilsinmi?")) },
+            text = { Text(tr("Şu sahifadagi sozlamalar boşlanğiç holatiga qaytadi. Papkalar, akkauntlar va yuklangan fayllarga tegilmaydi.")) },
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
                     confirmReset = false
                     onReset()
-                }) { Text("Qaytariş") }
+                }) { Text(tr("Qaytariş")) }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text("Bekor qiliş") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text(tr("Bekor qiliş")) } },
         )
     }
     val side = adaptiveSidePadding()
@@ -293,29 +294,39 @@ internal fun SettingsPage(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            androidx.compose.material3.TopAppBar(
-                title = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
-                    }
-                },
-                actions = {
+            val glassBar = isGlass()
+            val barTitle: @Composable () -> Unit = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+            val barNav: @Composable () -> Unit = {
+                IconButton(
+                    onClick = onBack,
+                    modifier = if (glassBar) Modifier.padding(start = 8.dp).glass(CircleShape) else Modifier,
+                ) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Orqaga"))
+                }
+            }
+            val barActions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
                     extraActions?.invoke(this)
                     if (onReset != null) {
                         IconButton(onClick = { confirmReset = true }) {
                             androidx.compose.material3.BadgedBox(badge = { if (changed) androidx.compose.material3.Badge() }) {
-                                Icon(Icons.Rounded.RestartAlt, contentDescription = "Standartga qaytariş")
+                                Icon(Icons.Rounded.RestartAlt, contentDescription = tr("Standartga qaytariş"))
                             }
                         }
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Color.Transparent,
-                ),
-                scrollBehavior = scroll,
+            }
+            val barColors = TopAppBarDefaults.topAppBarColors(
+                containerColor = Color.Transparent,
+                scrolledContainerColor = Color.Transparent,
             )
+            if (glassBar) {
+                androidx.compose.material3.CenterAlignedTopAppBar(
+                    title = barTitle, navigationIcon = barNav, actions = barActions, colors = barColors, scrollBehavior = scroll,
+                )
+            } else {
+                androidx.compose.material3.TopAppBar(
+                    title = barTitle, navigationIcon = barNav, actions = barActions, colors = barColors, scrollBehavior = scroll,
+                )
+            }
         },
     ) { pad ->
         Box(Modifier.fillMaxSize()) {
@@ -409,6 +420,26 @@ internal fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
 /** Qator boshidagi doira ichidagi ikonka: barcha sahifalarda bir xil o'lcham. */
 @Composable
 internal fun RowIcon(icon: ImageVector) {
+    if (isGlass()) {
+        // Liquid Glass: yumshoq rangli plitka ichida rangli ikonka
+        val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+        val c = tileColorFor(icon)
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(c.copy(alpha = if (dark) 0.26f else 0.16f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                icon,
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                tint = if (dark) androidx.compose.ui.graphics.lerp(c, Color.White, 0.3f) else c,
+            )
+        }
+        return
+    }
     Box(
         modifier = Modifier
             .size(40.dp)
@@ -570,7 +601,7 @@ internal fun CollapsibleSection(
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.Button, onClickLabel = if (expanded) "Yiğiş" else "Oçiş") { expanded = !expanded },
+                .clickable(role = Role.Button, onClickLabel = if (expanded) tr("Yiğiş") else tr("Oçiş")) { expanded = !expanded },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.weight(1f)) { SectionLabel(title) }

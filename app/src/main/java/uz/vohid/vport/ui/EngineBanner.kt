@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,10 +67,10 @@ fun EngineBanner(
             Column(Modifier.weight(1f)) {
                 Text(
                     when (state.phase) {
-                        BannerPhase.UPDATING -> "Yangilanmoqda…"
-                        BannerPhase.DONE -> "Yangilandi"
-                        BannerPhase.FAILED -> "Yangilab bölmadi"
-                        else -> "Yuklovçini yangilang"
+                        BannerPhase.UPDATING -> tr("Yangilanmoqda…")
+                        BannerPhase.DONE -> tr("Yangilandi")
+                        BannerPhase.FAILED -> tr("Yangilab bölmadi")
+                        else -> tr("Yuklovçini yangilang")
                     },
                     style = MaterialTheme.typography.titleSmall,
                     color = onContainer,
@@ -77,10 +78,10 @@ fun EngineBanner(
                 )
                 Text(
                     when (state.phase) {
-                        BannerPhase.UPDATING -> "Bir neça soniya kuting"
-                        BannerPhase.DONE -> "Endi yuklaş barqarorroq işlaydi"
-                        BannerPhase.FAILED -> state.message.ifBlank { "Internetni tekşirib qayta urinib köring" }
-                        else -> "Yuklaş barqaror va sifatli bölişi uçun"
+                        BannerPhase.UPDATING -> tr("Bir neça soniya kuting")
+                        BannerPhase.DONE -> tr("Endi yuklaş barqarorroq işlaydi")
+                        BannerPhase.FAILED -> state.message.ifBlank { tr("Internetni tekşirib qayta urinib köring") }
+                        else -> tr("Yuklaş barqaror va sifatli bölişi uçun")
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = onContainer.copy(alpha = 0.85f),
@@ -97,7 +98,7 @@ fun EngineBanner(
                     Text(if (state.phase == BannerPhase.FAILED) "Qayta" else "Yangilaş", maxLines = 1)
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Yopiş", tint = onContainer)
+                    Icon(Icons.Rounded.Close, contentDescription = tr("Yopiş"), tint = onContainer)
                 }
             }
         }

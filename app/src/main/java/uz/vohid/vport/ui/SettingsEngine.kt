@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -164,13 +165,13 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
     val photo by vm.photoEngine.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.loadPhotoVersion() }
 
-    SettingsPage(title = "Yuklovçi va yangilaniş", onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
-        Caption("Video yoki rasm yuklanmasa, avval şularni yangilang: saytlar tez-tez özgaradi")
+    SettingsPage(title = tr("Yuklovçi va yangilaniş"), onBack = onBack, onReset = { vm.resetPage("engine") }, changed = "engine" in settings.changedPages()) {
+        Caption(tr("Video yoki rasm yuklanmasa, avval şularni yangilang: saytlar tez-tez özgaradi"))
         SettingsCard {
             LoaderRow(
                 icon = Icons.Rounded.Memory,
-                title = "Video yuklovçisi",
-                subtitle = "yt-dlp · ${engine.version ?: "…"}",
+                title = tr("Video yuklovçisi"),
+                subtitle = tr("yt-dlp · {0}", (engine.version ?: "…")),
                 updating = engine.updating,
                 message = engine.message,
                 messageOk = engine.messageOk,
@@ -179,8 +180,8 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
             RowDivider()
             LoaderRow(
                 icon = Icons.Rounded.Image,
-                title = "Rasm yuklovçisi",
-                subtitle = "gallery-dl · ${photo.version ?: "…"}",
+                title = tr("Rasm yuklovçisi"),
+                subtitle = tr("gallery-dl · {0}", (photo.version ?: "…")),
                 updating = photo.updating,
                 message = photo.message,
                 messageOk = photo.messageOk,
@@ -189,8 +190,8 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
             RowDivider()
             SwitchRow(
                 icon = Icons.Rounded.Autorenew,
-                title = "Avtomatik yangilaş",
-                subtitle = "Kuniga bir marta, internet sarflaydi",
+                title = tr("Avtomatik yangilaş"),
+                subtitle = tr("Kuniga bir marta, internet sarflaydi"),
                 checked = settings.autoUpdateYtdlp,
                 onChange = vm::setAutoUpdate,
             )
@@ -200,14 +201,14 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Build,
-                title = "Muammolarni tekşiriş",
-                subtitle = "Ruxsatlar, internet, xotira, xato jurnali",
+                title = tr("Muammolarni tekşiriş"),
+                subtitle = tr("Ruxsatlar, internet, xotira, xato jurnali"),
                 onClick = onOpenDiagnostics,
             )
         }
 
-        CollapsibleSection("Qöşimça", summary = settings.ytdlpChannel.label, startExpanded = false) {
-        SectionLabel("Yangilaniş kanali")
+        CollapsibleSection(tr("Qöşimça"), summary = settings.ytdlpChannel.label, startExpanded = false) {
+        SectionLabel(tr("Yangilaniş kanali"))
         SettingsCard {
             uz.vohid.vport.data.EngineChannel.entries.forEachIndexed { i, c ->
                 if (i > 0) RowDivider()
@@ -225,21 +226,21 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
                     onClick = { confirmRollback = true },
                     enabled = !engine.updating,
                     modifier = Modifier.padding(horizontal = 8.dp),
-                ) { Text("Oldingi versiyaga qaytiş ($prev)") }
+                ) { Text(tr("Oldingi versiyaga qaytiş ({0})", prev)) }
                 if (confirmRollback) {
                     androidx.compose.material3.AlertDialog(
                         onDismissRequest = { confirmRollback = false },
-                        title = { Text("Oldingi versiyaga qaytiş") },
-                        text = { Text("Yuklovçi $prev versiyasiga qaytariladi. Yangi versiya yuklaşni buzgan bölsa şu yordam beradi. Avtomatik yangilaş keyingi kunga qadar ötkazib yuboriladi.") },
+                        title = { Text(tr("Oldingi versiyaga qaytiş")) },
+                        text = { Text(tr("Yuklovçi {0} versiyasiga qaytariladi. Yangi versiya yuklaşni buzgan bölsa şu yordam beradi. Avtomatik yangilaş keyingi kunga qadar ötkazib yuboriladi.", prev)) },
                         confirmButton = {
-                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text("Qaytariş") }
+                            TextButton(onClick = { confirmRollback = false; vm.rollbackEngine() }) { Text(tr("Qaytariş")) }
                         },
-                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text("Bekor qiliş") } },
+                        dismissButton = { TextButton(onClick = { confirmRollback = false }) { Text(tr("Bekor qiliş")) } },
                     )
                 }
             }
         }
-        SectionLabel("Qöşimça argumentlar")
+        SectionLabel(tr("Qöşimça argumentlar"))
         SettingsCard {
             var text by remember { mutableStateOf(settings.extraArgs) }
             LaunchedEffect(settings.extraArgs) { text = settings.extraArgs }
@@ -249,12 +250,12 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
                     value = text,
                     onValueChange = { text = it.take(500) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("yt-dlp argumentlari") },
+                    label = { Text(tr("yt-dlp argumentlari")) },
                     placeholder = { Text("--sleep-requests 1 --geo-bypass") },
                     isError = blockedArgs.isNotEmpty(),
                     supportingText = {
                         Text(
-                            if (blockedArgs.isNotEmpty()) "Ruxsat etilmagan: ${blockedArgs.joinToString(" ")}" else "Har yuklaşga oxirida qöşiladi",
+                            if (blockedArgs.isNotEmpty()) tr("Ruxsat etilmagan: {0}", (blockedArgs.joinToString(" "))) else tr("Har yuklaşga oxirida qöşiladi"),
                         )
                     },
                     minLines = 2,
@@ -264,17 +265,17 @@ fun EngineScreen(vm: SettingsViewModel, onOpenLog: () -> Unit, onOpenDiagnostics
                     onClick = { vm.setExtraArgs(text) },
                     enabled = text.trim() != settings.extraArgs && blockedArgs.isEmpty(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text("Saqlaş") }
+                ) { Text(tr("Saqlaş")) }
             }
         }
-        Caption("Notöğri yozilsa yuklaş buziladi, şunda ↺ bilan tozalang.")
+        Caption(tr("Notöğri yozilsa yuklaş buziladi, şunda ↺ bilan tozalang."))
 
-        SectionLabel("Jonli log")
+        SectionLabel(tr("Jonli log"))
         SettingsCard {
             ActionRow(
                 icon = Icons.Rounded.Code,
-                title = "yt-dlp çiqişini köriş",
-                subtitle = "Yuklaş paytida dvigatel yozgan qatorlar",
+                title = tr("yt-dlp çiqişini köriş"),
+                subtitle = tr("Yuklaş paytida dvigatel yozgan qatorlar"),
                 onClick = onOpenLog,
             )
         }
@@ -310,12 +311,12 @@ private fun LoaderRow(
                 androidx.compose.material3.CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
             } else {
                 FilledTonalButton(onClick = onUpdate, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Yangilaş")
+                    Text(tr("Yangilaş"))
                 }
             }
         }
         if (updating) {
-            Text("Yangilanmoqda…", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("Yangilanmoqda…"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else if (message != null) {
             Text(
                 message,

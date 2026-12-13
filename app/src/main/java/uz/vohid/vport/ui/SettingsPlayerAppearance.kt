@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -161,10 +162,29 @@ import uz.vohid.vport.download.formatBytes
 fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    SettingsPage(title = "Taşqi köriniş", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
+    SettingsPage(title = tr("Taşqi köriniş"), onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
+        LanguageCard()
+
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text("Rang mavzusi", style = MaterialTheme.typography.titleMedium)
+                Text(tr("Dizayn uslubi"), style = MaterialTheme.typography.titleMedium)
+                androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
+                    uz.vohid.vport.data.DesignStyle.entries.forEachIndexed { i, st ->
+                        SegmentedButton(
+                            selected = settings.designStyle == st,
+                            onClick = { vm.setDesignStyle(st) },
+                            shape = glassItemShape(i, uz.vohid.vport.data.DesignStyle.entries.size),
+                            colors = glassSegmentedColors(),
+                            icon = {},
+                        ) { Text(st.label, maxLines = 1) }
+                    }
+                }
+            }
+        }
+
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text(tr("Rang mavzusi"), style = MaterialTheme.typography.titleMedium)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ThemeMode.entries.forEach { mode ->
                         ThemePreview(
@@ -177,9 +197,9 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 }
                 Text(
                     text = when (settings.themeMode) {
-                        ThemeMode.SYSTEM -> "Telefon sozlamasiga qarab avtomatik özgaradi"
-                        ThemeMode.LIGHT -> "Doim yoruğ köriniş"
-                        ThemeMode.DARK -> "Doim qoronği köriniş"
+                        ThemeMode.SYSTEM -> tr("Telefon sozlamasiga qarab avtomatik özgaradi")
+                        ThemeMode.LIGHT -> tr("Doim yoruğ köriniş")
+                        ThemeMode.DARK -> tr("Doim qoronği köriniş")
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -187,7 +207,7 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             }
         }
 
-        SectionLabel("Aksent rangi")
+        SectionLabel(tr("Aksent rangi"))
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -206,14 +226,14 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 )
             }
         }
-        Caption("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi")
+        Caption(tr("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi"))
 
-        SectionLabel("Qoronği rejim")
+        SectionLabel(tr("Qoronği rejim"))
         SettingsCard {
             SwitchRow(
                 icon = Icons.Rounded.DarkMode,
-                title = "Toza qora (AMOLED)",
-                subtitle = "Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi",
+                title = tr("Toza qora (AMOLED)"),
+                subtitle = tr("Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi"),
                 checked = settings.amoled,
                 onChange = vm::setAmoled,
             )
@@ -304,3 +324,44 @@ internal fun MiniScreen(light: Boolean, modifier: Modifier = Modifier) {
 }
 
 // ======================= Yuklovchi =======================
+
+
+@Composable
+private fun LanguageCard() {
+    val context = LocalContext.current
+    val languages = remember { uz.vohid.vport.Lang.available(context) }
+    var selected by remember { mutableStateOf(uz.vohid.vport.Lang.saved(context)) }
+    val needsRestart = selected != uz.vohid.vport.Lang.code
+    SettingsCard {
+        Column {
+            Text(
+                tr("Ilova tili"),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp),
+            )
+            languages.forEachIndexed { i, lang ->
+                if (i > 0) RowDivider()
+                ChoiceRow(
+                    title = lang.nativeName,
+                    subtitle = lang.description,
+                    selected = selected == lang.code,
+                    onClick = {
+                        selected = lang.code
+                        uz.vohid.vport.Lang.save(context, lang.code)
+                    },
+                )
+            }
+            if (needsRestart) {
+                androidx.compose.material3.FilledTonalButton(
+                    onClick = {
+                        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
+                        intent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        if (intent != null) context.startActivity(intent)
+                        Runtime.getRuntime().exit(0)
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(16.dp).heightIn(min = 48.dp),
+                ) { Text(tr("Qayta işga tuşirib qöllaş")) }
+            }
+        }
+    }
+}

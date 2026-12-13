@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -53,17 +54,17 @@ fun BatteryCard(onAllow: () -> Unit, modifier: Modifier = Modifier) {
             Icon(Icons.Rounded.BatteryAlert, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
             Column(Modifier.weight(1f)) {
                 Text(
-                    "Batareya çeklovini öçiring",
+                    tr("Batareya çeklovini öçiring"),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
-                    "Ekran öçiq paytda yuklaş uzilib qolmasligi uçun",
+                    tr("Ekran öçiq paytda yuklaş uzilib qolmasligi uçun"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
                 )
             }
-            Button(onClick = onAllow) { Text("Ruxsat", maxLines = 1) }
+            Button(onClick = onAllow) { Text(tr("Ruxsat"), maxLines = 1) }
         }
     }
 }

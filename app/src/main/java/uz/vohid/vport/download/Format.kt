@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import java.util.Locale
 
 fun formatEta(seconds: Long): String {
@@ -39,8 +40,8 @@ fun describeTree(tree: android.net.Uri): String {
 /** Xatodan keyin foydalanuvchiga taklif qilinadigan harakat (tugma sifatida ko'rsatiladi). */
 enum class ErrorAction(val label: String) {
     NONE(""),
-    UPDATE_ENGINE("Yuklovçini yangilaş"),
-    BEST_QUALITY("Eng yaxşi sifatda uriniş"),
+    UPDATE_ENGINE(tr("Yuklovçini yangilaş")),
+    BEST_QUALITY(tr("Eng yaxşi sifatda uriniş")),
 }
 
 private class ErrorKind(val text: String, val action: ErrorAction = ErrorAction.NONE)
@@ -52,36 +53,36 @@ private fun classify(msg: String): ErrorKind? {
     val low = msg.lowercase()
     return when {
         isLoginError(msg) ->
-            ErrorKind("Bu post yopiq yoki sayt uni loginsiz bermadi. Ilova akkauntsiz faqat oçiq postlarni yuklaydi")
-        "unsupported url" in low -> ErrorKind("Bu havola qöllab-quvvatlanmaydi")
-        isNetworkText(low) -> ErrorKind("Internet aloqasini tekşiring")
-        "no space left" in low -> ErrorKind("Telefon xotirasi töldi. Joy böşatib qayta urinib köring")
-        "private video" in low || "this video is private" in low -> ErrorKind("Bu video yopiq (maxfiy)")
+            ErrorKind(tr("Bu post yopiq yoki sayt uni loginsiz bermadi. Ilova akkauntsiz faqat oçiq postlarni yuklaydi"))
+        "unsupported url" in low -> ErrorKind(tr("Bu havola qöllab-quvvatlanmaydi"))
+        isNetworkText(low) -> ErrorKind(tr("Internet aloqasini tekşiring"))
+        "no space left" in low -> ErrorKind(tr("Telefon xotirasi töldi. Joy böşatib qayta urinib köring"))
+        "private video" in low || "this video is private" in low -> ErrorKind(tr("Bu video yopiq (maxfiy)"))
         "confirm your age" in low || "age-restricted" in low || "age restricted" in low ->
-            ErrorKind("Video yoşga çeklangan: akkauntsiz yuklab bölmaydi")
+            ErrorKind(tr("Video yoşga çeklangan: akkauntsiz yuklab bölmaydi"))
         "sign in to confirm" in low ->
-            ErrorKind("Sayt tasdiqlaşni talab qilmoqda. Yuklovçini yangilab köring", ErrorAction.UPDATE_ENGINE)
+            ErrorKind(tr("Sayt tasdiqlaşni talab qilmoqda. Yuklovçini yangilab köring"), ErrorAction.UPDATE_ENGINE)
         "not available in your country" in low || "geo" in low && "restrict" in low || "blocked it in your country" in low ->
-            ErrorKind("Bu video sizning mintaqangizda köriş uçun yopilgan")
+            ErrorKind(tr("Bu video sizning mintaqangizda köriş uçun yopilgan"))
         "members-only" in low || "members only" in low || "join this channel" in low ->
-            ErrorKind("Bu video faqat kanal aʼzolari uçun")
+            ErrorKind(tr("Bu video faqat kanal aʼzolari uçun"))
         DRM_WORD.containsMatchIn(low) -> ErrorKind("Video DRM bilan himoyalangan, uni yuklab bölmaydi")
         "requires payment" in low || "payment required" in low || "rent or buy" in low ->
-            ErrorKind("Bu video pullik: avval sotib oling yoki ijaraga oling")
+            ErrorKind(tr("Bu video pullik: avval sotib oling yoki ijaraga oling"))
         "has been removed" in low || "been deleted" in low || "no longer available" in low || "video unavailable" in low ->
-            ErrorKind("Video öçirilgan yoki mavjud emas")
-        "copyright" in low -> ErrorKind("Mualliflik huquqi sababli video bloklangan")
-        "premieres in" in low || "this live event will begin" in low -> ErrorKind("Bu video hali boşlanmagan (premyera)")
-        "is live" in low || "live stream" in low -> ErrorKind("Jonli efirni yuklab bölmaydi")
+            ErrorKind(tr("Video öçirilgan yoki mavjud emas"))
+        "copyright" in low -> ErrorKind(tr("Mualliflik huquqi sababli video bloklangan"))
+        "premieres in" in low || "this live event will begin" in low -> ErrorKind(tr("Bu video hali boşlanmagan (premyera)"))
+        "is live" in low || "live stream" in low -> ErrorKind(tr("Jonli efirni yuklab bölmaydi"))
         "http error 429" in low || "too many requests" in low ->
-            ErrorKind("Server köp sörovdan töxtatdi. Birozdan keyin qayta urinib köring")
-        "http error 404" in low -> ErrorKind("Video topilmadi (404). Havolani tekşiring")
-        "http error 403" in low -> ErrorKind("Server ruxsat bermadi (403). Yuklovçini yangilab köring", ErrorAction.UPDATE_ENGINE)
+            ErrorKind(tr("Server köp sörovdan töxtatdi. Birozdan keyin qayta urinib köring"))
+        "http error 404" in low -> ErrorKind(tr("Video topilmadi (404). Havolani tekşiring"))
+        "http error 403" in low -> ErrorKind(tr("Server ruxsat bermadi (403). Yuklovçini yangilab köring"), ErrorAction.UPDATE_ENGINE)
         "unable to extract" in low || "nsig extraction failed" in low || "signature extraction failed" in low ->
-            ErrorKind("Sayt özgargan bölişi mumkin. Yuklovçini yangilab köring", ErrorAction.UPDATE_ENGINE)
+            ErrorKind(tr("Sayt özgargan bölişi mumkin. Yuklovçini yangilab köring"), ErrorAction.UPDATE_ENGINE)
         "requested format is not available" in low ->
-            ErrorKind("Tanlangan sifat mavjud emas. Boşqa sifatni tanlang", ErrorAction.BEST_QUALITY)
-        "not available" in low || "unavailable" in low -> ErrorKind("Video mavjud emas")
+            ErrorKind(tr("Tanlangan sifat mavjud emas. Boşqa sifatni tanlang"), ErrorAction.BEST_QUALITY)
+        "not available" in low || "unavailable" in low -> ErrorKind(tr("Video mavjud emas"))
         else -> null
     }
 }
@@ -98,7 +99,7 @@ fun friendlyError(e: Throwable): String {
         ?.trim()
         ?.take(140)
         ?.ifBlank { null }
-        ?: if (msg.isBlank()) "Yuklab bölmadi (${e.javaClass.simpleName})" else "Yuklab bölmadi"
+        ?: if (msg.isBlank()) tr("Yuklab bölmadi ({0})", e.javaClass.simpleName) else tr("Yuklab bölmadi")
 }
 
 /** Saqlangan texnik xato matniga qarab, xato yonida ko'rsatiladigan harakat. */

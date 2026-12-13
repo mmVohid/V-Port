@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -44,18 +45,18 @@ fun EngineLogScreen(onBack: () -> Unit) {
     LaunchedEffect(lines.size) { if (lines.isNotEmpty()) state.scrollToItem(lines.lastIndex) }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga") }
-            Text("Jonli log", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(start = 4.dp))
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Orqaga")) }
+            Text(tr("Jonli log"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).padding(start = 4.dp))
             IconButton(onClick = {
                 context.getSystemService(ClipboardManager::class.java)
-                    .setPrimaryClip(ClipData.newPlainText("yt-dlp log", lines.joinToString("\n")))
-                Toast.makeText(context, "Log nusxalandi", Toast.LENGTH_SHORT).show()
-            }) { Icon(Icons.Rounded.ContentCopy, contentDescription = "Nusxalaş") }
-            IconButton(onClick = EngineLog::clear) { Icon(Icons.Rounded.DeleteSweep, contentDescription = "Tozalaş") }
+                    .setPrimaryClip(ClipData.newPlainText(tr("yt-dlp log"), lines.joinToString("\n")))
+                Toast.makeText(context, tr("Log nusxalandi"), Toast.LENGTH_SHORT).show()
+            }) { Icon(Icons.Rounded.ContentCopy, contentDescription = tr("Nusxalaş")) }
+            IconButton(onClick = EngineLog::clear) { Icon(Icons.Rounded.DeleteSweep, contentDescription = tr("Tozalaş")) }
         }
         if (lines.isEmpty()) {
             Text(
-                "Hozirça log yöq. Yuklaşni boşlang: yt-dlp qatorlari şu yerda körinadi.",
+                tr("Hozirça log yöq. Yuklaşni boşlang: yt-dlp qatorlari şu yerda körinadi."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(24.dp),

@@ -32,7 +32,7 @@ private fun ComponentActivity.handleQuickShare(format: MediaFormat?) {
     val text = if (intent?.action == Intent.ACTION_SEND) intent.getStringExtra(Intent.EXTRA_TEXT) else null
     val url = text?.let { URL_REGEX.find(it)?.value }
     if (url == null) {
-        Toast.makeText(this, "Havola topilmadi", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, tr("Havola topilmadi"), Toast.LENGTH_SHORT).show()
     } else {
         // Ekransiz rejimda so'rab bo'lmaydi: avval yuklangan havola takrorlanmaydi
         val seen = if (format == null) {
@@ -41,7 +41,7 @@ private fun ComponentActivity.handleQuickShare(format: MediaFormat?) {
             DownloadManager.isDuplicate(url, format)
         }
         if (seen) {
-            Toast.makeText(this, "Allaqaçon yuklangan. Qayta yuklaş uçun ilovani oçing", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, tr("Allaqaçon yuklangan. Qayta yuklaş uçun ilovani oçing"), Toast.LENGTH_LONG).show()
             finish()
             return
         }

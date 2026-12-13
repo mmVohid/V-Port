@@ -106,11 +106,40 @@ private fun pureBlack(base: ColorScheme) = base.copy(
     surfaceContainerHighest = Color(0xFF1C1D20),
 )
 
+/** «Liquid Glass» uslubida sirt ranglari yengil ko'k tusga o'tadi (gradient fon bilan uyg'un). */
+private fun glassTint(base: ColorScheme, dark: Boolean): ColorScheme = if (dark) {
+    base.copy(
+        background = Color(0xFF070D1F),
+        surface = Color(0xFF070D1F),
+        surfaceContainerLowest = Color(0xFF050A18),
+        surfaceContainerLow = Color(0xFF0C1429),
+        surfaceContainer = Color(0xFF111B34),
+        surfaceContainerHigh = Color(0xFF18233F),
+        surfaceContainerHighest = Color(0xFF1F2B4A),
+        surfaceVariant = Color(0xFF1B2540),
+        outlineVariant = Color(0xFF2A3658),
+        secondaryContainer = Color(0xFF263250),
+        onSecondaryContainer = Color(0xFFF2F4F8),
+    )
+} else {
+    base.copy(
+        surfaceContainerLow = Color(0xFFF4F7FD),
+        surfaceContainer = Color(0xFFEFF3FB),
+        surfaceContainerHigh = Color(0xFFE9EEF9),
+        surfaceContainerHighest = Color(0xFFE2E8F5),
+        surfaceVariant = Color(0xFFE3E9F6),
+        outlineVariant = Color(0xFFD6DDEE),
+        secondaryContainer = Color.White,
+        onSecondaryContainer = Color(0xFF0B0D12),
+    )
+}
+
 @Composable
 fun VPortTheme(
     themeMode: ThemeMode,
     accent: AccentColor = AccentColor.MONO,
     amoled: Boolean = false,
+    glass: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val dark = when (themeMode) {
@@ -118,9 +147,9 @@ fun VPortTheme(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val scheme = remember(dark, accent, amoled) {
+    val scheme = remember(dark, accent, amoled, glass) {
         var s = if (dark) DarkColors else LightColors
-        if (dark && amoled) s = pureBlack(s)
+        if (dark && amoled) s = pureBlack(s) else if (glass) s = glassTint(s, dark)
         accent.argb?.let { s = withAccent(s, Color(it), dark) }
         s
     }

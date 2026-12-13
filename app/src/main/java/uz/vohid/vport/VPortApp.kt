@@ -19,6 +19,7 @@ class VPortApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        uz.vohid.vport.Lang.init(this)
         // Sozlamalar fonda oldindan yuklanadi: birinchi ekran tema bilan darrov chiziladi
         uz.vohid.vport.data.SettingsRepository.shared(this)
         createChannels()

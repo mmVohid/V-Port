@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.content.Intent
 import androidx.compose.ui.res.imageResource
 import androidx.core.app.ActivityCompat
@@ -208,7 +209,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         )
     }
     SettingsPage(
-        title = "Sozlamalar",
+        title = tr("Sozlamalar"),
         onBack = onBack,
         extraActions = {
             // Birinchi kirganda e'tiborni tortadi: nuqta; bir marta ochilgach yo'qoladi
@@ -220,7 +221,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 androidx.compose.material3.BadgedBox(badge = { if (unseen) androidx.compose.material3.Badge() }) {
                     Icon(
                         Icons.Rounded.Help,
-                        contentDescription = "Sozlamalar nima uçun? Tuşuntiriş",
+                        contentDescription = tr("Sozlamalar nima uçun? Tuşuntiriş"),
                     )
                 }
             }
@@ -230,11 +231,11 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             value = query,
             onValueChange = { query = it },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Sozlamalardan qidiriş") },
+            placeholder = { Text(tr("Sozlamalardan qidiriş")) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = "Tozalaş") }
+                    IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = tr("Tozalaş")) }
                 }
             },
             singleLine = true,
@@ -244,7 +245,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         if (query.isNotBlank()) {
             if (results.isEmpty()) {
                 Text(
-                    text = "Heç narsa topilmadi",
+                    text = tr("Heç narsa topilmadi"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp),
@@ -273,13 +274,13 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             EngineBanner(state = banner, onUpdate = EngineWatch::update, onDismiss = EngineWatch::dismiss)
         }
         val networkShort = when (settings.networkMode) {
-            uz.vohid.vport.data.NetworkMode.ANY -> "Hammasi"
-            uz.vohid.vport.data.NetworkMode.WIFI -> "Faqat Wi‑Fi"
-            uz.vohid.vport.data.NetworkMode.MOBILE -> "Faqat mobil"
+            uz.vohid.vport.data.NetworkMode.ANY -> tr("Hammasi")
+            uz.vohid.vport.data.NetworkMode.WIFI -> tr("Faqat Wi‑Fi")
+            uz.vohid.vport.data.NetworkMode.MOBILE -> tr("Faqat mobil")
         }
         val privacySubtitle = buildString {
-            append(if (settings.incognito) "Inkognito yoqilgan" else "Inkognito öçiq")
-            CookieStore.count().takeIf { it > 0 }?.let { append(" · akkauntlar ulangan") }
+            append(if (settings.incognito) tr("Inkognito yoqilgan") else tr("Inkognito öçiq"))
+            CookieStore.count().takeIf { it > 0 }?.let { append(tr(" · akkauntlar ulangan")) }
         }
         val changedPages = settings.changedPages()
 
@@ -287,19 +288,19 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Notifications,
-                title = "Bildirişnomalar",
-                subtitle = "Xabarlar · jim soatlar · tebraniş",
+                title = tr("Bildirişnomalar"),
+                subtitle = tr("Xabarlar · jim soatlar · tebraniş"),
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
                 changed = "comfort" in changedPages,
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Palette,
-                title = "Taşqi köriniş",
+                title = tr("Taşqi köriniş"),
                 subtitle = buildString {
                     append(settings.themeMode.label)
                     append(" · ").append(settings.accent.label)
-                    if (settings.amoled) append(" · AMOLED")
+                    if (settings.amoled) append(tr(" · AMOLED"))
                 },
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
                 changed = "appearance" in changedPages,
@@ -307,31 +308,31 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Download,
-                title = "Yuklaş va xotira",
-                subtitle = "Video · tarmoq · fayllar · xotira",
+                title = tr("Yuklaş va xotira"),
+                subtitle = tr("Video · tarmoq · fayllar · xotira"),
                 onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
                 changed = listOf("video", "music", "network", "links", "storage").any { it in changedPages },
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Shield,
-                title = "Maxfiylik va qulf",
-                subtitle = "Inkognito · qulf · tarix",
+                title = tr("Maxfiylik va qulf"),
+                subtitle = tr("Inkognito · qulf · tarix"),
                 onClick = { onNavigate(SettingsRoutes.PRIVACY) },
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Memory,
-                title = "Yuklovçi va yangilaniş",
-                subtitle = "Yangilaş · muammolarni tekşiriş",
+                title = tr("Yuklovçi va yangilaniş"),
+                subtitle = tr("Yangilaş · muammolarni tekşiriş"),
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
                 changed = "engine" in changedPages,
             )
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Info,
-                title = "Ilova haqida",
-                subtitle = "Versiya ${BuildConfig.VERSION_NAME} · yangilanişlar",
+                title = tr("Ilova haqida"),
+                subtitle = tr("Versiya {0} · yangilanişlar", BuildConfig.VERSION_NAME),
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
             )
         }
@@ -340,16 +341,16 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             onClick = { confirmAll = true },
             enabled = changedPages.isNotEmpty(),
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Hamma sozlamalarni standartga qaytariş") }
+        ) { Text(tr("Hamma sozlamalarni standartga qaytariş")) }
         if (confirmAll) {
             androidx.compose.material3.AlertDialog(
                 onDismissRequest = { confirmAll = false },
-                title = { Text("Hammasi standartga qaytarilsinmi?") },
-                text = { Text("Yuklaş, taşqi köriniş va yuklovçi sozlamalari boşlanğiç holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.") },
+                title = { Text(tr("Hammasi standartga qaytarilsinmi?")) },
+                text = { Text(tr("Yuklaş, taşqi köriniş va yuklovçi sozlamalari boşlanğiç holatga qaytadi. Papkalar, akkauntlar, maxfiylik sozlamalari va yuklangan fayllarga tegilmaydi.")) },
                 confirmButton = {
-                    TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text("Qaytariş") }
+                    TextButton(onClick = { confirmAll = false; vm.resetAll() }) { Text(tr("Qaytariş")) }
                 },
-                dismissButton = { TextButton(onClick = { confirmAll = false }) { Text("Bekor qiliş") } },
+                dismissButton = { TextButton(onClick = { confirmAll = false }) { Text(tr("Bekor qiliş")) } },
             )
         }
         }

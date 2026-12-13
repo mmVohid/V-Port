@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -88,7 +89,7 @@ object DownloadManager {
         app = context.applicationContext
         scope.launch {
             val saved = HistoryStore.load(app)
-                .map { if (it.isActive) it.copy(status = Status.QUEUED, detail = "Davom ettirilmoqda…") else it }
+                .map { if (it.isActive) it.copy(status = Status.QUEUED, detail = tr("Davom ettirilmoqda…")) else it }
             val fresh = saved.filter { s -> _items.value.none { it.id == s.id } }
             _items.update { current -> current + fresh }
             // Ilova o'chib qolgan bo'lsa, yarim qolgan yuklashlar qayta boshlanadi (tmp'dagi fayllardan davom etadi)
@@ -187,7 +188,7 @@ object DownloadManager {
                 format = format ?: s.format,
                 playlist = false,
                 incognito = s.incognito,
-                detail = "Maʼlumot olinmoqda…",
+                detail = tr("Maʼlumot olinmoqda…"),
             )
             _items.update { listOf(item) + it }
             persist()
@@ -426,7 +427,7 @@ object DownloadManager {
         if (item.status == Status.CANCELED) return
 
         netWaiting.remove(id)
-        mutate(id) { it.copy(status = Status.RUNNING, progress = 0f, detail = "Boşlanmoqda…", error = null) }
+        mutate(id) { it.copy(status = Status.RUNNING, progress = 0f, detail = tr("Boşlanmoqda…"), error = null) }
         val dir = File(app.getExternalFilesDir(null) ?: app.filesDir, "tmp/$id")
         var skipped = 0 // playlistda yodda bor bo'lgani uchun o'tkazib yuborilgan videolar
 
@@ -472,7 +473,7 @@ object DownloadManager {
                             val done = h.toLong() * 3600 + m.toLong() * 60 + sec.toLong()
                             val len = (item.sectionEnd - item.sectionStart).coerceAtLeast(1L)
                             val p = (done.toFloat() / len).coerceIn(0f, 0.99f)
-                            mutate(id) { cur -> cur.copy(progress = maxOf(cur.progress, p), detail = "Qism yuklanmoqda…") }
+                            mutate(id) { cur -> cur.copy(progress = maxOf(cur.progress, p), detail = tr("Qism yuklanmoqda…")) }
                         }
                     }
                     val nowMs = android.os.SystemClock.elapsedRealtime()
@@ -496,7 +497,7 @@ object DownloadManager {
 
             if (get(id)?.status == Status.CANCELED) return
 
-            mutate(id) { it.copy(detail = "Saqlanmoqda…", progress = 1f) }
+            mutate(id) { it.copy(detail = tr("Saqlanmoqda…"), progress = 1f) }
             val music = item.format == MediaFormat.MP3
             val photo = item.format == MediaFormat.PHOTO
             // Musiqa: alohida papka, bo'lmasa umumiy papka; standartda Download/V-Port/Musiqa. Rasmlar galereyaga tushadi.
@@ -515,13 +516,13 @@ object DownloadManager {
                         it.copy(
                             status = Status.DONE,
                             progress = 1f,
-                            detail = "Yangi video yöq: $skipped ta video avval yuklangan",
+                            detail = tr("Yangi video yöq: {0} ta video avval yuklangan", skipped),
                             savedUri = null, mime = null, savedTo = null,
                         )
                     }
                     return
                 }
-                throw IllegalStateException("Fayl topilmadi")
+                throw IllegalStateException(tr("Fayl topilmadi"))
             }
 
             autoRetries.remove(id)
@@ -657,7 +658,7 @@ object DownloadManager {
         return listResultFiles(dir).map { file ->
             val mime = mimeOf(file)
             val target = DocumentsContract.createDocument(resolver, parent, mime, file.name)
-                ?: throw IllegalStateException("Tanlangan papkaga yozib bölmadi. Papkani qayta tanlang")
+                ?: throw IllegalStateException(tr("Tanlangan papkaga yozib bölmadi. Papkani qayta tanlang"))
             copyFast(file, target)
             target.toString() to mime
         }
@@ -677,7 +678,7 @@ object DownloadManager {
             put(MediaStore.Downloads.IS_PENDING, 1)
         }
         val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-            ?: throw IllegalStateException("Faylni saqlab bölmadi")
+            ?: throw IllegalStateException(tr("Faylni saqlab bölmadi"))
         copyFast(file, uri)
         resolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
         return uri.toString() to mime
@@ -697,7 +698,7 @@ object DownloadManager {
                         put(MediaStore.Images.Media.IS_PENDING, 1)
                     }
                     val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-                        ?: throw IllegalStateException("Rasmni galereyaga saqlab bölmadi")
+                        ?: throw IllegalStateException(tr("Rasmni galereyaga saqlab bölmadi"))
                     copyFast(file, uri)
                     resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
                     uri.toString() to mime
@@ -734,6 +735,6 @@ object DownloadManager {
         // Zaxira yo'l: katta bufer bilan oddiy nusxa
         resolver.openOutputStream(target, "wt")?.use { out ->
             file.inputStream().use { it.copyTo(out, 1 shl 20) }
-        } ?: throw IllegalStateException("Faylni yozib bölmadi")
+        } ?: throw IllegalStateException(tr("Faylni yozib bölmadi"))
     }
 }

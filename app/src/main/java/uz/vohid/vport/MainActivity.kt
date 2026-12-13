@@ -101,9 +101,11 @@ class MainActivity : FragmentActivity() {
         val shared = SettingsRepository.shared(applicationContext)
         setContent {
             val settings by shared.collectAsStateWithLifecycle()
-            VPortTheme(themeMode = settings.themeMode, accent = settings.accent, amoled = settings.amoled) {
-                GlassScaffold {
-                    AppRoot(sharedUrl = sharedUrl, onSharedConsumed = { sharedUrl = null })
+            VPortTheme(themeMode = settings.themeMode, accent = settings.accent, amoled = settings.amoled, glass = settings.designStyle == uz.vohid.vport.data.DesignStyle.GLASS) {
+                androidx.compose.runtime.CompositionLocalProvider(uz.vohid.vport.ui.LocalDesignStyle provides settings.designStyle) {
+                    GlassScaffold {
+                        AppRoot(sharedUrl = sharedUrl, onSharedConsumed = { sharedUrl = null })
+                    }
                 }
             }
         }
@@ -147,25 +149,25 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
         onDismissRequest = {},
         shape = RoundedCornerShape(28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
-        title = { Text("Boşlaşdan oldin") },
+        title = { Text(tr("Boşlaşdan oldin")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 PermissionRow(
                     icon = Icons.Rounded.SystemUpdate,
-                    title = "yt-dlp yangilaş",
-                    text = "Sayt özgarganda video yuklanişi uçun yuklovçi (yt-dlp) kuniga bir marta " +
-                        "avtomatik yangilanadi (internet sarflaydi). Sozlamalardan öçiriş mumkin.",
+                    title = tr("yt-dlp yangilaş"),
+                    text = tr("Sayt özgarganda video yuklanişi uçun yuklovçi (yt-dlp) kuniga bir marta ") +
+                        tr("avtomatik yangilanadi (internet sarflaydi). Sozlamalardan öçiriş mumkin."),
                 )
                 PermissionRow(
                     icon = Icons.Rounded.Cookie,
-                    title = "Cookieʼlarni avtomatik boşqariş",
-                    text = "Instagram kabi saytlar uçun kiriş belgilari avtomatik olinadi va yangilab turiladi. " +
-                        "Parol saqlanmaydi, maʼlumot telefoningizda qoladi.",
+                    title = tr("Cookieʼlarni avtomatik boşqariş"),
+                    text = tr("Instagram kabi saytlar uçun kiriş belgilari avtomatik olinadi va yangilab turiladi. ") +
+                        tr("Parol saqlanmaydi, maʼlumot telefoningizda qoladi."),
                 )
             }
         },
-        confirmButton = { Button(onClick = onAccept) { Text("Ruxsat beriş") } },
-        dismissButton = { TextButton(onClick = onSkip) { Text("Hozir emas") } },
+        confirmButton = { Button(onClick = onAccept) { Text(tr("Ruxsat beriş")) } },
+        dismissButton = { TextButton(onClick = onSkip) { Text(tr("Hozir emas")) } },
     )
 }
 

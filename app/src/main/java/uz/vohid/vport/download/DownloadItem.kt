@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import org.json.JSONObject
 import uz.vohid.vport.data.MediaFormat
 import uz.vohid.vport.data.Quality
@@ -75,7 +76,7 @@ data class DownloadItem(
             return DownloadItem(
                 id = o.getString("id"),
                 url = o.getString("url"),
-                title = o.optString("title", "Nomsiz"),
+                title = o.optString("title", tr("Nomsiz")),
                 thumbnail = s("thumbnail"),
                 uploader = s("uploader"),
                 quality = runCatching { Quality.valueOf(o.optString("quality")) }.getOrDefault(Quality.BEST),

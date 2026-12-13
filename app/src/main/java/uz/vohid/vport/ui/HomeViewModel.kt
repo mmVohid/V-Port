@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -257,7 +258,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         fresh.forEach { DownloadManager.quickDownload(it, format) }
         _ui.update { it.copy(format = settingsFormat) }
         _events.trySend(
-            if (fresh.isEmpty()) "Bu havolalar allaqaçon yuklanmoqda" else "${fresh.size} ta havola navbatga qöşildi",
+            if (fresh.isEmpty()) tr("Bu havolalar allaqaçon yuklanmoqda") else "${fresh.size} ta havola navbatga qöşildi",
         )
     }
 
@@ -464,7 +465,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 // "Video formati yo'q" — bu odatda rasm posti: shunda rasm dvigatelining xatosi (sababi bilan) ko'rsatiladi
                 val noVideo = e.message.orEmpty().contains("No video", ignoreCase = true)
                 val shown = if (noVideo && photoFailure != null) photoFailure else e
-                val detail = errorReport(e) + (photoFailure?.let { "\n\n[Rasm dvigateli]\n" + errorReport(it) }.orEmpty())
+                val detail = errorReport(e) + (photoFailure?.let { tr("\n\n[Rasm dvigateli]\n") + errorReport(it) }.orEmpty())
                 _ui.update { it.copy(fetching = false, error = friendlyError(shown), errorDetail = detail) }
             }
         }

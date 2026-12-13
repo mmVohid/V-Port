@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
@@ -56,39 +57,39 @@ internal data class GuideSection(
 
 internal val SETTINGS_GUIDE = listOf(
     GuideSection(
-        Icons.Rounded.Notifications, "Bildirişnomalar",
-        "Yuklaş tugaganda yoki xato bölganda qanday xabar kelişi.",
-        listOf("Tugaş va xato xabarlari", "Jim soatlar", "Tebraniş"),
+        Icons.Rounded.Notifications, tr("Bildirişnomalar"),
+        tr("Yuklaş tugaganda yoki xato bölganda qanday xabar kelişi."),
+        listOf(tr("Tugaş va xato xabarlari"), tr("Jim soatlar"), tr("Tebraniş")),
         SettingsRoutes.DL_COMFORT,
     ),
     GuideSection(
-        Icons.Rounded.Palette, "Taşqi köriniş",
-        "Ilova qanday körinişi.",
-        listOf("Tema", "Asosiy rang", "AMOLED"),
+        Icons.Rounded.Palette, tr("Taşqi köriniş"),
+        tr("Ilova qanday körinişi."),
+        listOf(tr("Dizayn uslubi"), tr("Tema"), tr("Asosiy rang"), "AMOLED"),
         SettingsRoutes.APPEARANCE,
     ),
     GuideSection(
-        Icons.Rounded.Download, "Yuklaş va xotira",
-        "Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanişi, hamda band joy.",
-        listOf("Video va musiqa", "Tarmoq va tezlik", "Havolalar", "Fayllar va xotira"),
+        Icons.Rounded.Download, tr("Yuklaş va xotira"),
+        tr("Videolar, musiqa va rasmlar qanday, qayerga va qanday tezlikda yuklanişi, hamda band joy."),
+        listOf(tr("Video va musiqa"), tr("Tarmoq va tezlik"), tr("Havolalar"), tr("Fayllar va xotira")),
         SettingsRoutes.DOWNLOAD,
     ),
     GuideSection(
-        Icons.Rounded.Shield, "Maxfiylik va qulf",
-        "Yuklaşlaringizni yaşiriş va qulflaş.",
-        listOf("Inkognito", "Qulf", "Tarix"),
+        Icons.Rounded.Shield, tr("Maxfiylik va qulf"),
+        tr("Yuklaşlaringizni yaşiriş va qulflaş."),
+        listOf(tr("Inkognito"), tr("Qulf"), tr("Tarix")),
         SettingsRoutes.PRIVACY,
     ),
     GuideSection(
-        Icons.Rounded.Memory, "Yuklovçi va yangilaniş",
-        "Yuklab beradigan dvigatellar: yt-dlp (video, musiqa) va gallery-dl (rasm). Biror narsa yuklanmasa, avval şu yerda yangilang.",
-        listOf("Video va rasm yuklovçisini yangilaş", "Muammolarni tekşiriş"),
+        Icons.Rounded.Memory, tr("Yuklovçi va yangilaniş"),
+        tr("Yuklab beradigan dvigatellar: yt-dlp (video, musiqa) va gallery-dl (rasm). Biror narsa yuklanmasa, avval şu yerda yangilang."),
+        listOf(tr("Video va rasm yuklovçisini yangilaş"), tr("Muammolarni tekşiriş")),
         SettingsRoutes.ENGINE,
     ),
     GuideSection(
-        Icons.Rounded.Info, "Ilova haqida",
-        "Ilova versiyasi, yangiliklar va yangilanişlar.",
-        listOf("Yangilanişlar", "Özgarişlar tarixi", "Litsenziyalar"),
+        Icons.Rounded.Info, tr("Ilova haqida"),
+        tr("Ilova versiyasi, yangiliklar va yangilanişlar."),
+        listOf(tr("Yangilanişlar"), tr("Özgarişlar tarixi"), tr("Litsenziyalar")),
         SettingsRoutes.ABOUT,
     ),
 )
@@ -105,9 +106,9 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                     Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Sozlamalar qanday tuzilgan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text(tr("Sozlamalar qanday tuzilgan"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Rounded.Close, contentDescription = "Yopiş")
+                        Icon(Icons.Rounded.Close, contentDescription = tr("Yopiş"))
                     }
                 }
                 Column(
@@ -119,7 +120,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        "Bölimni bossangiz, şu yerga ötasiz. Qidiruv ham bor.",
+                        tr("Bölimni bossangiz, şu yerga ötasiz. Qidiruv ham bor."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 4.dp),
@@ -169,7 +170,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                         }
                     }
                     Text(
-                        "Çalkaşib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytariş» yordam beradi.",
+                        tr("Çalkaşib ketsa, asosiy sahifa pastidagi «Hamma sozlamalarni standartga qaytariş» yordam beradi."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 4.dp),

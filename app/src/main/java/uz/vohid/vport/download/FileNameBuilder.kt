@@ -1,5 +1,6 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
 import uz.vohid.vport.data.FileNameTemplate
 
 /**
@@ -13,13 +14,13 @@ object FileNameBuilder {
     data class Token(val key: String, val expr: String, val sample: String, val label: String)
 
     val tokens = listOf(
-        Token("title", "%(title).80s", "Video nomi", "Sarlavha"),
-        Token("id", "%(id)s", "dQw4w9WgXcQ", "Video ID"),
-        Token("uploader", "%(uploader|Nomaʼlum).40s", "Kanal nomi", "Muallif"),
-        Token("date", "%(upload_date>%Y-%m-%d|Sanasiz)s", "2026-11-27", "Sana"),
-        Token("year", "%(upload_date>%Y|)s", "2026", "Yil"),
-        Token("site", "%(extractor_key|Sayt)s", "Youtube", "Sayt"),
-        Token("height", "%(height|)s", "1080", "Balandlik"),
+        Token("title", "%(title).80s", tr("Video nomi"), tr("Sarlavha")),
+        Token("id", "%(id)s", "dQw4w9WgXcQ", tr("Video ID")),
+        Token("uploader", "%(uploader|Nomaʼlum).40s", tr("Kanal nomi"), tr("Muallif")),
+        Token("date", "%(upload_date>%Y-%m-%d|Sanasiz)s", "2026-11-27", tr("Sana")),
+        Token("year", "%(upload_date>%Y|)s", "2026", tr("Yil")),
+        Token("site", "%(extractor_key|Sayt)s", "Youtube", tr("Sayt")),
+        Token("height", "%(height|)s", "1080", tr("Balandlik")),
     )
 
     private val FORBIDDEN = charArrayOf('/', '\\', ':', '*', '?', '"', '<', '>', '|', '\n', '\r', '\t')
@@ -32,15 +33,15 @@ object FileNameBuilder {
 
     fun check(input: String): Check {
         val t = input.trim()
-        if (t.isEmpty()) return Check.Bad("Şablon böş")
-        if (t.length > MAX_LENGTH) return Check.Bad("Juda uzun (${MAX_LENGTH} belgigaça)")
-        t.firstOrNull { it in FORBIDDEN }?.let { return Check.Bad("«$it» belgisi fayl nomida mumkin emas") }
+        if (t.isEmpty()) return Check.Bad(tr("Şablon böş"))
+        if (t.length > MAX_LENGTH) return Check.Bad(tr("Juda uzun ({0} belgigaça)", MAX_LENGTH))
+        t.firstOrNull { it in FORBIDDEN }?.let { return Check.Bad(tr("«{0}» belgisi fayl nomida mumkin emas", it)) }
         if (t.startsWith(".")) return Check.Bad("Nuqta bilan boşlanmasin")
         val used = TOKEN_REGEX.findAll(t).map { it.groupValues[1] }.toList()
         used.firstOrNull { u -> tokens.none { it.key == u } }?.let { return Check.Bad("Nomaʼlum belgi: {$it}") }
         // qolgan { yoki } belgilari xato yozilgan shablon
         if (TOKEN_REGEX.replace(t, "").any { it == '{' || it == '}' }) return Check.Bad("Qavslar notöğri: {title} körinişida yozing")
-        if ("title" !in used && "id" !in used) return Check.Bad("Kamida {title} yoki {id} bölişi kerak")
+        if ("title" !in used && "id" !in used) return Check.Bad(tr("Kamida {title} yoki {id} bölişi kerak"))
         val out = StringBuilder()
         var last = 0
         for (m in TOKEN_REGEX.findAll(t)) {

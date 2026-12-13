@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.app.Activity
 import android.app.PictureInPictureParams
 import android.content.Context
@@ -158,7 +159,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         val uri = item?.savedUri
         if (item == null || uri == null) {
-            PlayerMessage("Video topilmadi", null, onBack)
+            PlayerMessage(tr("Video topilmadi"), null, onBack)
         } else {
             var failed by remember { mutableStateOf(false) }
             var playing by remember { mutableStateOf(false) }
@@ -249,7 +250,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
             }
 
             if (failed) {
-                PlayerMessage("Videoni ijro etib bölmadi", "Boşqa ilovada oçiş") { openFile(context, item) }
+                PlayerMessage(tr("Videoni ijro etib bölmadi"), tr("Boşqa ilovada oçiş")) { openFile(context, item) }
             } else {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
@@ -318,7 +319,7 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Orqaga"), tint = Color.White)
                     }
                     Text(
                         text = item.title,
@@ -350,12 +351,12 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                         }
                     }
                     IconButton(onClick = { activity?.let { PlayerPip.enter(it) } }) {
-                        Icon(Icons.Rounded.PictureInPictureAlt, contentDescription = "Ekran ustida ijro", tint = Color.White)
+                        Icon(Icons.Rounded.PictureInPictureAlt, contentDescription = tr("Ekran ustida ijro"), tint = Color.White)
                     }
                     IconButton(onClick = { forceLandscape = !forceLandscape }) {
                         Icon(
                             Icons.Rounded.ScreenRotation,
-                            contentDescription = "Töliq ekran (gorizontal)",
+                            contentDescription = tr("Töliq ekran (gorizontal)"),
                             tint = if (forceLandscape) MaterialTheme.colorScheme.primary else Color.White,
                         )
                     }
@@ -374,6 +375,6 @@ private fun PlayerMessage(text: String, actionLabel: String?, onAction: () -> Un
     ) {
         Text(text, color = Color.White, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(16.dp))
-        Button(onClick = onAction) { Text(actionLabel ?: "Orqaga") }
+        Button(onClick = onAction) { Text(actionLabel ?: tr("Orqaga")) }
     }
 }

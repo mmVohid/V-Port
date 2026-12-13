@@ -1,5 +1,6 @@
 package uz.vohid.vport.ui
 
+import uz.vohid.vport.tr
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -76,6 +77,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun setExtraArgs(v: String) = viewModelScope.launch { repo.setExtraArgs(v) }
     fun resetPage(page: String) = viewModelScope.launch { repo.resetPage(page) }
     fun resetAll() = viewModelScope.launch { repo.resetAll() }
+    fun setDesignStyle(d: uz.vohid.vport.data.DesignStyle) = viewModelScope.launch { repo.setDesignStyle(d) }
     fun setAmoled(on: Boolean) = viewModelScope.launch { repo.setAmoled(on) }
     fun setDoneVibration(v: uz.vohid.vport.data.DoneVibration) = viewModelScope.launch { repo.setDoneVibration(v) }
 
@@ -158,10 +160,10 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                 else -> {
                     when {
                         uz.vohid.vport.update.UpdateChecker.isNewer(latest.version, current) ->
-                            "Yangi versiya bor: v${latest.version}"
+                            tr("Yangi versiya bor: v{0}", latest.version)
                         uz.vohid.vport.update.UpdateChecker.parseVersion(current) == null ->
-                            "Sinov versiyasi. Oxirgi reliz: v${latest.version}"
-                        else -> "Eng sönggi versiya örnatilgan"
+                            tr("Sinov versiyasi. Oxirgi reliz: v{0}", latest.version)
+                        else -> tr("Eng sönggi versiya örnatilgan")
                     }
                 }
             }
@@ -219,7 +221,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun clearCache() {
         if (_cache.value.busy) return
         if (DownloadManager.items.value.any { it.isActive }) {
-            _cache.update { it.copy(message = "Yuklaş davom etayotganda keşni tozalab bölmaydi") }
+            _cache.update { it.copy(message = tr("Yuklaş davom etayotganda keşni tozalab bölmaydi")) }
             return
         }
         _cache.update { it.copy(busy = true, message = null) }
@@ -249,14 +251,14 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                     YoutubeDL.getInstance().version(getApplication())
                 }.getOrNull()
             }
-            _engine.update { it.copy(version = v ?: "nomaʼlum") }
+            _engine.update { it.copy(version = v ?: tr("nomaʼlum")) }
         }
     }
 
     fun loadPhotoVersion() {
         viewModelScope.launch {
             val v = runCatching { uz.vohid.vport.download.PhotoUpdater.currentVersion() }.getOrNull()
-            _photo.update { it.copy(version = v ?: "nomaʼlum") }
+            _photo.update { it.copy(version = v ?: tr("nomaʼlum")) }
         }
     }
 
