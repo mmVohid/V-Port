@@ -73,9 +73,9 @@ fun Modifier.glass(
     val dark = scheme.surface.luminance() < 0.5f
     if (LocalDesignStyle.current == DesignStyle.GLASS) {
         // Liquid Glass: sutdek yarim shaffof sirt va yorug' chegara
-        val fill = if (dark) Color.White.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.62f)
+        val fill = if (dark) Color.White.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.62f)
         val rim = remember(dark) {
-            if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.05f)))
+            if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.32f), Color.White.copy(alpha = 0.08f)))
             else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.95f), Color.White.copy(alpha = 0.35f)))
         }
         // Yuqori chetda yumshoq yaltiroq (specular) nur: sirtga chuqurlik beradi
@@ -111,21 +111,21 @@ fun isGlass(): Boolean = LocalDesignStyle.current == DesignStyle.GLASS
 fun Modifier.glassBackground(dark: Boolean): Modifier = this.drawBehind {
     val w = size.width
     val h = size.height
-    // «Eman» fon: yog'och rangidagi (taupe, qum, jigar) yumshoq nurlar
-    val base = if (dark) listOf(Color(0xFF4A3F3A), Color(0xFF352C28), Color(0xFF2A2320))
-    else listOf(Color(0xFFEFE6DC), Color(0xFFF6F0E9), Color(0xFFE9DDD0))
+    // «Ko'k» fon: to'yingan ko'k gradient va üç yumşoq nur (osmon ko'ki, binafşa, firuza)
+    val base = if (dark) listOf(Color(0xFF2A5FE0), Color(0xFF1F46B8), Color(0xFF16358F))
+    else listOf(Color(0xFFDCEAFF), Color(0xFFEAF2FF), Color(0xFFE0ECFF))
     drawRect(Brush.verticalGradient(base))
-    val tan = if (dark) Color(0x55C9A98A) else Color(0x66C9A98A)
-    val cream = if (dark) Color(0x33E3CDB5) else Color(0x80FFF4E6)
-    val brown = if (dark) Color(0x557A5C48) else Color(0x40A89484)
-    drawRect(Brush.radialGradient(listOf(tan, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 0.95f))
-    drawRect(Brush.radialGradient(listOf(cream, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 0.95f))
-    drawRect(Brush.radialGradient(listOf(brown, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.05f))
+    val sky = if (dark) Color(0x665AA8FF) else Color(0x667DB4FF)
+    val violet = if (dark) Color(0x558A7CFF) else Color(0x40B9A8FF)
+    val cyan = if (dark) Color(0x4022D3EE) else Color(0x408FE3F2)
+    drawRect(Brush.radialGradient(listOf(sky, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(violet, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(cyan, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.05f))
 }
 
 private val TILE_COLORS = listOf(
-    Color(0xFFB07A4F), Color(0xFF6F8F72), Color(0xFFC9803F),
-    Color(0xFF8C6A9A), Color(0xFF5F8A94), Color(0xFFB5594B),
+    Color(0xFF3B82F6), Color(0xFFEC4899), Color(0xFF22C58B),
+    Color(0xFFF59E0B), Color(0xFF8B5CF6), Color(0xFF14B8A6),
 )
 
 /** Liquid Glass: qator ikonkasi uchun rangli «plitka» rangi (har bir ikonka uchun bir xil, tasodifsiz). */
