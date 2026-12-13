@@ -2,6 +2,20 @@
 
 Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynasida körinadi.
 
+## Versiya 1.5.2 (13-dekabr 2026)
+
+### Tuzatişlar
+
+- **Pauza endi yarim faylni saqlaydi.** Oldin «Davom etiş» yuklaşni noldan boşlar edi
+- **Maxfiylik.** Cookie va tarix zaxira nusxaga hamda yangi qurilmaga köçirilmaydi
+- **Yuklovçilar tekşiriladi.** yt-dlp va gallery-dl yangilanişi SHA-256 bilan solişitiriladi
+- **Android 15.** Juda uzoq yuklaşda ilova yiqilmaydi, yuklaş pauzaga ötadi
+- **Katta şriftda** pastdagi panel yozuvlari kesilmaydi
+- **Tizim tugmalari** yana doim körinadi (video to'liq ekranda yaşiriladi)
+- **Birinçi oçiliş.** Ruxsatlar avval tuşuntiriladi, keyin söraladi
+- **Ranglar.** 10 ta fon holatida yozuv aniqroq öqiladi
+- **Til.** Qolgan matnlar ham tanlangan yozuvda çiqadi
+
 ## Versiya 1.5.1 (13-dekabr 2026)
 
 ### Fon uslublari

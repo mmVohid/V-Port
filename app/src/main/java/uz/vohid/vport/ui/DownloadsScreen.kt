@@ -174,7 +174,7 @@ fun DownloadsScreen(
     if (confirmDelete) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("${selected.size} ta yozuv öçirilsinmi?") },
+            title = { Text(tr("{0} ta yozuv öçirilsinmi?", selected.size)) },
             text = {
                 Row(
                     modifier = Modifier
@@ -195,7 +195,7 @@ fun DownloadsScreen(
                     scope.launch {
                         if (deleteFiles) ids.forEach { DownloadManager.deleteFile(it) }
                         ids.forEach { DownloadManager.remove(it) }
-                        snackbar.showSnackbar("${ids.size} ta öçirildi")
+                        snackbar.showSnackbar(tr("{0} ta öçirildi", ids.size))
                     }
                 }) { Text(tr("Öçiriş")) }
             },
@@ -216,7 +216,7 @@ fun DownloadsScreen(
                             Icon(Icons.Rounded.Close, contentDescription = tr("Tanlovni bekor qiliş"))
                         }
                         Text(
-                            text = "${selected.size} ta tanlandi",
+                            text = tr("{0} ta tanlandi", selected.size),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.weight(1f).padding(start = 4.dp),

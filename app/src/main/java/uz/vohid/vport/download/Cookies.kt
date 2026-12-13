@@ -192,7 +192,7 @@ object CookieStore {
             file().writeText("# Netscape HTTP Cookie File\n" + all.values.joinToString("\n") + "\n")
             val sites = parsed.cookies.keys.map { it.substringBefore('|') }.distinct().size
             buildString {
-                append("${parsed.cookies.size} ta cookie qöşildi ($sites ta sayt)")
+                append(tr("{0} ta cookie qöşildi ({1} ta sayt)", parsed.cookies.size, sites))
                 if (parsed.expired > 0) append(tr(" · {0} tasi muddati ötgan", parsed.expired))
                 if (parsed.skipped > 0) append(tr(" · {0} qator öqilmadi", parsed.skipped))
             }

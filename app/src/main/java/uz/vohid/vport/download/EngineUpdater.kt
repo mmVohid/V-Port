@@ -36,11 +36,8 @@ object EngineUpdater {
 
     private const val DAY_MS = 24L * 60 * 60 * 1000
     private const val RELEASE_PAGE = "https://github.com/yt-dlp/yt-dlp/releases/latest"
-    private const val ASSET_URL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp"
     private const val NIGHTLY_PAGE = "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest"
-    private const val NIGHTLY_ASSET_URL = "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest/download/yt-dlp"
     private const val MASTER_PAGE = "https://github.com/yt-dlp/yt-dlp-master-builds/releases/latest"
-    private const val MASTER_ASSET_URL = "https://github.com/yt-dlp/yt-dlp-master-builds/releases/latest/download/yt-dlp"
     private const val MIN_SIZE = 1_000_000L
 
     private fun pageUrl(c: EngineChannel) = when (c) {
@@ -49,11 +46,9 @@ object EngineUpdater {
         EngineChannel.MASTER -> MASTER_PAGE
     }
 
-    private fun assetUrl(c: EngineChannel) = when (c) {
-        EngineChannel.STABLE -> ASSET_URL
-        EngineChannel.NIGHTLY -> NIGHTLY_ASSET_URL
-        EngineChannel.MASTER -> MASTER_ASSET_URL
-    }
+    /** Aniq reliz (tag) fayli: fayl va uning nazorat yig'indisi bir relizdan olinadi. */
+    private fun assetUrl(c: EngineChannel, tag: String, name: String = "yt-dlp") =
+        pageUrl(c).removeSuffix("latest") + "download/$tag/$name"
 
     private lateinit var app: Context
     private val mutex = Mutex()
@@ -113,7 +108,7 @@ object EngineUpdater {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
-            if (cancelled() || isNetworkError(e) || !updateAllowed()) throw e
+            if (cancelled() || isNetworkFailure(e) || !updateAllowed()) throw e
             if (epoch != startEpoch) {
                 // Boshqa yuklash dvigatelni allaqachon yangilab bo'ldi
                 block()
@@ -128,12 +123,6 @@ object EngineUpdater {
     private suspend fun updateAllowed(): Boolean {
         val s = SettingsRepository(app).settings.first()
         return !s.onboardingDone || s.autoUpdateYtdlp
-    }
-
-    private fun isNetworkError(e: Throwable): Boolean {
-        val msg = e.message.orEmpty()
-        return tr("Unable to resolve host") in msg || tr("Network is unreachable") in msg ||
-            "timed out" in msg || tr("No address associated") in msg || tr("Connection reset") in msg
     }
 
     // ---------- To'g'ridan-to'g'ri yangilash ----------
@@ -156,7 +145,8 @@ object EngineUpdater {
         var last: Throwable? = null
         for (attempt in 1..3) {
             try {
-                download(assetUrl(channel), tmp)
+                download(assetUrl(channel, latest), tmp)
+                verifyChecksum(assetUrl(channel, latest, "SHA2-256SUMS"), tmp)
                 // Qaytish uchun joriy versiyaning nusxasi: yangilash muvaffaqiyatli bo'lgandagina almashtiriladi
                 val backupTmp = File(dir, "yt-dlp.prev.new")
                 val prevLabel = current ?: runCatching { YoutubeDL.getInstance().version(context) }.getOrNull() ?: tr("nomaʼlum")
@@ -245,6 +235,23 @@ object EngineUpdater {
             }
         } finally {
             c.disconnect()
+        }
+    }
+
+    /** Yuklangan faylning SHA-256 qiymati relizdagi SHA2-256SUMS bilan solishtiriladi. */
+    private fun verifyChecksum(sumsUrl: String, file: File) {
+        val c = URL(sumsUrl).openConnection() as HttpURLConnection
+        val sums = try {
+            c.connectTimeout = 15_000
+            c.readTimeout = 15_000
+            if (c.responseCode !in 200..299) throw IOException(tr("HTTP {0}", c.responseCode))
+            c.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            c.disconnect()
+        }
+        val expected = checksumFor(sums, "yt-dlp")
+        if (expected == null || !expected.equals(sha256(file), ignoreCase = true)) {
+            throw IOException(tr("Fayl nazorat yiğindisi mos kelmadi"))
         }
     }
 

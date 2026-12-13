@@ -42,8 +42,22 @@ object EngineArgs {
         "--exec", "--exec-before-download", "-o", "--output", "-P", "--paths",
         "--config-locations", "--config-location", "--plugin-dirs", "--batch-file", "-a",
         "--download-archive", "--cookies", "--no-playlist", "--yes-playlist",
+        "--netrc-cmd", "--print-to-file", "--downloader", "--external-downloader", "--ffmpeg-location",
+        "--alias", "--load-info-json", "--cookies-from-browser",
     )
 
+    /** O'zi ruxsat etilgan, lekin taqiqlangan variant nomining boshi bo'lgan variantlar. */
+    private val ALLOWED = setOf("--netrc", "--print")
+
     fun blocked(args: List<String>): List<String> =
-        args.filter { it.startsWith("-") }.map { it.substringBefore('=') }.filter { it in BLOCKED }.distinct()
+        args.filter { it.startsWith("-") }.map { it.substringBefore('=') }.filter(::isBlocked).distinct()
+
+    private fun isBlocked(arg: String): Boolean = when {
+        arg in ALLOWED -> false
+        arg in BLOCKED -> true
+        // yt-dlp qisqartirilgan uzun nomni ham qabul qiladi (--exe = --exec)
+        arg.startsWith("--") -> arg.length > 2 && BLOCKED.any { it.startsWith(arg) }
+        // Qiymati yopishtirib yozilgan qisqa variant: -o/yo'l, -P/papka, -afayl
+        else -> arg.length > 2 && arg.take(2) in BLOCKED
+    }
 }

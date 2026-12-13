@@ -95,7 +95,7 @@ fun EngineBanner(
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = onAccent),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp),
                 ) {
-                    Text(if (state.phase == BannerPhase.FAILED) "Qayta" else "Yangilaş", maxLines = 1)
+                    Text(if (state.phase == BannerPhase.FAILED) tr("Qayta") else tr("Yangilaş"), maxLines = 1)
                 }
                 IconButton(onClick = onDismiss) {
                     Icon(Icons.Rounded.Close, contentDescription = tr("Yopiş"), tint = onContainer)

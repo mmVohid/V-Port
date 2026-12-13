@@ -27,7 +27,7 @@ object PhotoUpdater {
     private const val MAX_SIZE = 20_000_000L
     private val mutex = Mutex()
 
-    data class Latest(val version: String, val wheelUrl: String)
+    data class Latest(val version: String, val wheelUrl: String, val sha256: String)
 
     private fun overrideDir(): File = File(VPortApp.appContext().noBackupFilesDir, "photo-gdl")
 
@@ -81,14 +81,15 @@ object PhotoUpdater {
             val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
             val version = json.getJSONObject("info").getString("version")
             val files = json.getJSONObject("releases").optJSONArray(version) ?: json.getJSONArray("urls")
-            var wheel: String? = null
+            var wheel: org.json.JSONObject? = null
             for (i in 0 until files.length()) {
                 val f = files.getJSONObject(i)
                 if (f.optString("packagetype") == "bdist_wheel" && f.optString("filename").endsWith("-py3-none-any.whl")) {
-                    wheel = f.getString("url")
+                    wheel = f
                 }
             }
-            Latest(version, wheel ?: error(tr("Paket topilmadi")))
+            val found = wheel ?: error(tr("Paket topilmadi"))
+            Latest(version, found.getString("url"), found.getJSONObject("digests").getString("sha256"))
         } finally {
             conn.disconnect()
         }
@@ -111,27 +112,46 @@ object PhotoUpdater {
                 fresh.deleteRecursively()
                 fresh.mkdirs()
                 val root = fresh.canonicalFile
-                val conn = open(latest.wheelUrl)
+                // Avval butun paket yuklanib, PyPI bergan SHA-256 bilan tekshiriladi, keyin ochiladi
+                val wheel = File(base.parentFile, "photo-gdl.whl")
                 var total = 0L
                 try {
-                    ZipInputStream(conn.inputStream.buffered()).use { zip ->
+                    val conn = open(latest.wheelUrl)
+                    try {
+                        conn.inputStream.use { input ->
+                            wheel.outputStream().use { out ->
+                                val buf = ByteArray(64 * 1024)
+                                var read = 0L
+                                while (true) {
+                                    val n = input.read(buf)
+                                    if (n < 0) break
+                                    read += n
+                                    if (read > MAX_SIZE) error(tr("Fayl juda katta"))
+                                    out.write(buf, 0, n)
+                                }
+                            }
+                        }
+                    } finally {
+                        conn.disconnect()
+                    }
+                    if (!sha256(wheel).equals(latest.sha256, ignoreCase = true)) {
+                        error(tr("Fayl nazorat yiğindisi mos kelmadi"))
+                    }
+                    ZipInputStream(wheel.inputStream().buffered()).use { zip ->
                         while (true) {
                             val entry = zip.nextEntry ?: break
                             if (entry.isDirectory || !entry.name.startsWith("gallery_dl/")) continue
                             val target = File(root, entry.name).canonicalFile
                             if (!target.path.startsWith(root.path + File.separator)) continue // zip-slip himoyasi
                             target.parentFile?.mkdirs()
-                            target.outputStream().use { out ->
-                                val n = zip.copyTo(out)
-                                total += n
-                            }
+                            target.outputStream().use { out -> total += zip.copyTo(out) }
                             if (total > MAX_SIZE) error(tr("Fayl juda katta"))
                         }
                     }
                 } finally {
-                    conn.disconnect()
+                    wheel.delete()
                 }
-                if (total < MIN_SIZE || !File(root, "gallery_dl/version.py").isFile) error("Yuklangan fayl buzilgan")
+                if (total < MIN_SIZE || !File(root, "gallery_dl/version.py").isFile) error(tr("Yuklangan fayl buzilgan"))
                 File(root, "VERSION").writeText(latest.version)
 
                 // Almashtirish: eski nusxa zaxirada turadi

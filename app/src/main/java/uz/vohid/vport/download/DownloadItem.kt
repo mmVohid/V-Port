@@ -7,6 +7,13 @@ import uz.vohid.vport.data.Quality
 
 enum class Status { QUEUED, RUNNING, DONE, FAILED, CANCELED }
 
+/**
+ * Yuklashning vaqtinchalik (yarim) fayllarini o'chirish mumkinmi. Faqat tugagan, bekor qilingan yoki
+ * ro'yxatdan o'chirilganda: xato, pauza va qayta navbatga qo'yilganda fayllar davom ettirish uchun qoladi.
+ */
+internal fun shouldDiscardTemp(item: DownloadItem?): Boolean =
+    item == null || item.status == Status.DONE || (item.status == Status.CANCELED && !item.paused)
+
 data class DownloadItem(
     val id: String,
     val url: String,

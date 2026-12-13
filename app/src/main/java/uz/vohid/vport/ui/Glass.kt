@@ -202,7 +202,7 @@ fun GlassBackButton(onClick: () -> Unit) {
 
 /**
  * To'liq ekranli Dialog oynasini asosiy ekran bilan bir xil qiladi: chetdan chetgacha, tizim paneli şaffof,
- * navigatsiya tugmalari yaşirin. Aks holda oyna pastga siljib, ro'yxat oxiri ekrandan tashqarida qoladi.
+ * Aks holda oyna pastga siljib, ro'yxat oxiri ekrandan tashqarida qoladi.
  */
 @Composable
 fun EdgeToEdgeDialogWindow() {
@@ -212,8 +212,5 @@ fun EdgeToEdgeDialogWindow() {
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         @Suppress("DEPRECATION")
         window.statusBarColor = android.graphics.Color.TRANSPARENT
-        val c = androidx.core.view.WindowCompat.getInsetsController(window, view)
-        c.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        c.hide(androidx.core.view.WindowInsetsCompat.Type.navigationBars())
     }
 }

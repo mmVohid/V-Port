@@ -93,7 +93,7 @@ fun DiagnosticsScreen(vm: SettingsViewModel, onOpenGuide: () -> Unit, onOpenFaq:
     }
     SettingsPage(title = tr("Muammolarni tekşiriş"), onBack = onBack) {
         Text(
-            if (problems == 0) "Hammasi joyida" else "$problems ta muammo topildi",
+            if (problems == 0) tr("Hammasi joyida") else tr("{0} ta muammo topildi", problems),
             style = MaterialTheme.typography.titleMedium,
             color = if (problems == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             modifier = Modifier.padding(horizontal = 8.dp),
@@ -197,11 +197,11 @@ private fun runChecks(context: Context, saveTree: String?, engineVersion: String
         ) { requestBatteryUnrestricted(context) },
         Check(
             tr("Böş joy"), freeMb < 0 || freeMb >= 300,
-            if (freeMb < 0) tr("Aniqlab bölmadi") else if (freeMb >= 300) "$freeMb MB böş" else tr("Faqat {0} MB qoldi: joy böşating", freeMb),
+            if (freeMb < 0) tr("Aniqlab bölmadi") else if (freeMb >= 300) tr("{0} MB böş", freeMb) else tr("Faqat {0} MB qoldi: joy böşating", freeMb),
         ),
         Check(
             tr("Saqlaş papkasi"), treeOk,
-            if (saveTree == null) "Standart: Download/V-Port" else if (treeOk) "Tanlangan papkaga yoziş mumkin" else "Papkaga ruxsat yöqolgan: Sozlamalar › Video da qayta tanlang",
+            if (saveTree == null) tr("Standart: Download/V-Port") else if (treeOk) tr("Tanlangan papkaga yoziş mumkin") else tr("Papkaga ruxsat yöqolgan: Sozlamalar › Video da qayta tanlang"),
         ),
         Check(
             tr("Yuklovçi dvigatel"), engineDone && !engineFailed,

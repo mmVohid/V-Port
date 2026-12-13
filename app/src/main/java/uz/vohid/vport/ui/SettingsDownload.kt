@@ -348,7 +348,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                             shape = glassItemShape(i, counts.size),
                             colors = glassSegmentedColors(),
                             icon = {},
-                        ) { Text("$n ta", maxLines = 1) }
+                        ) { Text(tr("{0} ta", n), maxLines = 1) }
                     }
                 }
             }
@@ -401,7 +401,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                             shape = glassItemShape(i, uz.vohid.vport.data.FRAGMENT_OPTIONS.size),
                             colors = glassSegmentedColors(),
                             icon = {},
-                        ) { Text(if (n == 4) "4 (tavsiya)" else "$n", maxLines = 1) }
+                        ) { Text(if (n == 4) tr("4 (tavsiya)") else "$n", maxLines = 1) }
                     }
                 }
             }
@@ -472,7 +472,7 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
             ActionRow(
                 icon = Icons.Rounded.DeleteSweep,
                 title = tr("Yuklangan videolar röyxatini tozalaş"),
-                subtitle = if (archived == 0) "Hozirça böş" else "$archived ta video röyxatda",
+                subtitle = if (archived == 0) tr("Hozirça böş") else tr("{0} ta video röyxatda", archived),
                 onClick = { if (archived > 0) confirmClear = true },
                 trailing = null,
             )
@@ -582,7 +582,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
                 icon = Icons.Rounded.Speed,
                 tile = TileColors.Amber,
                 title = tr("Tarmoq va tezlik"),
-                subtitle = "$networkShort · ${settings.maxParallel} ta parallel · ${settings.speedLimit.label}",
+                subtitle = tr("{0} · {1} ta parallel · {2}", networkShort, settings.maxParallel, settings.speedLimit.label),
                 onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
                 changed = "network" in settings.changedPages(),
             )

@@ -62,13 +62,13 @@ object BgSpecs {
         BackgroundStyle.AYSBERG to BgSpec(
             night = pal(0xFF7FD6FF, 0xFF123A50, false,
                 Layer.Bands(cs(0xFF0F2A3A, 0xFF123A50, 0xFF164A66, 0xFF1C5C7C), listOf(30f, 25f, 23f, 22f), 20f)),
-            day = pal(0xFF0A6AA8, 0xFFBFE6F7, false,
+            day = pal(0xFF0967A4, 0xFFBFE6F7, false,
                 Layer.Bands(cs(0xFFEAF8FF, 0xFFBFE6F7, 0xFF8FD0EA, 0xFF5FB4D8), listOf(30f, 25f, 23f, 22f), 20f)),
         ),
         BackgroundStyle.PORT to BgSpec(
             night = pal(0xFFFFD27A, 0xFF101D3F, true,
                 Layer.VGrad(cs(0xFF08122A, 0xFF142A55)), Layer.Dots(Color(0xCCFFD27A), 1f, 13f, 13f)),
-            day = pal(0xFFB36A00, 0xFFC9D8F5, true,
+            day = pal(0xFF885000, 0xFFC9D8F5, true,
                 Layer.VGrad(cs(0xFFDFE9FF, 0xFFB9CDF3)), Layer.Dots(Color(0xAAF5A623), 1.2f, 13f, 13f)),
         ),
         BackgroundStyle.KONTEYNER to BgSpec(
@@ -200,7 +200,7 @@ object BgSpecs {
         BackgroundStyle.VINIL to BgSpec(
             night = pal(0xFFFF8A5C, 0xFF181818, true,
                 Layer.Rings(Color(0xFF111111), Color(0xFF1D1D1D), 4f, 0.5f, 0.5f)),
-            day = pal(0xFFB8420F, 0xFFE4E6EB, true,
+            day = pal(0xFFB4400E, 0xFFE4E6EB, true,
                 Layer.Rings(Color(0xFFDCDFE5), Color(0xFFECEEF2), 4f, 0.5f, 0.5f)),
         ),
         BackgroundStyle.KARBON to BgSpec(
@@ -221,7 +221,7 @@ object BgSpecs {
             night = pal(0xFF8FD6FF, 0xFF132A3E, true,
                 Layer.VGrad(cs(0xFF17324A, 0xFF0C1D2E)), Layer.Stripes(null, Color(0x22FFFFFF), 8f, 1f, 60f),
                 Layer.Stripes(null, Color(0x22FFFFFF), 8f, 1f, -60f)),
-            day = pal(0xFF0A5A8F, 0xFFA6CDE9, true,
+            day = pal(0xFF095689, 0xFFA6CDE9, true,
                 Layer.VGrad(cs(0xFFBFE0F5, 0xFF7FB4DC)), Layer.Stripes(null, Color(0x66FFFFFF), 8f, 1f, 60f),
                 Layer.Stripes(null, Color(0x66FFFFFF), 8f, 1f, -60f)),
         ),
@@ -250,13 +250,13 @@ object BgSpecs {
         BackgroundStyle.GRAFIT to BgSpec(
             night = pal(0xFFFFC46B, 0xFF1F2227, false,
                 Layer.VGrad(cs(0xFF2A2D34, 0xFF14161A)), Layer.Glow(Color(0x8CFFB347), 0.5f, 1.1f, 0.9f)),
-            day = pal(0xFFA85A00, 0xFFE6E6EA, false,
+            day = pal(0xFF9D5400, 0xFFE6E6EA, false,
                 Layer.VGrad(cs(0xFFF3F3F5, 0xFFDEDEE3)), Layer.Glow(Color(0x80FFB347), 0.5f, 1.1f, 0.9f)),
         ),
         BackgroundStyle.KOL to BgSpec(
             night = pal(0xFF7FE0FF, 0xFF124A66, false,
                 Layer.VGrad(cs(0xFF0B3D5E, 0xFF1F8AA8, 0xFF0B3D5E))),
-            day = pal(0xFF07607F, 0xFF8CCDE0, false,
+            day = pal(0xFF065672, 0xFF8CCDE0, false,
                 Layer.VGrad(cs(0xFFBFE3F0, 0xFF6FC3DC, 0xFFBFE3F0))),
         ),
     )

@@ -11,9 +11,6 @@ import androidx.compose.material.icons.rounded.Cookie
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.core.content.ContextCompat
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import android.os.Bundle
 import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.setContent
@@ -21,10 +18,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -103,7 +103,6 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        hideNavigationBar()
         // Ilova qayta yaratilganda (tema, til, jarayon o'chishi) eski ulashilgan havola qayta ishlanmasin
         if (savedInstanceState == null) handleIntent(intent)
 
@@ -118,18 +117,6 @@ class MainActivity : FragmentActivity() {
                 }
             }
         }
-    }
-
-    /** Pastdagi navigatsiya tugmalari yaşiriladi; pastdan yuqoriga surilsa vaqtincha çiqadi. */
-    private fun hideNavigationBar() {
-        val c = WindowCompat.getInsetsController(window, window.decorView)
-        c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        c.hide(WindowInsetsCompat.Type.navigationBars())
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) hideNavigationBar()
     }
 
     // Android 11 va undan eski: ijro paytida ilovadan chiqilsa, video ekran ustiga o'tadi (12+ da avtomatik)
@@ -172,7 +159,9 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
         title = { Text(tr("Boşlaşdan oldin")) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 PermissionRow(
                     icon = Icons.Rounded.SystemUpdate,
                     title = tr("yt-dlp yangilaş"),
@@ -184,6 +173,11 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
                     title = tr("Cookieʼlarni avtomatik boşqariş"),
                     text = tr("Instagram kabi saytlar uçun kiriş belgilari avtomatik olinadi va yangilab turiladi. ") +
                         tr("Parol saqlanmaydi, maʼlumot telefoningizda qoladi."),
+                )
+                PermissionRow(
+                    icon = Icons.Rounded.Notifications,
+                    title = tr("Telefon ruxsatlari"),
+                    text = tr("Keyingi oynalarda bildirişnoma (yuklaş holati) va batareya (fonda uzilmaslik) ruxsati söraladi."),
                 )
             }
         },
@@ -270,8 +264,11 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
     val nav = rememberNavController()
     val settings by settingsVm.settings.collectAsStateWithLifecycle()
 
-    // Birinchi ochilish: 0 = bildirishnoma (tizim oynasi), 1 = batareya (tizim oynasi), 2 = bizning oyna
+    // Birinchi ochilish: avval dizayn va tushuntirish oynasi, keyin tizim ruxsat oynalari
+    // 0 = bildirishnoma, 1 = batareya, 2 = tugatish. [consent] null bo'lsa, foydalanuvchi hali javob bermagan.
     var step by rememberSaveable { mutableIntStateOf(0) }
+    var consent by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var designPicked by rememberSaveable { mutableStateOf(false) }
     val notificationPermission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { step = 1 }
     val batteryRequest =
@@ -279,8 +276,9 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
     val appContext = LocalContext.current
     val onboarding = settings.loaded && !settings.onboardingDone
 
-    LaunchedEffect(onboarding, step) {
-        if (!onboarding) return@LaunchedEffect
+    LaunchedEffect(onboarding, consent, step) {
+        val accepted = consent
+        if (!onboarding || accepted == null) return@LaunchedEffect
         when (step) {
             0 -> {
                 val needed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -304,20 +302,20 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
                     if (!launched) step = 2
                 }
             }
+            else -> settingsVm.finishOnboarding(accepted = accepted)
         }
     }
-    var designPicked by rememberSaveable { mutableStateOf(false) }
-    if (onboarding && step >= 2 && !designPicked) {
+    if (onboarding && !designPicked) {
         DesignChoiceDialog(
             selected = settings.designStyle,
             onSelect = settingsVm::setDesignStyle,
             onContinue = { designPicked = true },
         )
     }
-    if (onboarding && step >= 2 && designPicked) {
+    if (onboarding && designPicked && consent == null) {
         OnboardingDialog(
-            onAccept = { settingsVm.finishOnboarding(accepted = true) },
-            onSkip = { settingsVm.finishOnboarding(accepted = false) },
+            onAccept = { consent = true },
+            onSkip = { consent = false },
         )
     }
 

@@ -15,6 +15,8 @@ import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -357,7 +359,7 @@ object DownloadManager {
     }
 
     private fun launchJob(id: String) {
-        jobs[id] = scope.launch {
+        val job = scope.launch(start = CoroutineStart.LAZY) {
             try {
                 acquireSlot(id)
                 try {
@@ -366,9 +368,12 @@ object DownloadManager {
                     releaseSlot()
                 }
             } finally {
-                jobs.remove(id)
+                // Faqat o'z yozuvi o'chiriladi: tez "Pauza → Davom etish"da yangi ishning yozuvi qolishi kerak
+                jobs.remove(id, coroutineContext[Job])
             }
         }
+        jobs[id] = job
+        job.start()
     }
 
     /** Bo'sh joy chiqquncha kutadi. Chegara sozlamalardan o'qiladi, shuning uchun o'zgarsa darrov hisobga olinadi. */
@@ -450,7 +455,7 @@ object DownloadManager {
             // yt-dlp eskirgan bo'lsa (sayt o'zgargan), dvigatel yangilanib bir marta qayta uriniladi
             EngineUpdater.healing(cancelled = { get(id)?.status == Status.CANCELED }) {
                 dir.mkdirs()
-                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) "Qism tayyorlanmoqda…" else "Boşlanmoqda…") }
+                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) tr("Qism tayyorlanmoqda…") else tr("Boşlanmoqda…")) }
 
                 var index = 1
                 var total = 1
@@ -483,7 +488,7 @@ object DownloadManager {
                         val parts = buildList {
                             if (total > 1) add("$index/$total")
                             speed?.let { add(it) }
-                            if (eta > 0) add("${formatEta(eta)} qoldi")
+                            if (eta > 0) add(tr("{0} qoldi", formatEta(eta)))
                         }
                         mutate(id) {
                             it.copy(
@@ -531,8 +536,8 @@ object DownloadManager {
                     status = Status.DONE,
                     progress = 1f,
                     detail = listOfNotNull(
-                        if (saved.size > 1) "${saved.size} ta fayl" else null,
-                        if (skipped > 0) "$skipped ta ötkazildi" else null,
+                        if (saved.size > 1) tr("{0} ta fayl", saved.size) else null,
+                        if (skipped > 0) tr("{0} ta ötkazildi", skipped) else null,
                     ).joinToString(" · "),
                     // Rasmlar: kichik rasm sifatida saqlangan faylning o'zi ko'rsatiladi (tashqi havola ochilmay qolishi mumkin)
                     thumbnail = if (photo && saved.first().second.startsWith("image/")) saved.first().first else it.thumbnail,
@@ -555,8 +560,8 @@ object DownloadManager {
                 mutate(id) { it.copy(status = Status.FAILED, error = friendlyError(e), errorDetail = errorReport(e)) }
             }
         } finally {
-            // Xato bo'lsa yarim fayllar saqlanadi: "Qayta urinish" qolgan joyidan davom etadi
-            if (get(id)?.status != Status.FAILED) {
+            // Xato yoki pauzada yarim fayllar saqlanadi: davom ettirilganda qolgan joyidan yuklanadi
+            if (shouldDiscardTemp(get(id))) {
                 dir.deleteRecursively()
                 attempts.remove(id)
             }

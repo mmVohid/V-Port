@@ -33,7 +33,7 @@ fun describeTree(tree: android.net.Uri): String {
         ?: return tree.toString()
     val volume = docId.substringBefore(':')
     val path = docId.substringAfter(':', "")
-    val root = if (volume == "primary") "Içki xotira" else "SD karta"
+    val root = if (volume == "primary") tr("Içki xotira") else "SD karta"
     return if (path.isEmpty()) root else "$root/$path"
 }
 
@@ -66,7 +66,7 @@ private fun classify(msg: String): ErrorKind? {
             ErrorKind(tr("Bu video sizning mintaqangizda köriş uçun yopilgan"))
         "members-only" in low || "members only" in low || "join this channel" in low ->
             ErrorKind(tr("Bu video faqat kanal aʼzolari uçun"))
-        DRM_WORD.containsMatchIn(low) -> ErrorKind("Video DRM bilan himoyalangan, uni yuklab bölmaydi")
+        DRM_WORD.containsMatchIn(low) -> ErrorKind(tr("Video DRM bilan himoyalangan, uni yuklab bölmaydi"))
         "requires payment" in low || "payment required" in low || "rent or buy" in low ->
             ErrorKind(tr("Bu video pullik: avval sotib oling yoki ijaraga oling"))
         "has been removed" in low || "been deleted" in low || "no longer available" in low || "video unavailable" in low ->

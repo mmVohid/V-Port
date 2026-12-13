@@ -66,7 +66,7 @@ object ApkInstaller {
             conn.readTimeout = 20_000
             conn.instanceFollowRedirects = true
             conn.setRequestProperty("User-Agent", "V-Port")
-            if (conn.responseCode != 200) throw IllegalStateException("Server javobi: ${conn.responseCode}")
+            if (conn.responseCode != 200) throw IllegalStateException(tr("Server javobi: {0}", conn.responseCode))
             val total = conn.contentLengthLong
             var read = 0L
             var lastUi = 0L

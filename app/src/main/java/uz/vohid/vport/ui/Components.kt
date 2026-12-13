@@ -311,7 +311,7 @@ fun DownloadRow(
                     DetailLine(tr("Nomi"), item.title)
                     DetailLine(tr("Havola"), item.url)
                     DetailLine(tr("Joy"), item.savedTo ?: DEFAULT_FOLDER)
-                    if (item.format == uz.vohid.vport.data.MediaFormat.MP4) DetailLine("Sifat", item.quality.label)
+                    if (item.format == uz.vohid.vport.data.MediaFormat.MP4) DetailLine(tr("Sifat"), item.quality.label)
                     if (item.detail.isNotBlank()) DetailLine(tr("Izoh"), item.detail)
                 }
             },
@@ -451,7 +451,7 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
     val scheme = MaterialTheme.colorScheme
     val fileMeta = rememberFileMeta(item)
     val (text, color) = when (item.status) {
-        Status.QUEUED -> (if (queuePos != null) "Navbatda · $queuePos-örin" else "Navbatda") to scheme.onSurfaceVariant
+        Status.QUEUED -> (if (queuePos != null) tr("Navbatda · {0}-örin", queuePos) else "Navbatda") to scheme.onSurfaceVariant
         Status.RUNNING -> {
             val pct = "${(item.progress * 100).toInt()}%"
             when {

@@ -288,7 +288,7 @@ fun MusicPlayerScreen(id: String, onBack: () -> Unit) {
                 }
                 DropdownMenu(expanded = sleepMenu, onDismissRequest = { sleepMenu = false }) {
                     listOf(15, 30, 45, 60).forEach { m ->
-                        DropdownMenuItem(text = { Text("$m daqiqadan keyin töxtatiş") }, onClick = {
+                        DropdownMenuItem(text = { Text(tr("{0} daqiqadan keyin töxtatiş", m)) }, onClick = {
                             PlayerConnection.setSleepTimer(m)
                             sleepMenu = false
                         })
