@@ -853,6 +853,8 @@ private fun FloatingBar(
             .padding(horizontal = side, vertical = 12.dp)
             .fillMaxWidth()
             .glass(RoundedCornerShape(32.dp), tintAlpha = 0.88f)
+            // Eng tiniq shishada ro'yxat tepasidan o'tayotgan kontent ustida ham tugmalar o'qilishi uchun yengil fon
+            .then(if (isGlass()) Modifier.background(MaterialTheme.colorScheme.surface.copy(alpha = 0.45f)) else Modifier)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
