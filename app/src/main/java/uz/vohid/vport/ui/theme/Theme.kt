@@ -8,6 +8,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import uz.vohid.vport.data.AccentColor
+import uz.vohid.vport.data.BackgroundStyle
+import uz.vohid.vport.ui.BgSpecs
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -110,6 +112,34 @@ private fun pureBlack(base: ColorScheme) = base.copy(
  * «Liquid Glass» palitrasi «Yoruğ şisha»: neytral kumuş-kulrang sirtlar va bitta ko'k aksent; fon kontentdan
  * e'tiborni tortmaydi. Qorongı rejim ham qora emas: yengil grafit-kulrang (slate). Matn kontrasti kamida 4.5:1.
  */
+/** Fon uslubiga mos ranglar: aksent va sirt rangidan hosil qilingan konteynerlar. */
+private fun styleTint(base: ColorScheme, accent: Color, surface: Color, dark: Boolean): ColorScheme {
+    val toward = if (dark) Color.White else Color.Black
+    fun mix(f: Float) = lerp(surface, toward, f)
+    val onAccent = if (accent.luminance() > 0.45f) Color(0xFF101418) else Color.White
+    val ink = if (dark) Color(0xFFF4F6FA) else Color(0xFF14171D)
+    return base.copy(
+        primary = accent,
+        onPrimary = onAccent,
+        primaryContainer = lerp(surface, accent, if (dark) 0.45f else 0.28f),
+        onPrimaryContainer = if (dark) Color.White else Color(0xFF101418),
+        background = surface,
+        surface = surface,
+        onSurface = ink,
+        onSurfaceVariant = ink.copy(alpha = 0.78f),
+        outline = ink.copy(alpha = 0.55f),
+        outlineVariant = ink.copy(alpha = 0.25f),
+        surfaceContainerLowest = mix(0f),
+        surfaceContainerLow = mix(0.04f),
+        surfaceContainer = mix(0.08f),
+        surfaceContainerHigh = mix(0.12f),
+        surfaceContainerHighest = mix(0.17f),
+        surfaceVariant = mix(0.1f),
+        secondaryContainer = lerp(surface, accent, 0.25f),
+        onSecondaryContainer = ink,
+    )
+}
+
 private fun glassTint(base: ColorScheme, dark: Boolean): ColorScheme = if (dark) {
     base.copy(
         primary = Color(0xFF8DB8FF),
@@ -171,6 +201,7 @@ fun VPortTheme(
     accent: AccentColor = AccentColor.MONO,
     amoled: Boolean = false,
     glass: Boolean = false,
+    bgStyle: BackgroundStyle = BackgroundStyle.DEFAULT,
     content: @Composable () -> Unit,
 ) {
     val dark = when (themeMode) {
@@ -178,10 +209,12 @@ fun VPortTheme(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val scheme = remember(dark, accent, amoled, glass) {
+    val scheme = remember(dark, accent, amoled, glass, bgStyle) {
         var s = if (dark) DarkColors else LightColors
         if (glass) s = glassTint(s, dark) else if (dark && amoled) s = pureBlack(s)
-        accent.argb?.let { s = withAccent(s, Color(it), dark) }
+        val pal = if (glass) BgSpecs.palette(bgStyle, dark) else null
+        if (pal != null) s = styleTint(s, pal.accent, pal.surface, dark)
+        else accent.argb?.let { s = withAccent(s, Color(it), dark) }
         s
     }
 

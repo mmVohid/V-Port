@@ -77,6 +77,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
     fun setExtraArgs(v: String) = viewModelScope.launch { repo.setExtraArgs(v) }
     fun resetPage(page: String) = viewModelScope.launch { repo.resetPage(page) }
     fun resetAll() = viewModelScope.launch { repo.resetAll() }
+    fun setBgStyle(b: uz.vohid.vport.data.BackgroundStyle) = viewModelScope.launch { repo.setBgStyle(b) }
     fun setDesignStyle(d: uz.vohid.vport.data.DesignStyle) = viewModelScope.launch { repo.setDesignStyle(d) }
     fun setAmoled(on: Boolean) = viewModelScope.launch { repo.setAmoled(on) }
     fun setDoneVibration(v: uz.vohid.vport.data.DoneVibration) = viewModelScope.launch { repo.setDoneVibration(v) }
