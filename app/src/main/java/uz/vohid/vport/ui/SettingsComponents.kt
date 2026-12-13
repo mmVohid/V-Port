@@ -168,7 +168,7 @@ internal fun CategoryGroup(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-internal fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit, changed: Boolean = false) {
+internal fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit, changed: Boolean = false, tile: Color? = null) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -177,18 +177,19 @@ internal fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onC
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val glassTile = isGlass()
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primaryContainer),
+                .clip(if (glassTile) RoundedCornerShape(14.dp) else CircleShape)
+                .background(if (glassTile) (tile ?: tileColorFor(icon)) else MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 icon,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                tint = if (glassTile) Color.White else MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
         Spacer(Modifier.width(16.dp))
@@ -421,22 +422,15 @@ internal fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 internal fun RowIcon(icon: ImageVector) {
     if (isGlass()) {
-        // Liquid Glass: yumshoq rangli plitka ichida rangli ikonka
-        val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-        val c = tileColorFor(icon)
+        // Liquid Glass: to'q rangli plitka + oq ikonka (bosh sahifadagi bo'lim plitkalari bilan bir xil)
         Box(
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(c.copy(alpha = if (dark) 0.26f else 0.16f)),
+                .clip(RoundedCornerShape(12.dp))
+                .background(tileColorFor(icon)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                icon,
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                tint = if (dark) androidx.compose.ui.graphics.lerp(c, Color.White, 0.3f) else c,
-            )
+            Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = Color.White)
         }
         return
     }

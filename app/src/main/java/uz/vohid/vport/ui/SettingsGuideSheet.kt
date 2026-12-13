@@ -44,6 +44,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
 /** Sozlamalar bo'limi haqida qisqa tushuntirish: nima uchun va ichida nima bor. */
@@ -94,13 +96,29 @@ internal val SETTINGS_GUIDE = listOf(
     ),
 )
 
+/** Bo'lim plitkasi rangi: Sozlamalar bosh sahifasi bilan bir xil. */
+private fun guideTile(route: String): Color = when (route) {
+    SettingsRoutes.DL_COMFORT -> TileColors.Pink
+    SettingsRoutes.APPEARANCE -> TileColors.Violet
+    SettingsRoutes.DOWNLOAD -> TileColors.Green
+    SettingsRoutes.PRIVACY -> TileColors.Blue
+    SettingsRoutes.ENGINE -> TileColors.Teal
+    else -> TileColors.Amber
+}
+
 @Composable
 internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        EdgeToEdgeDialogWindow()
+        val glassOn = isGlass()
+        val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+        Surface(
+            modifier = if (glassOn) Modifier.fillMaxSize().bgStyleBackground(LocalBgStyle.current, dark) else Modifier.fillMaxSize(),
+            color = if (glassOn) Color.Transparent else MaterialTheme.colorScheme.surface,
+        ) {
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
                 Row(
                     Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp),
@@ -128,8 +146,9 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                     Column(
                         Modifier
                             .fillMaxWidth()
+                            .then(if (glassOn) Modifier.glass(RoundedCornerShape(24.dp)) else Modifier)
                             .clip(RoundedCornerShape(24.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainer),
+                            .background(if (glassOn) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer),
                     ) {
                         SETTINGS_GUIDE.forEachIndexed { i, sec ->
                             if (i > 0) {
@@ -146,16 +165,26 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Box(
-                                    Modifier.size(40.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                                    Modifier
+                                        .size(40.dp)
+                                        .background(
+                                            if (glassOn) guideTile(sec.route) else MaterialTheme.colorScheme.primaryContainer,
+                                            if (glassOn) RoundedCornerShape(12.dp) else CircleShape,
+                                        ),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Icon(sec.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(22.dp))
+                                    Icon(
+                                        sec.icon,
+                                        contentDescription = null,
+                                        tint = if (glassOn) Color.White else MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.size(22.dp),
+                                    )
                                 }
                                 Spacer(Modifier.width(16.dp))
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(sec.title, style = MaterialTheme.typography.bodyLarge)
                                     Text(
-                                        sec.inside.joinToString(" · "),
+                                        sec.inside.filterNot { glassOn && it == "AMOLED" }.joinToString(" · "),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 2,

@@ -44,6 +44,7 @@ object SettingsIndex {
         SettingsEntry(tr("Tarixni saqlaş muddati"), tr("Maxfiylik"), SettingsRoutes.PRIVACY, tr("tarix muddat öçiriş"), section = tr("Tarix")),
         SettingsEntry(tr("Yuklaşlarni qulflaş"), tr("Maxfiylik"), SettingsRoutes.PRIVACY, tr("qulf pin barmoq izi parol biometrik himoya"), section = tr("Qulf")),
         SettingsEntry(tr("Mavzu: yoruğ yoki qoronği"), tr("Taşqi köriniş"), SettingsRoutes.APPEARANCE, tr("mavzu tema qoronği yoruğ dark")),
+        SettingsEntry(tr("Fon uslubi"), tr("Taşqi köriniş"), SettingsRoutes.APPEARANCE, tr("fon uslub rang kun tun shisha"), section = tr("Fon uslubi")),
         SettingsEntry(tr("Aksent rangi"), tr("Taşqi köriniş"), SettingsRoutes.APPEARANCE, tr("rang aksent kök yaşil"), section = tr("Aksent rangi")),
         SettingsEntry(tr("Dizayn uslubi (Klassik, Liquid Glass)"), tr("Taşqi köriniş"), SettingsRoutes.APPEARANCE, tr("liquid glass shisha klassik uslub dizayn")),
         SettingsEntry(tr("AMOLED (sof qora fon)"), tr("Taşqi köriniş"), SettingsRoutes.APPEARANCE, tr("amoled qora fon"), section = tr("Qoronği rejim")),

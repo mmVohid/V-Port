@@ -128,10 +128,11 @@ fun DownloadRow(
     var confirmDelete by remember { mutableStateOf(false) }
     var details by remember { mutableStateOf(false) }
     val finished = item.status == Status.DONE && item.savedUri != null
+    val glassMode = isGlass()
     Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        modifier = if (glassMode) modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)) else modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(if (glassMode) 20.dp else 16.dp),
+        colors = if (glassMode) glassCardColors() else CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -448,6 +449,7 @@ private fun StatusBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, c
 @Composable
 private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
     val scheme = MaterialTheme.colorScheme
+    val fileMeta = rememberFileMeta(item)
     val (text, color) = when (item.status) {
         Status.QUEUED -> (if (queuePos != null) "Navbatda · $queuePos-örin" else "Navbatda") to scheme.onSurfaceVariant
         Status.RUNNING -> {
@@ -463,6 +465,7 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
         } else {
             // Ixcham meta: fayl yo'li emas, foydali ma'lumot (yo'l "Tafsilotlar"da)
             listOfNotNull(
+                fileMeta,
                 item.detail.takeIf { it.isNotBlank() },
                 item.sectionLabel,
                 when (item.format) {

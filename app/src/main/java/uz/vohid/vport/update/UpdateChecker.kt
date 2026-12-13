@@ -1,6 +1,5 @@
 package uz.vohid.vport.update
 
-import uz.vohid.vport.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -12,6 +11,7 @@ object UpdateChecker {
 
     data class Release(val version: String, val url: String)
 
+    private const val LATEST_PAGE = "https://github.com/mmVohid/V-Port/releases/latest"
     private const val API = "https://api.github.com/repos/mmVohid/V-Port/releases/latest"
 
     sealed interface Result {
@@ -24,12 +24,36 @@ object UpdateChecker {
 
     /** Oxirgi reliz. [etag] berilsa, o'zgarmagan bo'lsa [Result.NotModified] qaytadi; xato foydalanuvchiga ko'rsatilmaydi. */
     suspend fun check(etag: String? = null): Result = withContext(Dispatchers.IO) {
+        val api = checkApi(etag)
+        // API limiti (403/429), tarmoq xatosi yoki boşqa nosozlik bölsa: limitsiz «latest» yönaltirişi orqali
+        if (api is Result.Failed) fallback()?.let { Result.Fresh(it, null) } ?: api else api
+    }
+
+    /** github.com/…/releases/latest tag sahifasiga yönaltiradi (API limiti yöq): tag nomidan versiya olinadi. */
+    private fun fallback(): Release? = runCatching {
+        val conn = URL(LATEST_PAGE).openConnection() as HttpURLConnection
+        try {
+            conn.instanceFollowRedirects = false
+            conn.connectTimeout = 8000
+            conn.readTimeout = 8000
+            conn.setRequestProperty("User-Agent", "V-Port")
+            val loc = conn.getHeaderField("Location") ?: return@runCatching null
+            val tag = loc.substringAfterLast("/tag/", "").takeIf { it.isNotBlank() } ?: return@runCatching null
+            val version = tag.removePrefix("v")
+            if (parseVersion(version) == null) null
+            else Release(version, "https://github.com/mmVohid/V-Port/releases/download/$tag/V-Port.apk")
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+
+    private fun checkApi(etag: String?): Result = run {
         runCatching {
             val conn = URL(API).openConnection() as HttpURLConnection
             try {
                 conn.connectTimeout = 8000
                 conn.readTimeout = 8000
-                conn.setRequestProperty("Accept", tr("application/vnd.github+json"))
+                conn.setRequestProperty("Accept", "application/vnd.github+json")
                 conn.setRequestProperty("User-Agent", "V-Port")
                 if (!etag.isNullOrBlank()) conn.setRequestProperty("If-None-Match", etag)
                 when (conn.responseCode) {

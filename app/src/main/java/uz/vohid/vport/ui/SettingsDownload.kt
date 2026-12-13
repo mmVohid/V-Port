@@ -571,6 +571,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Movie,
+                tile = TileColors.Blue,
                 title = tr("Video va musiqa"),
                 subtitle = "${settings.defaultQuality.label} · MP3 ${settings.musicQuality.label} · $videoFolder",
                 onClick = { onNavigate(SettingsRoutes.DL_VIDEO) },
@@ -579,6 +580,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Speed,
+                tile = TileColors.Amber,
                 title = tr("Tarmoq va tezlik"),
                 subtitle = "$networkShort · ${settings.maxParallel} ta parallel · ${settings.speedLimit.label}",
                 onClick = { onNavigate(SettingsRoutes.DL_NETWORK) },
@@ -587,6 +589,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Link,
+                tile = TileColors.Teal,
                 title = tr("Havolalar va playlist"),
                 subtitle = "${settings.bulkMode.label} · playlist",
                 onClick = { onNavigate(SettingsRoutes.DL_LINKS) },
@@ -595,6 +598,7 @@ fun DownloadHubScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBac
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Storage,
+                tile = TileColors.Green,
                 title = tr("Fayllar va xotira"),
                 subtitle = tr("Fayl nomi · band joy · keş"),
                 onClick = { onNavigate(SettingsRoutes.DL_STORAGE) },

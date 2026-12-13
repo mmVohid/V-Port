@@ -9,6 +9,42 @@ enum class DesignStyle(val label: String) {
     GLASS(tr("Liquid Glass")),
 }
 
+/** Liquid Glass fon uslubi. Har biri Kun (yoruğ) va Tun (qoronği) ko'rinişiga ega, aksent rangi uslubga moslanadi. */
+enum class BackgroundStyle(val label: String) {
+    DEFAULT(tr("Şisha (standart)")),
+    AYSBERG(tr("Aysberg")),
+    PORT(tr("Port çiroqlari")),
+    KONTEYNER(tr("Konteynerlar")),
+    CHIZMA(tr("Çizma")),
+    YALPIZ(tr("Yalpiz katak")),
+    TOPO(tr("Topografiya")),
+    DENIM(tr("Denim")),
+    PIKSEL(tr("Piksel")),
+    SYNTH(tr("Synthwave")),
+    DIAGONAL(tr("Yaşil diagonal")),
+    NUR(tr("Yoruğ nur")),
+    TUMAN(tr("Tuman")),
+    TOLQIN(tr("Tölqinlar")),
+    LAVA(tr("Lava")),
+    YULDUZ(tr("Yulduzli osmon")),
+    DENGIZ(tr("Çuqur dengiz")),
+    QUM(tr("Qum barxanlari")),
+    MATCHA(tr("Matça")),
+    POYGA(tr("Poyga")),
+    BAUHAUS(tr("Bauhaus")),
+    ORIGAMI(tr("Origami")),
+    QORAOQ(tr("Qora va oq")),
+    VINIL(tr("Vinil")),
+    KARBON(tr("Karbon")),
+    OYNA(tr("Qora oyna")),
+    AYOZ(tr("Ayoz")),
+    XAKI(tr("Xaki")),
+    KOBALT(tr("Kobalt nur")),
+    SATURN(tr("Saturn")),
+    GRAFIT(tr("Grafit va iliq nur")),
+    KOL(tr("Tinç köl")),
+}
+
 enum class ThemeMode(val label: String) {
     SYSTEM(tr("Tizim")),
     LIGHT(tr("Yoruğ")),
@@ -169,6 +205,8 @@ data class AppSettings(
     val changelogSeen: String = "",
     val accent: AccentColor = AccentColor.MONO,
     val designStyle: DesignStyle = DesignStyle.GLASS,
+    /** Liquid Glass fon uslubi (Kun/Tun rejimi «Rang mavzusi»dan). */
+    val bgStyle: BackgroundStyle = BackgroundStyle.QORAOQ,
     /** Qorong'i rejimda fon sof qora (AMOLED). */
     val amoled: Boolean = false,
     val doneVibration: DoneVibration = DoneVibration.SHORT,
@@ -215,8 +253,8 @@ fun AppSettings.changedPages(): Set<String> {
         ) add("comfort")
         if (musicQuality != d.musicQuality || musicCover != d.musicCover) add("music")
         if (playerSpeed != d.playerSpeed || playerRepeat != d.playerRepeat || playerShuffle != d.playerShuffle) add("player")
-        if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled || designStyle != d.designStyle) add("appearance")
-        if (extraArgs.isNotBlank() || ytdlpChannel != d.ytdlpChannel) add("engine")
+        if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled || designStyle != d.designStyle || bgStyle != d.bgStyle) add("appearance")
+        if (extraArgs.isNotBlank() || ytdlpChannel != d.ytdlpChannel || autoUpdateYtdlp != d.autoUpdateYtdlp) add("engine")
     }
 }
 

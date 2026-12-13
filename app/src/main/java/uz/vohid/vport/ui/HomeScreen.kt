@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -288,10 +289,10 @@ fun HomeScreen(
                     singleLine = true,
                     shape = RoundedCornerShape(20.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color.Transparent,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
                         unfocusedBorderColor = Color.Transparent,
                     ),
-                    label = { Text(tr("Video havolasi")) },
+                    label = { Text(tr("Havola")) },
                     placeholder = { Text("https://…") },
                     leadingIcon = { PlatformBadge(ui.url) },
                     trailingIcon = if (ui.url.isNotEmpty()) {
@@ -540,24 +541,27 @@ private fun ErrorCard(message: String, detail: String?, url: String, onRetry: ()
         shape = RoundedCornerShape(20.dp),
         colors = glassCardColors(MaterialTheme.colorScheme.onErrorContainer),
     ) {
-        Row(
-            modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Rounded.ErrorOutline, contentDescription = null)
-            Spacer(Modifier.width(12.dp))
-            Text(message, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-            Column(horizontalAlignment = Alignment.End) {
-                if (action != ErrorAction.NONE) {
-                    TextButton(onClick = { onAction(action) }) { Text(action.label) }
-                }
-                TextButton(onClick = onRetry) { Text(tr("Qayta")) }
+        Column(Modifier.padding(start = 16.dp, top = 14.dp, end = 8.dp, bottom = 6.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Icon(Icons.Rounded.ErrorOutline, contentDescription = null, modifier = Modifier.padding(top = 1.dp))
+                Spacer(Modifier.width(12.dp))
+                Text(message, Modifier.weight(1f).padding(end = 8.dp), style = MaterialTheme.typography.bodyMedium)
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 if (!detail.isNullOrBlank()) {
                     TextButton(onClick = {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString("$url\n$detail"))
                         Toast.makeText(context, tr("Xato matni nusxalandi"), Toast.LENGTH_SHORT).show()
-                    }) { Text(tr("Nusxalaş")) }
+                    }, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Nusxalaş")) }
                 }
+                if (action != ErrorAction.NONE) {
+                    TextButton(onClick = { onAction(action) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(action.label) }
+                }
+                androidx.compose.material3.FilledTonalButton(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Qayta")) }
             }
         }
     }
@@ -812,11 +816,11 @@ private fun HomeHeader(engineState: Int, hasNews: Boolean, onNews: () -> Unit, o
         // Sozlamalar yuqorida, yangiliklar yonida: pastdagi panel kundalik amallarga qoladi
         Box(
             modifier = Modifier
-                .size(44.dp)
+                .size(48.dp)
                 .glass(CircleShape, tint = scheme.primaryContainer, tintAlpha = 0.4f),
             contentAlignment = Alignment.Center,
         ) {
-            IconButton(onClick = onSettings, modifier = Modifier.size(44.dp)) {
+            IconButton(onClick = onSettings, modifier = Modifier.size(48.dp)) {
                 Icon(Icons.Rounded.Settings, contentDescription = tr("Sozlamalar"), tint = scheme.primary, modifier = Modifier.size(22.dp))
             }
         }
@@ -846,9 +850,11 @@ private fun FloatingBar(
     Row(
         modifier = Modifier
             .navigationBarsPadding()
-            .padding(horizontal = side, vertical = 12.dp)
+            .padding(start = side, end = side, top = 12.dp, bottom = 16.dp)
             .fillMaxWidth()
             .glass(RoundedCornerShape(32.dp), tintAlpha = 0.88f)
+            // Eng tiniq shishada ro'yxat tepasidan o'tayotgan kontent ustida ham tugmalar o'qilishi uchun yengil fon
+            .then(if (isGlass()) Modifier.background(MaterialTheme.colorScheme.surface.copy(alpha = 0.45f)) else Modifier)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -889,40 +895,46 @@ private fun FloatingBar(
             }
         }
         if (downloadLabel == null) {
-            FilledTonalIconButton(
-                onClick = onPhotos,
-                interactionSource = photoSource,
-                modifier = Modifier
-                    .size(48.dp)
-                    .pressScale(photoSource),
-            ) {
-                BadgedBox(badge = { if (photoActive > 0) Badge { Text("$photoActive") } }) {
-                    Icon(Icons.Rounded.PhotoLibrary, contentDescription = tr("Rasm yuklaşlari"))
-                }
-            }
-            FilledTonalIconButton(
-                onClick = onMusic,
-                interactionSource = dlSource,
-                modifier = Modifier
-                    .size(48.dp)
-                    .pressScale(dlSource),
-            ) {
-                BadgedBox(badge = { if (musicActive > 0) Badge { Text("$musicActive") } }) {
-                    Icon(Icons.Rounded.LibraryMusic, contentDescription = tr("Musiqa yuklaşlari"))
-                }
-            }
-            FilledTonalIconButton(
-                onClick = onVideos,
-                interactionSource = setSource,
-                modifier = Modifier
-                    .size(48.dp)
-                    .pressScale(setSource),
-            ) {
-                BadgedBox(badge = { if (videoActive > 0) Badge { Text("$videoActive") } }) {
-                    Icon(Icons.Rounded.VideoLibrary, contentDescription = tr("Video yuklaşlari"))
-                }
-            }
+            BarAction(Icons.Rounded.PhotoLibrary, tr("Rasm"), photoActive, onPhotos, photoSource, tr("Rasm yuklaşlari"))
+            BarAction(Icons.Rounded.LibraryMusic, tr("Musiqa"), musicActive, onMusic, dlSource, tr("Musiqa yuklaşlari"))
+            BarAction(Icons.Rounded.VideoLibrary, tr("Video"), videoActive, onVideos, setSource, tr("Video yuklaşlari"))
         }
+    }
+}
+
+/** Pastki panel amali: ikonka + qisqa yozuv (tanish belgi), 56x52dp tegiş maydoni, bosilganda yumşoq kichrayiş. */
+@Composable
+private fun BarAction(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    badge: Int,
+    onClick: () -> Unit,
+    source: MutableInteractionSource,
+    description: String,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Column(
+        modifier = Modifier
+            .width(56.dp)
+            .height(52.dp)
+            .pressScale(source)
+            .clip(RoundedCornerShape(18.dp))
+            .background(scheme.onSurface.copy(alpha = 0.07f))
+            .clickable(interactionSource = source, indication = androidx.compose.foundation.LocalIndication.current, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = description },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        BadgedBox(badge = { if (badge > 0) Badge { Text("$badge") } }) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = scheme.onSurface)
+        }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = scheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -1265,13 +1277,18 @@ private fun EmptyState() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        androidx.compose.foundation.Image(
-            bitmap = androidx.compose.ui.graphics.ImageBitmap.imageResource(uz.vohid.vport.R.drawable.vohid_logo),
-            contentDescription = null,
-            modifier = Modifier.size(132.dp),
-            // Piksel uslubi tiniq qolishi uchun yumshatilmaydi
-            filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
-        )
+        Box(
+            modifier = Modifier.size(172.dp).glass(CircleShape, tint = MaterialTheme.colorScheme.primaryContainer, tintAlpha = 0.35f),
+            contentAlignment = Alignment.Center,
+        ) {
+            androidx.compose.foundation.Image(
+                bitmap = androidx.compose.ui.graphics.ImageBitmap.imageResource(uz.vohid.vport.R.drawable.vohid_logo),
+                contentDescription = null,
+                modifier = Modifier.size(124.dp),
+                // Piksel uslubi tiniq qolishi uchun yumshatilmaydi
+                filterQuality = androidx.compose.ui.graphics.FilterQuality.None,
+            )
+        }
         Spacer(Modifier.height(4.dp))
         Text(tr("Havola qöşing"), style = MaterialTheme.typography.titleMedium)
         Text(
@@ -1280,6 +1297,17 @@ private fun EmptyState() {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp),
             textAlign = TextAlign.Center,
+        )
+        Text(
+            text = "YouTube · Instagram · TikTok · Facebook · Pinterest",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .glass(RoundedCornerShape(50), tintAlpha = 0.5f)
+                .padding(horizontal = 14.dp, vertical = 8.dp),
         )
     }
 }

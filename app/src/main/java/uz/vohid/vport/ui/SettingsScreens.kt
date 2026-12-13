@@ -230,7 +230,9 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (isGlass()) Modifier.glass(RoundedCornerShape(20.dp)) else Modifier),
             placeholder = { Text(tr("Sozlamalardan qidiriş")) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
@@ -240,6 +242,10 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             },
             singleLine = true,
             shape = RoundedCornerShape(20.dp),
+            colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                unfocusedBorderColor = if (isGlass()) Color.Transparent else MaterialTheme.colorScheme.outline,
+            ),
         )
         val results = remember(query) { SettingsIndex.search(query) }
         if (query.isNotBlank()) {
@@ -288,6 +294,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Notifications,
+                tile = TileColors.Pink,
                 title = tr("Bildirişnomalar"),
                 subtitle = tr("Xabarlar · jim soatlar · tebraniş"),
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
@@ -296,11 +303,12 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Palette,
+                tile = TileColors.Violet,
                 title = tr("Taşqi köriniş"),
                 subtitle = buildString {
                     append(settings.themeMode.label)
                     append(" · ").append(settings.accent.label)
-                    if (settings.amoled) append(tr(" · AMOLED"))
+                    if (settings.amoled && settings.designStyle != uz.vohid.vport.data.DesignStyle.GLASS) append(tr(" · AMOLED"))
                 },
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
                 changed = "appearance" in changedPages,
@@ -308,6 +316,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Download,
+                tile = TileColors.Green,
                 title = tr("Yuklaş va xotira"),
                 subtitle = tr("Video · tarmoq · fayllar · xotira"),
                 onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
@@ -316,6 +325,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Shield,
+                tile = TileColors.Blue,
                 title = tr("Maxfiylik va qulf"),
                 subtitle = tr("Inkognito · qulf · tarix"),
                 onClick = { onNavigate(SettingsRoutes.PRIVACY) },
@@ -323,6 +333,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Memory,
+                tile = TileColors.Teal,
                 title = tr("Yuklovçi va yangilaniş"),
                 subtitle = tr("Yangilaş · muammolarni tekşiriş"),
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
@@ -331,6 +342,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Info,
+                tile = TileColors.Amber,
                 title = tr("Ilova haqida"),
                 subtitle = tr("Versiya {0} · yangilanişlar", BuildConfig.VERSION_NAME),
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },
@@ -340,7 +352,10 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         TextButton(
             onClick = { confirmAll = true },
             enabled = changedPages.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            colors = androidx.compose.material3.ButtonDefaults.textButtonColors(
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
         ) { Text(tr("Hamma sozlamalarni standartga qaytariş")) }
         if (confirmAll) {
             androidx.compose.material3.AlertDialog(

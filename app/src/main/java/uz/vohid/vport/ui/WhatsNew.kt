@@ -64,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -78,6 +79,23 @@ data class ChangeEntry(val id: String, val title: String, val date: String?, val
 /** "Yangiliklar" ro'yxati. Yangi yozuv qo'shilganda [LATEST_ID] o'zgaradi va belgi (nuqta) yana chiqadi. */
 object Changelog {
     val entries: List<ChangeEntry> = listOf(
+        ChangeEntry(
+            id = "v1.5.1",
+            title = tr("Versiya 1.5.1"),
+            date = tr("13-dekabr 2026"),
+            items = listOf(
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    tr("31 ta fon uslubi"),
+                    tr("Taşqi köriniş › Fon uslubida Kun va Tun rejimli fonlar, rang fonga moslanadi. Defolt: Qora va oq"),
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    tr("Birinçi oçilişda dizayn tanlovi"),
+                    tr("Klassik yoki Liquid Glass; Liquid Glass yaxşilandi, pastdagi tizim tugmalari yaşirin"),
+                ),
+            ),
+        ),
         ChangeEntry(
             id = "v1.5.0",
             title = tr("Versiya 1.5.0"),
@@ -433,29 +451,41 @@ private fun shortText(text: String): String {
 fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { onSeen() }
     val scheme = MaterialTheme.colorScheme
+    // Bir vaqtda faqat bittasi ochiq: yangisini ochsangiz, oldingisi yopiladi
+    var openId by remember { mutableStateOf<String?>(Changelog.LATEST_ID) }
     // To'liq ekranli oyna: pastga surib bo'lmaydi. ✕ yoki orqaga tugmasi yopadi.
     androidx.compose.ui.window.Dialog(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-        androidx.compose.material3.Surface(modifier = Modifier.fillMaxSize(), color = scheme.surface) {
+        EdgeToEdgeDialogWindow()
+        val dark = scheme.surface.luminance() < 0.5f
+        androidx.compose.material3.Surface(
+            modifier = if (isGlass()) Modifier.fillMaxSize().bgStyleBackground(LocalBgStyle.current, dark) else Modifier.fillMaxSize(),
+            color = if (isGlass()) Color.Transparent else scheme.surface,
+        ) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(
                     Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(tr("Yangiliklar"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text(tr("Yangiliklar"), style = MaterialTheme.typography.headlineSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, modifier = Modifier.weight(1f))
                     androidx.compose.material3.IconButton(onClick = onDismiss) {
                         Icon(Icons.Rounded.Close, contentDescription = tr("Yopiş"), tint = scheme.onSurfaceVariant)
                     }
                 }
                 LazyColumn(
                     modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     itemsIndexed(Changelog.entries, key = { _, e -> e.id }, contentType = { _, _ -> "entry" }) { _, entry ->
-                        EntryCard(entry, isLatest = entry.id == Changelog.LATEST_ID)
+                        EntryCard(
+                            entry,
+                            isLatest = entry.id == Changelog.LATEST_ID,
+                            open = openId == entry.id,
+                            onToggle = { openId = if (openId == entry.id) null else entry.id },
+                        )
                     }
                 }
             }
@@ -464,21 +494,19 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier = Modifier) {
+private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, open: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     // Faqat oxirgi versiya ochiq, eskilari yopiq
-    var open by remember { mutableStateOf(isLatest) }
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(scheme.surfaceContainer)
+            .then(if (isGlass()) Modifier.glass(RoundedCornerShape(20.dp)) else Modifier.clip(RoundedCornerShape(20.dp)).background(scheme.surfaceContainer))
             .animateContentSize(),
     ) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .clickable(role = Role.Button) { open = !open }
+                .clickable(role = Role.Button) { onToggle() }
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

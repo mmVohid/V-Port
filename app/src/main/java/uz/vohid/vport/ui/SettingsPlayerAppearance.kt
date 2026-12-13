@@ -140,6 +140,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -207,36 +209,64 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
             }
         }
 
-        SectionLabel(tr("Aksent rangi"))
-        SettingsCard {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    uz.vohid.vport.data.AccentColor.entries.forEach { accent ->
-                        AccentSwatch(
-                            accent = accent,
-                            selected = settings.accent == accent,
-                            onClick = { vm.setAccent(accent) },
-                        )
+        if (settings.designStyle == uz.vohid.vport.data.DesignStyle.GLASS) {
+            SectionLabel(tr("Fon uslubi"))
+            SettingsCard {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                    FlowRow(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        uz.vohid.vport.data.BackgroundStyle.entries.forEach { style ->
+                            BgStyleTile(style, settings.bgStyle == style) { vm.setBgStyle(style) }
+                        }
                     }
+                    Text(
+                        text = settings.bgStyle.label,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
-                Text(
-                    text = settings.accent.label,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+            }
+            Caption(tr("Har uslub Kun va Tun rejimida alohida körinadi, tugma va belgilar rangi fonga moslanadi"))
+        } else {
+            SectionLabel(tr("Aksent rangi"))
+            SettingsCard {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        uz.vohid.vport.data.AccentColor.entries.forEach { accent ->
+                            AccentSwatch(
+                                accent = accent,
+                                selected = settings.accent == accent,
+                                onClick = { vm.setAccent(accent) },
+                            )
+                        }
+                    }
+                    Text(
+                        text = settings.accent.label,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Caption(tr("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi"))
+
+        }
+
+        // Liquid Glass'da fon gradient bölgani uçun sof qora (AMOLED) bu uslubda yöq
+        if (settings.designStyle != uz.vohid.vport.data.DesignStyle.GLASS) {
+            SectionLabel(tr("Qoronği rejim"))
+            SettingsCard {
+                SwitchRow(
+                    icon = Icons.Rounded.DarkMode,
+                    title = tr("Toza qora (AMOLED)"),
+                    subtitle = tr("Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi"),
+                    checked = settings.amoled,
+                    onChange = vm::setAmoled,
                 )
             }
-        }
-        Caption(tr("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi"))
-
-        SectionLabel(tr("Qoronği rejim"))
-        SettingsCard {
-            SwitchRow(
-                icon = Icons.Rounded.DarkMode,
-                title = tr("Toza qora (AMOLED)"),
-                subtitle = tr("Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi"),
-                checked = settings.amoled,
-                onChange = vm::setAmoled,
-            )
         }
     }
 }
@@ -362,6 +392,37 @@ private fun LanguageCard() {
                     modifier = Modifier.fillMaxWidth().padding(16.dp).heightIn(min = 48.dp),
                 ) { Text(tr("Qayta işga tuşirib qöllaş")) }
             }
+        }
+    }
+}
+
+/** Fon uslubi namunasi: joriy Kun/Tun rejimidagi ko'rinişi, tanlangani halqa va ✓ bilan ajraladi. */
+@Composable
+internal fun BgStyleTile(style: uz.vohid.vport.data.BackgroundStyle, selected: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val dark = scheme.surface.luminance() < 0.5f
+    val shape = RoundedCornerShape(16.dp)
+    val ring by animateColorAsState(if (selected) scheme.primary else scheme.outlineVariant, label = "bgRing")
+    val accent = uz.vohid.vport.ui.BgSpecs.palette(style, dark)?.accent ?: scheme.primary
+    Box(
+        Modifier
+            .size(width = 72.dp, height = 96.dp)
+            .clip(shape)
+            .bgStyleBackground(style, dark)
+            .border(if (selected) 3.dp else 1.dp, ring, shape)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = style.label },
+    ) {
+        Box(
+            Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp).size(14.dp).clip(CircleShape).background(accent)
+                .border(1.5.dp, Color.White.copy(alpha = 0.85f), CircleShape),
+        )
+        if (selected) {
+            Icon(
+                Icons.Rounded.Check, contentDescription = null, tint = Color.White,
+                modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(18.dp).clip(CircleShape)
+                    .background(scheme.primary).padding(2.dp),
+            )
         }
     }
 }
