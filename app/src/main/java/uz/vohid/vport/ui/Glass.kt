@@ -76,7 +76,7 @@ fun Modifier.glass(
     val dark = scheme.surface.luminance() < 0.5f
     if (LocalDesignStyle.current == DesignStyle.GLASS) {
         // Liquid Glass: sutdek yarim shaffof sirt va yorug' chegara
-        val fill = if (dark) Color.White.copy(alpha = 0.035f) else Color.White.copy(alpha = 0.16f)
+        val fill = Color.Transparent // 100% shaffof sirt: faqat chegara va yaltiroq qoladi
         val rim = remember(dark) {
             if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.58f), Color.White.copy(alpha = 0.14f)))
             else Brush.linearGradient(listOf(Color.White.copy(alpha = 1f), Color(0x3D2F3A5A)))
