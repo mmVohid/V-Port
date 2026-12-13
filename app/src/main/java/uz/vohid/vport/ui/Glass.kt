@@ -111,22 +111,22 @@ fun isGlass(): Boolean = LocalDesignStyle.current == DesignStyle.GLASS
 fun Modifier.glassBackground(dark: Boolean): Modifier = this.drawBehind {
     val w = size.width
     val h = size.height
-    // Apple uslubidagi «mesh» fon: past to'yinganlikdagi uchta yumshoq nur (ko'k, lavanda, shaftoli/yashil)
-    val base = if (dark) listOf(Color(0xFF0A1330), Color(0xFF060B1C), Color(0xFF050914))
-    else listOf(Color(0xFFEAF1FF), Color(0xFFF4F5FD), Color(0xFFF7F2F8))
+    // «Iliq quyosh çiqişi» fon: mercan, atirgul va binafşa nurlar (qorongıda uzum rangi asosida)
+    val base = if (dark) listOf(Color(0xFF1E0F2E), Color(0xFF12081E), Color(0xFF0D0615))
+    else listOf(Color(0xFFFFF1E6), Color(0xFFFFF6F3), Color(0xFFF8F0FA))
     drawRect(Brush.verticalGradient(base))
-    val blue = if (dark) Color(0x663B7BFF) else Color(0x4D6EB6FF)
-    val violet = if (dark) Color(0x4D6D4BE0) else Color(0x40BBA6FF)
-    val warm = if (dark) Color(0x33129C8A) else Color(0x40FFC8B8)
-    drawRect(Brush.radialGradient(listOf(blue, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 0.95f))
-    drawRect(Brush.radialGradient(listOf(violet, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 0.95f))
-    drawRect(Brush.radialGradient(listOf(warm, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.05f))
+    val coral = if (dark) Color(0x66FF7A59) else Color(0x66FFB07C)
+    val rose = if (dark) Color(0x4DE0457B) else Color(0x40FF9DB4)
+    val violet = if (dark) Color(0x4D6B4BDE) else Color(0x40C1A6FF)
+    drawRect(Brush.radialGradient(listOf(coral, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(rose, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(violet, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.05f))
 }
 
-// Apple tizim ranglari: ko'k, yashil, to'q sariq, pushti, binafsha, indigo
+// Plitka ranglari: mercan, yashil, atirgul, binafsha, firuza, amber
 private val TILE_COLORS = listOf(
-    Color(0xFF0A7CFF), Color(0xFF2FB650), Color(0xFFFF9500),
-    Color(0xFFFF375F), Color(0xFFAF52DE), Color(0xFF5E5CE6),
+    Color(0xFFFF7A45), Color(0xFF2FB650), Color(0xFFFF375F),
+    Color(0xFFAF52DE), Color(0xFF30B0C7), Color(0xFFF5A623),
 )
 
 /** Liquid Glass: qator ikonkasi uchun rangli «plitka» rangi (har bir ikonka uchun bir xil, tasodifsiz). */
