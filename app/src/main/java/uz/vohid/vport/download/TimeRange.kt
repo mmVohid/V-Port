@@ -1,5 +1,7 @@
 package uz.vohid.vport.download
 
+import uz.vohid.vport.tr
+
 /** Videoning bir qismini yuklash uchun vaqt kiritish va tekshirish (yt-dlp --download-sections). */
 object TimeRange {
     /** "1:20", "01:02:03" yoki "90" (soniya) ni soniyaga aylantiradi; noto'g'ri bo'lsa null. */
