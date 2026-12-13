@@ -76,7 +76,7 @@ fun Modifier.glass(
         val fill = if (dark) Color.White.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.62f)
         val rim = remember(dark) {
             if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.32f), Color.White.copy(alpha = 0.08f)))
-            else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.95f), Color.White.copy(alpha = 0.35f)))
+            else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.95f), Color(0x2A2F3A5A)))
         }
         // Yuqori chetda yumshoq yaltiroq (specular) nur: sirtga chuqurlik beradi
         val sheen = remember(dark) {
@@ -111,16 +111,16 @@ fun isGlass(): Boolean = LocalDesignStyle.current == DesignStyle.GLASS
 fun Modifier.glassBackground(dark: Boolean): Modifier = this.drawBehind {
     val w = size.width
     val h = size.height
-    // «Ko'k» fon: to'yingan ko'k gradient va üç yumşoq nur (osmon ko'ki, binafşa, firuza)
-    val base = if (dark) listOf(Color(0xFF2A5FE0), Color(0xFF1F46B8), Color(0xFF16358F))
-    else listOf(Color(0xFFDCEAFF), Color(0xFFEAF2FF), Color(0xFFE0ECFF))
+    // «Yoruğ şisha» fon: neytral kumuş/slate gradient va yumşoq sovuq nurlar (rang kontentdan e'tiborni tortmaydi)
+    val base = if (dark) listOf(Color(0xFF414857), Color(0xFF343A47), Color(0xFF2A2F3A))
+    else listOf(Color(0xFFF4F6FA), Color(0xFFEEF1F7), Color(0xFFE9EDF4))
     drawRect(Brush.verticalGradient(base))
-    val sky = if (dark) Color(0x665AA8FF) else Color(0x667DB4FF)
-    val violet = if (dark) Color(0x558A7CFF) else Color(0x40B9A8FF)
-    val cyan = if (dark) Color(0x4022D3EE) else Color(0x408FE3F2)
-    drawRect(Brush.radialGradient(listOf(sky, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 0.95f))
-    drawRect(Brush.radialGradient(listOf(violet, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 0.95f))
-    drawRect(Brush.radialGradient(listOf(cyan, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.05f))
+    val blue = if (dark) Color(0x4D7C93C4) else Color(0x55B7C7E6)
+    val white = if (dark) Color(0x33B8B3E0) else Color(0x99FFFFFF)
+    val silver = if (dark) Color(0x335E8FA8) else Color(0x40D5D0EA)
+    drawRect(Brush.radialGradient(listOf(blue, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(white, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(silver, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.05f))
 }
 
 private val TILE_COLORS = listOf(
