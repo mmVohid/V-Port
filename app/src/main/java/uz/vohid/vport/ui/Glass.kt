@@ -111,20 +111,22 @@ fun isGlass(): Boolean = LocalDesignStyle.current == DesignStyle.GLASS
 fun Modifier.glassBackground(dark: Boolean): Modifier = this.drawBehind {
     val w = size.width
     val h = size.height
-    val base = if (dark) listOf(Color(0xFF0B1F52), Color(0xFF070E26), Color(0xFF06101F))
-    else listOf(Color(0xFFE6EFFF), Color(0xFFF3F4FF), Color(0xFFEEF5FF))
+    // Apple uslubidagi «mesh» fon: past to'yinganlikdagi uchta yumshoq nur (ko'k, lavanda, shaftoli/yashil)
+    val base = if (dark) listOf(Color(0xFF0A1330), Color(0xFF060B1C), Color(0xFF050914))
+    else listOf(Color(0xFFEAF1FF), Color(0xFFF4F5FD), Color(0xFFF7F2F8))
     drawRect(Brush.verticalGradient(base))
-    val violet = if (dark) Color(0x553B34C8) else Color(0x40A78BFA)
-    val blue = if (dark) Color(0x55214AD6) else Color(0x3360A5FA)
-    val teal = if (dark) Color(0x44138A78) else Color(0x3367E8C4)
-    drawRect(Brush.radialGradient(listOf(blue, Color.Transparent), center = Offset(w * 0.3f, 0f), radius = w * 0.9f))
-    drawRect(Brush.radialGradient(listOf(violet, Color.Transparent), center = Offset(w * 0.98f, h * 0.38f), radius = w * 0.95f))
-    drawRect(Brush.radialGradient(listOf(teal, Color.Transparent), center = Offset(w * 0.05f, h), radius = w * 1.0f))
+    val blue = if (dark) Color(0x663B7BFF) else Color(0x4D6EB6FF)
+    val violet = if (dark) Color(0x4D6D4BE0) else Color(0x40BBA6FF)
+    val warm = if (dark) Color(0x33129C8A) else Color(0x40FFC8B8)
+    drawRect(Brush.radialGradient(listOf(blue, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(violet, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(warm, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.05f))
 }
 
+// Apple tizim ranglari: ko'k, yashil, to'q sariq, pushti, binafsha, indigo
 private val TILE_COLORS = listOf(
-    Color(0xFF7C5CFF), Color(0xFFF5A623), Color(0xFF22C58B),
-    Color(0xFF3B82F6), Color(0xFFEC4899), Color(0xFF14B8A6),
+    Color(0xFF0A7CFF), Color(0xFF2FB650), Color(0xFFFF9500),
+    Color(0xFFFF375F), Color(0xFFAF52DE), Color(0xFF5E5CE6),
 )
 
 /** Liquid Glass: qator ikonkasi uchun rangli «plitka» rangi (har bir ikonka uchun bir xil, tasodifsiz). */
