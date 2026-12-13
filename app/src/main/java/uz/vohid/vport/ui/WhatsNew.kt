@@ -80,6 +80,23 @@ data class ChangeEntry(val id: String, val title: String, val date: String?, val
 object Changelog {
     val entries: List<ChangeEntry> = listOf(
         ChangeEntry(
+            id = "v1.5.2",
+            title = tr("Versiya 1.5.2"),
+            date = tr("13-dekabr 2026"),
+            items = listOf(
+                ChangeItem(
+                    Icons.Rounded.Shield,
+                    tr("Tuzatişlar va maxfiylik"),
+                    tr("Pauza endi yarim faylni saqlaydi; cookie va tarix zaxira nusxaga tuşmaydi; yuklovçilar tekşirib yangilanadi"),
+                ),
+                ChangeItem(
+                    Icons.Rounded.Tune,
+                    tr("Qulaylik"),
+                    tr("Tizim tugmalari doim körinadi, ruxsatlar avval tuşuntiriladi, 10 ta fonda yozuv aniqroq"),
+                ),
+            ),
+        ),
+        ChangeEntry(
             id = "v1.5.1",
             title = tr("Versiya 1.5.1"),
             date = tr("13-dekabr 2026"),

@@ -2,7 +2,7 @@
 
 Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynasida körinadi.
 
-## Keyingi versiya
+## Versiya 1.5.2 (13-dekabr 2026)
 
 ### Tuzatişlar
 
