@@ -112,6 +112,7 @@ internal fun SettingsGuideSheet(onDismiss: () -> Unit, onOpen: (String) -> Unit)
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
+        EdgeToEdgeDialogWindow()
         val glassOn = isGlass()
         val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
         Surface(
