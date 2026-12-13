@@ -866,7 +866,7 @@ private fun FloatingBar(
                     interactionSource = pasteSource,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
+                        .heightIn(min = 52.dp)
                         .pressScale(pasteSource),
                 ) {
                     Icon(Icons.Rounded.ContentPaste, contentDescription = null)
@@ -885,7 +885,7 @@ private fun FloatingBar(
                     interactionSource = downloadSource,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
+                        .heightIn(min = 52.dp)
                         .pressScale(downloadSource),
                 ) {
                     Icon(Icons.Rounded.Download, contentDescription = null)
@@ -916,7 +916,7 @@ private fun BarAction(
     Column(
         modifier = Modifier
             .width(56.dp)
-            .height(52.dp)
+            .heightIn(min = 52.dp)
             .pressScale(source)
             .clip(RoundedCornerShape(18.dp))
             .background(scheme.onSurface.copy(alpha = 0.07f))

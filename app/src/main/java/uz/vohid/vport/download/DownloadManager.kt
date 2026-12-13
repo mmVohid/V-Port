@@ -15,6 +15,8 @@ import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -357,7 +359,7 @@ object DownloadManager {
     }
 
     private fun launchJob(id: String) {
-        jobs[id] = scope.launch {
+        val job = scope.launch(start = CoroutineStart.LAZY) {
             try {
                 acquireSlot(id)
                 try {
@@ -366,9 +368,12 @@ object DownloadManager {
                     releaseSlot()
                 }
             } finally {
-                jobs.remove(id)
+                // Faqat o'z yozuvi o'chiriladi: tez "Pauza → Davom etish"da yangi ishning yozuvi qolishi kerak
+                jobs.remove(id, coroutineContext[Job])
             }
         }
+        jobs[id] = job
+        job.start()
     }
 
     /** Bo'sh joy chiqquncha kutadi. Chegara sozlamalardan o'qiladi, shuning uchun o'zgarsa darrov hisobga olinadi. */
@@ -555,8 +560,8 @@ object DownloadManager {
                 mutate(id) { it.copy(status = Status.FAILED, error = friendlyError(e), errorDetail = errorReport(e)) }
             }
         } finally {
-            // Xato bo'lsa yarim fayllar saqlanadi: "Qayta urinish" qolgan joyidan davom etadi
-            if (get(id)?.status != Status.FAILED) {
+            // Xato yoki pauzada yarim fayllar saqlanadi: davom ettirilganda qolgan joyidan yuklanadi
+            if (shouldDiscardTemp(get(id))) {
                 dir.deleteRecursively()
                 attempts.remove(id)
             }

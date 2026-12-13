@@ -230,6 +230,13 @@ class DownloadService : Service() {
             }
             .build()
 
+    /** Android 15+: dataSync xizmati vaqt chegarasiga yetsa, to'xtamasa tizim ilovani yiqitadi. */
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        DownloadManager.items.value.filter { it.isActive }.forEach { DownloadManager.pause(it.id) }
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
     override fun onDestroy() {
         scope.cancel()
         super.onDestroy()

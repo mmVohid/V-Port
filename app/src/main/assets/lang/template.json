@@ -100,7 +100,6 @@
  "Butun playlistni yuklaş": "",
  "Bölimni bossangiz, şu yerga ötasiz. Qidiruv ham bor.": "",
  "Böş joy": "",
- "Connection reset": "",
  "Cookieʼlarni avtomatik boşqariş": "",
  "Darrov": "",
  "Dastur maxfiyligi": "",
@@ -301,9 +300,7 @@
  "Navbat · {0} ta": "",
  "Navbatni boşqariş": "",
  "Nega video yuklanmadi?": "",
- "Network is unreachable": "",
  "Nima yangi (GitHub)": "",
- "No address associated": "",
  "Nom yoki muallif böyiça qidiring, tartiblang. Faylni uzoq bosib bir neçtasini tanlang va birdan ulaşing yoki öçiring": "",
  "Nom yoki muallif böyiça qidiriş": "",
  "Nomaʼlum xato": "",
@@ -514,7 +511,6 @@
  "Ulaşiş uçun fayl yöq": "",
  "Ulaşiş uçun ilova topilmadi": "",
  "Ulaşişda «Tezkor yuklaş» ni tanlasangiz, ilova oçilmasdan fonda yuklanadi: video bölsa MP4, rasm post bölsa barça rasmlar. «Tezkor musiqa yuklaş» MP3 yuklaydi. «Ilovani oçiş» havolani ilovaga qöyadi.": "",
- "Unable to resolve host": "",
  "Uyqu taymeri": "",
  "Uzun": "",
  "Uzun sahifalarda ikkinçi darajali bölimlar yiğiladi, nomlar oddiylaştirildi. Sarlavhadagi «?» tugmasi har bir bölim nima uçunligini körsatadi. Pastda «Hamma sozlamalarni standartga qaytariş» tugmasi bor": "",
@@ -827,5 +823,6 @@
  "31 ta fon uslubi": "",
  "Taşqi köriniş › Fon uslubida Kun va Tun rejimli fonlar, rang fonga moslanadi. Defolt: Qora va oq": "",
  "Birinçi oçilişda dizayn tanlovi": "",
- "Klassik yoki Liquid Glass; Liquid Glass yaxşilandi, pastdagi tizim tugmalari yaşirin": ""
+ "Klassik yoki Liquid Glass; Liquid Glass yaxşilandi, pastdagi tizim tugmalari yaşirin": "",
+ "Fayl nazorat yiğindisi mos kelmadi": ""
 }
