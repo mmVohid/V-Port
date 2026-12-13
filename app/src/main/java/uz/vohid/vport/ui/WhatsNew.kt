@@ -434,6 +434,8 @@ private fun shortText(text: String): String {
 fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { onSeen() }
     val scheme = MaterialTheme.colorScheme
+    // Bir vaqtda faqat bittasi ochiq: yangisini ochsangiz, oldingisi yopiladi
+    var openId by remember { mutableStateOf<String?>(Changelog.LATEST_ID) }
     // To'liq ekranli oyna: pastga surib bo'lmaydi. ✕ yoki orqaga tugmasi yopadi.
     androidx.compose.ui.window.Dialog(
         onDismissRequest = onDismiss,
@@ -461,7 +463,12 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     itemsIndexed(Changelog.entries, key = { _, e -> e.id }, contentType = { _, _ -> "entry" }) { _, entry ->
-                        EntryCard(entry, isLatest = entry.id == Changelog.LATEST_ID)
+                        EntryCard(
+                            entry,
+                            isLatest = entry.id == Changelog.LATEST_ID,
+                            open = openId == entry.id,
+                            onToggle = { openId = if (openId == entry.id) null else entry.id },
+                        )
                     }
                 }
             }
@@ -470,10 +477,9 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier = Modifier) {
+private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, open: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     // Faqat oxirgi versiya ochiq, eskilari yopiq
-    var open by remember { mutableStateOf(isLatest) }
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -483,7 +489,7 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier 
         Row(
             Modifier
                 .fillMaxWidth()
-                .clickable(role = Role.Button) { open = !open }
+                .clickable(role = Role.Button) { onToggle() }
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
