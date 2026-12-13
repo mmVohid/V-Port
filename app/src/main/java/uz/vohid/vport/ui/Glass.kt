@@ -118,9 +118,9 @@ fun Modifier.glassBackground(dark: Boolean): Modifier = this.drawBehind {
     val base = if (dark) listOf(Color(0xFF414857), Color(0xFF343A47), Color(0xFF2A2F3A))
     else listOf(Color(0xFFF4F6FA), Color(0xFFEEF1F7), Color(0xFFE9EDF4))
     drawRect(Brush.verticalGradient(base))
-    val blue = if (dark) Color(0x99244FC0) else Color(0x55B7C7E6)
-    val white = if (dark) Color(0x99204BC8) else Color(0x402F63DD) // oq nur o'rniga toq ko'k nur
-    val silver = if (dark) Color(0x801A3FA0) else Color(0x40D5D0EA)
+    val blue = if (dark) Color(0xCC12307F) else Color(0x55B7C7E6)
+    val white = if (dark) Color(0xCC102C80) else Color(0x402F63DD) // oq nur o'rniga toq ko'k nur
+    val silver = if (dark) Color(0xB30E2468) else Color(0x40D5D0EA)
     drawRect(Brush.radialGradient(listOf(blue, Color.Transparent), center = Offset(w * 0.25f, 0f), radius = w * 1.1f))
     drawRect(Brush.radialGradient(listOf(white, Color.Transparent), center = Offset(w * 1.0f, h * 0.40f), radius = w * 1.1f))
     drawRect(Brush.radialGradient(listOf(silver, Color.Transparent), center = Offset(w * 0.0f, h * 1.0f), radius = w * 1.2f))
