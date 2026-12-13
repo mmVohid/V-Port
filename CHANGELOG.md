@@ -2,6 +2,12 @@
 
 Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynasida körinadi.
 
+## Kelgusi versiya
+
+### Liquid Glass dizayn
+
+- **Yangi dizayn uslubi.** Yumşoq gradient fon, şaffof «şisha» kartalar, rangli ikonka plitkalari va yumaloq tugmalar. «Taşqi köriniş → Dizayn uslubi»da «Klassik» bilan almaştirilişi mumkin
+
 ## Versiya 1.4.0 (12-dekabr 2026)
 
 ### Sozlamalar ixçamlaştirildi

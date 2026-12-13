@@ -2,6 +2,12 @@ package uz.vohid.vport.data
 
 import androidx.compose.runtime.Immutable
 
+/** Ilovaning dizayn uslubi: oddiy (Klassik) yoki shaffof gradientli (Liquid Glass). */
+enum class DesignStyle(val label: String) {
+    CLASSIC("Klassik"),
+    GLASS("Liquid Glass"),
+}
+
 enum class ThemeMode(val label: String) {
     SYSTEM("Tizim"),
     LIGHT("Yoruğ"),
@@ -161,6 +167,7 @@ data class AppSettings(
     /** Oxirgi ko'rilgan "Yangiliklar" yozuvi (yangi yozuv chiqsa, belgi qayta paydo bo'ladi). */
     val changelogSeen: String = "",
     val accent: AccentColor = AccentColor.MONO,
+    val designStyle: DesignStyle = DesignStyle.GLASS,
     /** Qorong'i rejimda fon sof qora (AMOLED). */
     val amoled: Boolean = false,
     val doneVibration: DoneVibration = DoneVibration.SHORT,
@@ -207,7 +214,7 @@ fun AppSettings.changedPages(): Set<String> {
         ) add("comfort")
         if (musicQuality != d.musicQuality || musicCover != d.musicCover) add("music")
         if (playerSpeed != d.playerSpeed || playerRepeat != d.playerRepeat || playerShuffle != d.playerShuffle) add("player")
-        if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled) add("appearance")
+        if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled || designStyle != d.designStyle) add("appearance")
         if (extraArgs.isNotBlank() || ytdlpChannel != d.ytdlpChannel) add("engine")
     }
 }

@@ -295,12 +295,13 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val modes = uz.vohid.vport.data.NetworkMode.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     modes.forEachIndexed { i, mode ->
                         SegmentedButton(
                             selected = settings.networkMode == mode,
                             onClick = { vm.setNetworkMode(mode) },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            shape = glassItemShape(i, modes.size),
+                            colors = glassSegmentedColors(),
                             icon = {},
                         ) {
                             Text(
@@ -338,12 +339,13 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                     }
                 }
                 val counts = listOf(1, 2, 3)
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     counts.forEachIndexed { i, n ->
                         SegmentedButton(
                             selected = settings.maxParallel == n,
                             onClick = { vm.setMaxParallel(n) },
-                            shape = SegmentedButtonDefaults.itemShape(i, counts.size),
+                            shape = glassItemShape(i, counts.size),
+                            colors = glassSegmentedColors(),
                             icon = {},
                         ) { Text("$n ta", maxLines = 1) }
                     }
@@ -390,12 +392,13 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
                         )
                     }
                 }
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     uz.vohid.vport.data.FRAGMENT_OPTIONS.forEachIndexed { i, n ->
                         SegmentedButton(
                             selected = settings.fragmentThreads == n,
                             onClick = { vm.setFragmentThreads(n) },
-                            shape = SegmentedButtonDefaults.itemShape(i, uz.vohid.vport.data.FRAGMENT_OPTIONS.size),
+                            shape = glassItemShape(i, uz.vohid.vport.data.FRAGMENT_OPTIONS.size),
+                            colors = glassSegmentedColors(),
                             icon = {},
                         ) { Text(if (n == 4) "4 (tavsiya)" else "$n", maxLines = 1) }
                     }
@@ -433,12 +436,13 @@ fun DownloadSettingsScreen(vm: SettingsViewModel, page: String, onBack: () -> Un
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val bulkModes = uz.vohid.vport.data.BulkMode.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     bulkModes.forEachIndexed { i, mode ->
                         SegmentedButton(
                             selected = settings.bulkMode == mode,
                             onClick = { vm.setBulkMode(mode) },
-                            shape = SegmentedButtonDefaults.itemShape(i, bulkModes.size),
+                            shape = glassItemShape(i, bulkModes.size),
+                            colors = glassSegmentedColors(),
                             icon = {},
                         ) { Text(mode.label, maxLines = 1) }
                     }

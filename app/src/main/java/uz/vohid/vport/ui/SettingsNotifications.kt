@@ -248,7 +248,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Tugaş tebranişi", style = MaterialTheme.typography.bodyLarge)
                 val modes = uz.vohid.vport.data.DoneVibration.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     modes.forEachIndexed { i, mode ->
                         SegmentedButton(
                             selected = settings.doneVibration == mode,
@@ -256,7 +256,8 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                                 vm.setDoneVibration(mode)
                                 uz.vohid.vport.download.VibrationPlayer.play(context, mode)
                             },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            shape = glassItemShape(i, modes.size),
+                            colors = glassSegmentedColors(),
                             icon = {},
                         ) { Text(mode.label, maxLines = 1) }
                     }

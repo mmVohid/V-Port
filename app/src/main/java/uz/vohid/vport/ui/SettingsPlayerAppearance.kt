@@ -164,6 +164,23 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
     SettingsPage(title = "Taşqi köriniş", onBack = onBack, onReset = { vm.resetPage("appearance") }, changed = "appearance" in settings.changedPages()) {
         SettingsCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("Dizayn uslubi", style = MaterialTheme.typography.titleMedium)
+                androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
+                    uz.vohid.vport.data.DesignStyle.entries.forEachIndexed { i, st ->
+                        androidx.compose.material3.SegmentedButton(
+                            selected = settings.designStyle == st,
+                            onClick = { vm.setDesignStyle(st) },
+                            shape = glassItemShape(i, uz.vohid.vport.data.DesignStyle.entries.size),
+                            colors = glassSegmentedColors(),
+                            icon = {},
+                        ) { Text(st.label, maxLines = 1) }
+                    }
+                }
+            }
+        }
+
+        SettingsCard {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Rang mavzusi", style = MaterialTheme.typography.titleMedium)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ThemeMode.entries.forEach { mode ->

@@ -293,14 +293,17 @@ internal fun SettingsPage(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            androidx.compose.material3.TopAppBar(
-                title = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
-                    }
-                },
-                actions = {
+            val glassBar = isGlass()
+            val barTitle: @Composable () -> Unit = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+            val barNav: @Composable () -> Unit = {
+                IconButton(
+                    onClick = onBack,
+                    modifier = if (glassBar) Modifier.padding(start = 8.dp).glass(CircleShape) else Modifier,
+                ) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Orqaga")
+                }
+            }
+            val barActions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
                     extraActions?.invoke(this)
                     if (onReset != null) {
                         IconButton(onClick = { confirmReset = true }) {
@@ -309,13 +312,20 @@ internal fun SettingsPage(
                             }
                         }
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                    scrolledContainerColor = Color.Transparent,
-                ),
-                scrollBehavior = scroll,
+            }
+            val barColors = TopAppBarDefaults.topAppBarColors(
+                containerColor = Color.Transparent,
+                scrolledContainerColor = Color.Transparent,
             )
+            if (glassBar) {
+                androidx.compose.material3.CenterAlignedTopAppBar(
+                    title = barTitle, navigationIcon = barNav, actions = barActions, colors = barColors, scrollBehavior = scroll,
+                )
+            } else {
+                androidx.compose.material3.TopAppBar(
+                    title = barTitle, navigationIcon = barNav, actions = barActions, colors = barColors, scrollBehavior = scroll,
+                )
+            }
         },
     ) { pad ->
         Box(Modifier.fillMaxSize()) {
@@ -409,6 +419,26 @@ internal fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
 /** Qator boshidagi doira ichidagi ikonka: barcha sahifalarda bir xil o'lcham. */
 @Composable
 internal fun RowIcon(icon: ImageVector) {
+    if (isGlass()) {
+        // Liquid Glass: yumshoq rangli plitka ichida rangli ikonka
+        val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+        val c = tileColorFor(icon)
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(c.copy(alpha = if (dark) 0.26f else 0.16f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                icon,
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                tint = if (dark) androidx.compose.ui.graphics.lerp(c, Color.White, 0.3f) else c,
+            )
+        }
+        return
+    }
     Box(
         modifier = Modifier
             .size(40.dp)

@@ -64,7 +64,7 @@ internal val SETTINGS_GUIDE = listOf(
     GuideSection(
         Icons.Rounded.Palette, "Taşqi köriniş",
         "Ilova qanday körinişi.",
-        listOf("Tema", "Asosiy rang", "AMOLED"),
+        listOf("Dizayn uslubi", "Tema", "Asosiy rang", "AMOLED"),
         SettingsRoutes.APPEARANCE,
     ),
     GuideSection(

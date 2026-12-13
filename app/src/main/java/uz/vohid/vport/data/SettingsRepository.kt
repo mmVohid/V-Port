@@ -67,6 +67,7 @@ class SettingsRepository(private val context: Context) {
         val CHANGELOG_SEEN = stringPreferencesKey("changelog_seen")
         val ACCENT = stringPreferencesKey("accent_color")
         val AMOLED = booleanPreferencesKey("amoled")
+        val DESIGN_STYLE = stringPreferencesKey("design_style")
         val DONE_VIBRATION = stringPreferencesKey("done_vibration")
         val LATEST_ETAG = stringPreferencesKey("latest_etag")
         val DISMISSED_VERSION = stringPreferencesKey("dismissed_version")
@@ -128,6 +129,7 @@ class SettingsRepository(private val context: Context) {
             changelogSeen = p[Keys.CHANGELOG_SEEN] ?: "",
             accent = p[Keys.ACCENT].toEnum(AccentColor.MONO),
             amoled = p[Keys.AMOLED] ?: false,
+            designStyle = p[Keys.DESIGN_STYLE].toEnum(DesignStyle.GLASS),
             doneVibration = p[Keys.DONE_VIBRATION].toEnum(DoneVibration.SHORT),
             latestEtag = p[Keys.LATEST_ETAG],
             dismissedVersion = p[Keys.DISMISSED_VERSION],
@@ -189,6 +191,7 @@ class SettingsRepository(private val context: Context) {
     suspend fun touchUpdateCheck() = context.dataStore.edit {
         it[Keys.LAST_APP_UPDATE_CHECK] = System.currentTimeMillis()
     }
+    suspend fun setDesignStyle(d: DesignStyle) = context.dataStore.edit { it[Keys.DESIGN_STYLE] = d.name }
     suspend fun setAccent(a: AccentColor) = context.dataStore.edit { it[Keys.ACCENT] = a.name }
     suspend fun setAmoled(on: Boolean) = context.dataStore.edit { it[Keys.AMOLED] = on }
     suspend fun setDoneVibration(v: DoneVibration) = context.dataStore.edit { it[Keys.DONE_VIBRATION] = v.name }
@@ -238,7 +241,7 @@ class SettingsRepository(private val context: Context) {
             )
             "music" -> listOf(Keys.MUSIC_QUALITY, Keys.MUSIC_COVER)
             "player" -> listOf(Keys.PLAYER_SPEED, Keys.PLAYER_REPEAT, Keys.PLAYER_SHUFFLE)
-            "appearance" -> listOf(Keys.THEME, Keys.ACCENT, Keys.AMOLED)
+            "appearance" -> listOf(Keys.THEME, Keys.ACCENT, Keys.AMOLED, Keys.DESIGN_STYLE)
             "engine" -> listOf(Keys.EXTRA_ARGS, Keys.YTDLP_CHANNEL, Keys.YTDLP_NIGHTLY)
             else -> emptyList()
         }

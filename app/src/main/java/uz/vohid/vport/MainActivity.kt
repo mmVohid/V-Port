@@ -101,9 +101,11 @@ class MainActivity : FragmentActivity() {
         val shared = SettingsRepository.shared(applicationContext)
         setContent {
             val settings by shared.collectAsStateWithLifecycle()
-            VPortTheme(themeMode = settings.themeMode, accent = settings.accent, amoled = settings.amoled) {
-                GlassScaffold {
-                    AppRoot(sharedUrl = sharedUrl, onSharedConsumed = { sharedUrl = null })
+            VPortTheme(themeMode = settings.themeMode, accent = settings.accent, amoled = settings.amoled, glass = settings.designStyle == uz.vohid.vport.data.DesignStyle.GLASS) {
+                androidx.compose.runtime.CompositionLocalProvider(uz.vohid.vport.ui.LocalDesignStyle provides settings.designStyle) {
+                    GlassScaffold {
+                        AppRoot(sharedUrl = sharedUrl, onSharedConsumed = { sharedUrl = null })
+                    }
                 }
             }
         }

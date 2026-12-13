@@ -206,12 +206,13 @@ fun PrivacyScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                     Text("Yuklaşlar tarixini saqlaş", style = MaterialTheme.typography.bodyLarge)
                 }
                 val options = uz.vohid.vport.data.Retention.entries
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     options.forEachIndexed { i, r ->
                         SegmentedButton(
                             selected = settings.historyRetention == r,
                             onClick = { vm.setRetention(r) },
-                            shape = SegmentedButtonDefaults.itemShape(i, options.size),
+                            shape = glassItemShape(i, options.size),
+                            colors = glassSegmentedColors(),
                             icon = {},
                         ) { Text(r.label, maxLines = 1) }
                     }

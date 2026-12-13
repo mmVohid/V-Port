@@ -19,6 +19,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.layout.padding
+import uz.vohid.vport.data.DesignStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -34,7 +39,11 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun GlassScaffold(content: @Composable BoxScope.() -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxSize().background(scheme.surface)) {
+    val glass = LocalDesignStyle.current == DesignStyle.GLASS
+    val dark = scheme.surface.luminance() < 0.5f
+    val amoled = dark && scheme.surface == Color.Black
+    val bg = if (glass && !amoled) Modifier.glassBackground(dark) else Modifier.background(scheme.surface)
+    Box(Modifier.fillMaxSize().then(bg)) {
         CompositionLocalProvider(LocalContentColor provides scheme.onSurface) {
             Box(Modifier.fillMaxSize(), content = content)
         }
@@ -62,6 +71,15 @@ fun Modifier.glass(
 ): Modifier {
     val scheme = MaterialTheme.colorScheme
     val dark = scheme.surface.luminance() < 0.5f
+    if (LocalDesignStyle.current == DesignStyle.GLASS) {
+        // Liquid Glass: sutdek yarim shaffof sirt va yorug' chegara
+        val fill = if (dark) Color.White.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.62f)
+        val rim = remember(dark) {
+            if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.05f)))
+            else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.95f), Color.White.copy(alpha = 0.35f)))
+        }
+        return this.clip(shape).background(fill).border(1.dp, rim, shape)
+    }
     // Chegara gradienti har qayta chizishda emas, faqat mavzu o'zgarganda yasaladi
     val rimBrush = remember(dark) {
         val rim = if (dark) Color.White else Color.Black
@@ -77,3 +95,63 @@ fun Modifier.glass(
 @Composable
 fun glassCardColors(content: Color = Color.Unspecified) =
     CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = content)
+
+
+/** Ilovaning dizayn uslubi (Klassik yoki Liquid Glass). */
+val LocalDesignStyle = staticCompositionLocalOf { DesignStyle.GLASS }
+
+@Composable
+fun isGlass(): Boolean = LocalDesignStyle.current == DesignStyle.GLASS
+
+/** Yumshoq gradient fon: yuqoridan pastga ko'k-binafsha tus va ikkita nur. */
+fun Modifier.glassBackground(dark: Boolean): Modifier = this.drawBehind {
+    val w = size.width
+    val h = size.height
+    val base = if (dark) listOf(Color(0xFF0B1F52), Color(0xFF070E26), Color(0xFF06101F))
+    else listOf(Color(0xFFE6EFFF), Color(0xFFF3F4FF), Color(0xFFEEF5FF))
+    drawRect(Brush.verticalGradient(base))
+    val violet = if (dark) Color(0x553B34C8) else Color(0x40A78BFA)
+    val blue = if (dark) Color(0x55214AD6) else Color(0x3360A5FA)
+    val teal = if (dark) Color(0x44138A78) else Color(0x3367E8C4)
+    drawRect(Brush.radialGradient(listOf(blue, Color.Transparent), center = Offset(w * 0.3f, 0f), radius = w * 0.9f))
+    drawRect(Brush.radialGradient(listOf(violet, Color.Transparent), center = Offset(w * 0.98f, h * 0.38f), radius = w * 0.95f))
+    drawRect(Brush.radialGradient(listOf(teal, Color.Transparent), center = Offset(w * 0.05f, h), radius = w * 1.0f))
+}
+
+private val TILE_COLORS = listOf(
+    Color(0xFF7C5CFF), Color(0xFFF5A623), Color(0xFF22C58B),
+    Color(0xFF3B82F6), Color(0xFFEC4899), Color(0xFF14B8A6),
+)
+
+/** Liquid Glass: qator ikonkasi uchun rangli «plitka» rangi (har bir ikonka uchun bir xil, tasodifsiz). */
+fun tileColorFor(icon: androidx.compose.ui.graphics.vector.ImageVector): Color =
+    TILE_COLORS[(icon.name.hashCode() and 0x7fffffff) % TILE_COLORS.size]
+
+/** Segment tugmalar: Liquid Glass'da to'liq yumaloq, ramkasiz «tabletka». */
+@Composable
+fun glassItemShape(index: Int, count: Int): Shape =
+    if (isGlass()) RoundedCornerShape(50) else androidx.compose.material3.SegmentedButtonDefaults.itemShape(index, count)
+
+@Composable
+fun glassSegmentedColors(): androidx.compose.material3.SegmentedButtonColors {
+    if (!isGlass()) return androidx.compose.material3.SegmentedButtonDefaults.colors()
+    val scheme = MaterialTheme.colorScheme
+    val none = Color.Transparent
+    return androidx.compose.material3.SegmentedButtonDefaults.colors(
+        activeContainerColor = scheme.secondaryContainer,
+        activeContentColor = scheme.onSecondaryContainer,
+        activeBorderColor = none,
+        inactiveContainerColor = none,
+        inactiveContentColor = scheme.onSurfaceVariant,
+        inactiveBorderColor = none,
+    )
+}
+
+/** Segment qatori orqasidagi yumaloq «yo'l» (faqat Liquid Glass'da). */
+@Composable
+fun Modifier.segmentTrack(): Modifier =
+    if (isGlass()) this
+        .clip(RoundedCornerShape(50))
+        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
+        .padding(4.dp)
+    else this

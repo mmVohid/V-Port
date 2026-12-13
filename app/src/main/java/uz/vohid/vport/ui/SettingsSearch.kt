@@ -44,6 +44,7 @@ object SettingsIndex {
         SettingsEntry("Yuklaşlarni qulflaş", "Maxfiylik", SettingsRoutes.PRIVACY, "qulf pin barmoq izi parol biometrik himoya", section = "Qulf"),
         SettingsEntry("Mavzu: yoruğ yoki qoronği", "Taşqi köriniş", SettingsRoutes.APPEARANCE, "mavzu tema qoronği yoruğ dark"),
         SettingsEntry("Aksent rangi", "Taşqi köriniş", SettingsRoutes.APPEARANCE, "rang aksent kök yaşil", section = "Aksent rangi"),
+        SettingsEntry("Dizayn uslubi (Klassik, Liquid Glass)", "Taşqi köriniş", SettingsRoutes.APPEARANCE, "liquid glass shisha klassik uslub dizayn"),
         SettingsEntry("AMOLED (sof qora fon)", "Taşqi köriniş", SettingsRoutes.APPEARANCE, "amoled qora fon", section = "Qoronği rejim"),
         SettingsEntry("Yangilaniş kanali (Barqaror / Nightly / Master)", "Yuklovçi va yangilaniş", SettingsRoutes.ENGINE, "kanal nightly master barqaror stable yt-dlp", section = "Yangilaniş kanali"),
         SettingsEntry("Oldingi yt-dlp versiyasiga qaytiş", "Yuklovçi va yangilaniş", SettingsRoutes.ENGINE, "qaytiş rollback eski versiya yt-dlp", section = "Yangilaniş kanali"),

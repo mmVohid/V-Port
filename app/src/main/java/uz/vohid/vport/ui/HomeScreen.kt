@@ -618,12 +618,13 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             // Tur: video (MP4) yoki faqat ovoz (MP3). Tanlov faqat shu yuklash uchun
-            androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                 listOf(uz.vohid.vport.data.MediaFormat.MP4 to "Video", uz.vohid.vport.data.MediaFormat.MP3 to "Musiqa").forEachIndexed { i, (f, label) ->
                     SegmentedButton(
                         selected = ui.format == f,
                         onClick = { vm.setFormat(f) },
-                        shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, 2),
+                        shape = glassItemShape(i, 2),
+                        colors = glassSegmentedColors(),
                         icon = {},
                     ) {
                         // Ikona va yozuv bitta qatorda: aks holda ustma-ust tushadi
