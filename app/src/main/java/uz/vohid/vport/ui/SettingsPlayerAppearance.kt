@@ -167,7 +167,7 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
                 Text("Dizayn uslubi", style = MaterialTheme.typography.titleMedium)
                 androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().segmentTrack()) {
                     uz.vohid.vport.data.DesignStyle.entries.forEachIndexed { i, st ->
-                        androidx.compose.material3.SegmentedButton(
+                        SegmentedButton(
                             selected = settings.designStyle == st,
                             onClick = { vm.setDesignStyle(st) },
                             shape = glassItemShape(i, uz.vohid.vport.data.DesignStyle.entries.size),
