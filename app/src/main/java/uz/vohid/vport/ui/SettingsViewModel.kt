@@ -156,7 +156,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             }
             val current = uz.vohid.vport.BuildConfig.VERSION_NAME
             val message = when {
-                latest == null -> "Tekşirib bölmadi. Internetni tekşiring"
+                latest == null -> tr("Tekşirib bölmadi. Internetni tekşiring")
                 else -> {
                     when {
                         uz.vohid.vport.update.UpdateChecker.isNewer(latest.version, current) ->
