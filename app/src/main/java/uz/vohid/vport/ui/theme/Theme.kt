@@ -178,7 +178,7 @@ fun VPortTheme(
     }
     val scheme = remember(dark, accent, amoled, glass) {
         var s = if (dark) DarkColors else LightColors
-        if (dark && amoled) s = pureBlack(s) else if (glass) s = glassTint(s, dark)
+        if (glass) s = glassTint(s, dark) else if (dark && amoled) s = pureBlack(s)
         accent.argb?.let { s = withAccent(s, Color(it), dark) }
         s
     }

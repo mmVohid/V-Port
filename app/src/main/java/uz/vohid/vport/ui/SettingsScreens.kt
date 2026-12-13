@@ -300,7 +300,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
                 subtitle = buildString {
                     append(settings.themeMode.label)
                     append(" · ").append(settings.accent.label)
-                    if (settings.amoled) append(tr(" · AMOLED"))
+                    if (settings.amoled && settings.designStyle != uz.vohid.vport.data.DesignStyle.GLASS) append(tr(" · AMOLED"))
                 },
                 onClick = { onNavigate(SettingsRoutes.APPEARANCE) },
                 changed = "appearance" in changedPages,

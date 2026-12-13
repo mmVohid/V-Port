@@ -228,15 +228,18 @@ fun AppearanceScreen(vm: SettingsViewModel, onBack: () -> Unit) {
         }
         Caption(tr("Tugmalar, jarayon çiziqlari va belgilar şu rangda körinadi"))
 
-        SectionLabel(tr("Qoronği rejim"))
-        SettingsCard {
-            SwitchRow(
-                icon = Icons.Rounded.DarkMode,
-                title = tr("Toza qora (AMOLED)"),
-                subtitle = tr("Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi"),
-                checked = settings.amoled,
-                onChange = vm::setAmoled,
-            )
+        // Liquid Glass'da fon gradient bölgani uçun sof qora (AMOLED) bu uslubda yöq
+        if (settings.designStyle != uz.vohid.vport.data.DesignStyle.GLASS) {
+            SectionLabel(tr("Qoronği rejim"))
+            SettingsCard {
+                SwitchRow(
+                    icon = Icons.Rounded.DarkMode,
+                    title = tr("Toza qora (AMOLED)"),
+                    subtitle = tr("Qoronği rejimda fon sof qora böladi. OLED ekranda batareya tejaydi"),
+                    checked = settings.amoled,
+                    onChange = vm::setAmoled,
+                )
+            }
         }
     }
 }
