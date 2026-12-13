@@ -168,7 +168,7 @@ internal fun CategoryGroup(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-internal fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit, changed: Boolean = false) {
+internal fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit, changed: Boolean = false, tile: Color? = null) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -177,18 +177,19 @@ internal fun CategoryRow(icon: ImageVector, title: String, subtitle: String, onC
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val glassTile = isGlass()
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primaryContainer),
+                .clip(if (glassTile) RoundedCornerShape(14.dp) else CircleShape)
+                .background(if (glassTile) (tile ?: tileColorFor(icon)) else MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 icon,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                tint = if (glassTile) Color.White else MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
         Spacer(Modifier.width(16.dp))

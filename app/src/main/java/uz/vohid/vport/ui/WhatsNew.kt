@@ -64,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -438,13 +439,17 @@ fun WhatsNewSheet(onSeen: () -> Unit, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-        androidx.compose.material3.Surface(modifier = Modifier.fillMaxSize(), color = scheme.surface) {
+        val dark = scheme.surface.luminance() < 0.5f
+        androidx.compose.material3.Surface(
+            modifier = if (isGlass()) Modifier.fillMaxSize().glassBackground(dark) else Modifier.fillMaxSize(),
+            color = if (isGlass()) Color.Transparent else scheme.surface,
+        ) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(
                     Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(tr("Yangiliklar"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text(tr("Yangiliklar"), style = MaterialTheme.typography.headlineSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, modifier = Modifier.weight(1f))
                     androidx.compose.material3.IconButton(onClick = onDismiss) {
                         Icon(Icons.Rounded.Close, contentDescription = tr("Yopiş"), tint = scheme.onSurfaceVariant)
                     }
@@ -471,8 +476,7 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, modifier: Modifier 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(scheme.surfaceContainer)
+            .then(if (isGlass()) Modifier.glass(RoundedCornerShape(20.dp)) else Modifier.clip(RoundedCornerShape(20.dp)).background(scheme.surfaceContainer))
             .animateContentSize(),
     ) {
         Row(

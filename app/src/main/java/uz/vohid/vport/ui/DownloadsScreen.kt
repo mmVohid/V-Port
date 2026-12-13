@@ -18,6 +18,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.runtime.remember
 import uz.vohid.vport.download.Status
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.graphicsLayer
@@ -107,11 +110,12 @@ fun DownloadsScreen(
     var query by rememberSaveable { mutableStateOf("") }
     var searching by rememberSaveable { mutableStateOf(false) }
     var sort by rememberSaveable { mutableStateOf(SortMode.NEW) }
+    var statusFilter by rememberSaveable { mutableStateOf(0) }
     var selected by remember { mutableStateOf(emptySet<String>()) }
     var confirmDelete by remember { mutableStateOf(false) }
     var deleteFiles by remember { mutableStateOf(false) }
-    val ordered = remember(items, queue, sort, query) {
-        orderForScreen(items, queue, sort).filter { matchesQuery(it, query) }
+    val ordered = remember(items, queue, sort, query, statusFilter) {
+        orderForScreen(items, queue, sort).filter { matchesQuery(it, query) && matchesStatus(it, statusFilter) }
     }
     // Tugaganlar sana bo'yicha guruhlanadi (nom bo'yicha tartibda guruh sarlavhalari kerak emas)
     val rows: List<Any> = remember(ordered, sort) {
@@ -235,9 +239,7 @@ fun DownloadsScreen(
                         modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Orqaga"))
-                        }
+                        GlassBackButton(onClick = onBack)
                         Text(
                             text = if (isPhoto) tr("Rasm") else if (isMusic) tr("Musiqa") else "Video",
                             style = MaterialTheme.typography.headlineSmall,
@@ -245,14 +247,6 @@ fun DownloadsScreen(
                             maxLines = 1,
                             modifier = Modifier.weight(1f).padding(start = 4.dp),
                         )
-                        if (items.isNotEmpty()) {
-                            IconButton(onClick = {
-                                searching = !searching
-                                if (!searching) query = ""
-                            }) {
-                                Icon(Icons.Rounded.Search, contentDescription = tr("Qidiriş"))
-                            }
-                        }
                         var moreMenu by remember { mutableStateOf(false) }
                         if (items.isNotEmpty()) {
                             Box {
@@ -293,13 +287,14 @@ fun DownloadsScreen(
                         }
                     }
                 }
-                AnimatedVisibility(visible = searching && !selectionMode) {
+                AnimatedVisibility(visible = items.isNotEmpty() && !selectionMode) {
                     androidx.compose.material3.OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 4.dp)
+                            .then(if (isGlass()) Modifier.glass(RoundedCornerShape(20.dp)) else Modifier)
                             .focusRequester(searchFocus),
                         placeholder = { Text(tr("Nom yoki muallif böyiça qidiriş")) },
                         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
@@ -310,7 +305,29 @@ fun DownloadsScreen(
                         },
                         singleLine = true,
                         shape = RoundedCornerShape(20.dp),
+                        colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                            unfocusedBorderColor = if (isGlass()) Color.Transparent else MaterialTheme.colorScheme.outline,
+                        ),
                     )
+                }
+                AnimatedVisibility(visible = items.isNotEmpty() && !selectionMode) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .padding(horizontal = 16.dp, vertical = 2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        listOf(tr("Hammasi"), tr("Tayyor"), tr("Jarayonda"), tr("Xato")).forEachIndexed { i, label ->
+                            androidx.compose.material3.FilterChip(
+                                selected = statusFilter == i,
+                                onClick = { statusFilter = i },
+                                label = { Text(label) },
+                                shape = RoundedCornerShape(50),
+                            )
+                        }
+                    }
                 }
             }
         },
@@ -322,14 +339,19 @@ fun DownloadsScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Box(
-                        Modifier.size(88.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+                        Modifier
+                            .size(104.dp)
+                            .then(
+                                if (isGlass()) Modifier.glass(CircleShape, tint = MaterialTheme.colorScheme.primaryContainer, tintAlpha = 0.4f)
+                                else Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+                            ),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             Icons.Rounded.CloudDownload,
                             contentDescription = null,
-                            modifier = Modifier.size(44.dp),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(48.dp),
+                            tint = if (isGlass()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
                     Text(if (isPhoto) tr("Hozirça rasm yöq") else if (isMusic) tr("Hozirça musiqa yöq") else tr("Hozirça video yöq"), style = MaterialTheme.typography.titleMedium)
@@ -339,6 +361,10 @@ fun DownloadsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                     )
+                    androidx.compose.material3.FilledTonalButton(
+                        onClick = onBack,
+                        modifier = Modifier.padding(top = 8.dp).heightIn(min = 48.dp),
+                    ) { Text(tr("Havola qöşiş")) }
                 }
             }
         } else {
@@ -607,4 +633,13 @@ private fun DragHandleBox(onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: (
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+
+/** Holat filtri: 0 hammasi, 1 tayyor, 2 jarayonda (navbat va yuklanayotgan), 3 xato yoki bekor qilingan. */
+private fun matchesStatus(item: DownloadItem, filter: Int): Boolean = when (filter) {
+    1 -> item.status == Status.DONE
+    2 -> item.status == Status.QUEUED || item.status == Status.RUNNING
+    3 -> item.status == Status.FAILED || item.status == Status.CANCELED
+    else -> true
 }

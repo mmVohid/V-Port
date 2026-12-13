@@ -288,6 +288,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         CategoryGroup {
             CategoryRow(
                 icon = Icons.Rounded.Notifications,
+                tile = TileColors.Pink,
                 title = tr("Bildirişnomalar"),
                 subtitle = tr("Xabarlar · jim soatlar · tebraniş"),
                 onClick = { onNavigate(SettingsRoutes.DL_COMFORT) },
@@ -296,6 +297,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Palette,
+                tile = TileColors.Violet,
                 title = tr("Taşqi köriniş"),
                 subtitle = buildString {
                     append(settings.themeMode.label)
@@ -308,6 +310,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Download,
+                tile = TileColors.Green,
                 title = tr("Yuklaş va xotira"),
                 subtitle = tr("Video · tarmoq · fayllar · xotira"),
                 onClick = { onNavigate(SettingsRoutes.DOWNLOAD) },
@@ -316,6 +319,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Shield,
+                tile = TileColors.Blue,
                 title = tr("Maxfiylik va qulf"),
                 subtitle = tr("Inkognito · qulf · tarix"),
                 onClick = { onNavigate(SettingsRoutes.PRIVACY) },
@@ -323,6 +327,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Memory,
+                tile = TileColors.Teal,
                 title = tr("Yuklovçi va yangilaniş"),
                 subtitle = tr("Yangilaş · muammolarni tekşiriş"),
                 onClick = { onNavigate(SettingsRoutes.ENGINE) },
@@ -331,6 +336,7 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             CategoryDivider()
             CategoryRow(
                 icon = Icons.Rounded.Info,
+                tile = TileColors.Amber,
                 title = tr("Ilova haqida"),
                 subtitle = tr("Versiya {0} · yangilanişlar", BuildConfig.VERSION_NAME),
                 onClick = { onNavigate(SettingsRoutes.ABOUT) },

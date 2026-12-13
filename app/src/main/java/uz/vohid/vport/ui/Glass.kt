@@ -23,6 +23,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.Icons
 import uz.vohid.vport.data.DesignStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -160,3 +163,32 @@ fun Modifier.segmentTrack(): Modifier =
         .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
         .padding(4.dp)
     else this
+
+
+/** Bo'lim plitkalari uchun aniq ranglar (har bir bo'lim o'z rangida: tez topiladi). */
+object TileColors {
+    val Blue = Color(0xFF3B82F6)
+    val Pink = Color(0xFFEC4899)
+    val Green = Color(0xFF22C58B)
+    val Amber = Color(0xFFF59E0B)
+    val Violet = Color(0xFF8B5CF6)
+    val Teal = Color(0xFF14B8A6)
+}
+
+/** Orqaga tugmasi: Liquid Glass'da shisha doira (Sozlamalar bilan bir xil), Klassikda oddiy ikonka. */
+@Composable
+fun GlassBackButton(onClick: () -> Unit) {
+    val btn: @Composable () -> Unit = {
+        androidx.compose.material3.IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
+            androidx.compose.material3.Icon(
+                Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = uz.vohid.vport.tr("Orqaga"),
+            )
+        }
+    }
+    if (isGlass()) {
+        Box(Modifier.size(48.dp).glass(androidx.compose.foundation.shape.CircleShape, tintAlpha = 0.5f)) { btn() }
+    } else {
+        btn()
+    }
+}

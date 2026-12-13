@@ -449,6 +449,7 @@ private fun StatusBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, c
 @Composable
 private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
     val scheme = MaterialTheme.colorScheme
+    val fileMeta = rememberFileMeta(item)
     val (text, color) = when (item.status) {
         Status.QUEUED -> (if (queuePos != null) "Navbatda · $queuePos-örin" else "Navbatda") to scheme.onSurfaceVariant
         Status.RUNNING -> {
@@ -464,6 +465,7 @@ private fun StatusLine(item: DownloadItem, queuePos: Int? = null) {
         } else {
             // Ixcham meta: fayl yo'li emas, foydali ma'lumot (yo'l "Tafsilotlar"da)
             listOfNotNull(
+                fileMeta,
                 item.detail.takeIf { it.isNotBlank() },
                 item.sectionLabel,
                 when (item.format) {
