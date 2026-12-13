@@ -422,22 +422,15 @@ internal fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 internal fun RowIcon(icon: ImageVector) {
     if (isGlass()) {
-        // Liquid Glass: yumshoq rangli plitka ichida rangli ikonka
-        val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-        val c = tileColorFor(icon)
+        // Liquid Glass: to'q rangli plitka + oq ikonka (bosh sahifadagi bo'lim plitkalari bilan bir xil)
         Box(
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(c.copy(alpha = if (dark) 0.26f else 0.16f)),
+                .clip(RoundedCornerShape(12.dp))
+                .background(tileColorFor(icon)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                icon,
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                tint = if (dark) androidx.compose.ui.graphics.lerp(c, Color.White, 0.3f) else c,
-            )
+            Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = Color.White)
         }
         return
     }

@@ -850,7 +850,7 @@ private fun FloatingBar(
     Row(
         modifier = Modifier
             .navigationBarsPadding()
-            .padding(horizontal = side, vertical = 12.dp)
+            .padding(start = side, end = side, top = 12.dp, bottom = 16.dp)
             .fillMaxWidth()
             .glass(RoundedCornerShape(32.dp), tintAlpha = 0.88f)
             // Eng tiniq shishada ro'yxat tepasidan o'tayotgan kontent ustida ham tugmalar o'qilishi uchun yengil fon

@@ -230,7 +230,9 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (isGlass()) Modifier.glass(RoundedCornerShape(20.dp)) else Modifier),
             placeholder = { Text(tr("Sozlamalardan qidiriş")) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
@@ -240,6 +242,10 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
             },
             singleLine = true,
             shape = RoundedCornerShape(20.dp),
+            colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                unfocusedBorderColor = if (isGlass()) Color.Transparent else MaterialTheme.colorScheme.outline,
+            ),
         )
         val results = remember(query) { SettingsIndex.search(query) }
         if (query.isNotBlank()) {
@@ -346,7 +352,10 @@ fun SettingsMainScreen(vm: SettingsViewModel, onNavigate: (String) -> Unit, onBa
         TextButton(
             onClick = { confirmAll = true },
             enabled = changedPages.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            colors = androidx.compose.material3.ButtonDefaults.textButtonColors(
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
         ) { Text(tr("Hamma sozlamalarni standartga qaytariş")) }
         if (confirmAll) {
             androidx.compose.material3.AlertDialog(

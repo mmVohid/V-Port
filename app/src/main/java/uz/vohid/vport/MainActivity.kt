@@ -11,6 +11,9 @@ import androidx.compose.material.icons.rounded.Cookie
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import android.os.Bundle
 import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.setContent
@@ -95,6 +98,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        hideNavigationBar()
         // Ilova qayta yaratilganda (tema, til, jarayon o'chishi) eski ulashilgan havola qayta ishlanmasin
         if (savedInstanceState == null) handleIntent(intent)
 
@@ -109,6 +113,18 @@ class MainActivity : FragmentActivity() {
                 }
             }
         }
+    }
+
+    /** Pastdagi navigatsiya tugmalari yaşiriladi; pastdan yuqoriga surilsa vaqtincha çiqadi. */
+    private fun hideNavigationBar() {
+        val c = WindowCompat.getInsetsController(window, window.decorView)
+        c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        c.hide(WindowInsetsCompat.Type.navigationBars())
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideNavigationBar()
     }
 
     // Android 11 va undan eski: ijro paytida ilovadan chiqilsa, video ekran ustiga o'tadi (12+ da avtomatik)

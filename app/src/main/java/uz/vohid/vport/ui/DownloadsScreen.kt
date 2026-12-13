@@ -236,7 +236,7 @@ fun DownloadsScreen(
                     }
                 } else {
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp),
+                        modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         GlassBackButton(onClick = onBack)
@@ -245,7 +245,7 @@ fun DownloadsScreen(
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
-                            modifier = Modifier.weight(1f).padding(start = 4.dp),
+                            modifier = Modifier.weight(1f).padding(start = 12.dp),
                         )
                         var moreMenu by remember { mutableStateOf(false) }
                         if (items.isNotEmpty()) {

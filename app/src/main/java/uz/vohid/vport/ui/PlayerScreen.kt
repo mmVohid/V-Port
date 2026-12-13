@@ -137,7 +137,8 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
         insetsController?.isAppearanceLightStatusBars = false
         insetsController?.isAppearanceLightNavigationBars = false
         onDispose {
-            insetsController?.show(WindowInsetsCompat.Type.systemBars())
+            insetsController?.show(WindowInsetsCompat.Type.statusBars())
+            insetsController?.hide(WindowInsetsCompat.Type.navigationBars())
             prevStatus?.let { insetsController.isAppearanceLightStatusBars = it }
             prevNav?.let { insetsController.isAppearanceLightNavigationBars = it }
             activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
@@ -151,7 +152,8 @@ fun PlayerScreen(id: String, onBack: () -> Unit) {
                 c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                 c.hide(WindowInsetsCompat.Type.systemBars())
             } else {
-                c.show(WindowInsetsCompat.Type.systemBars())
+                c.show(WindowInsetsCompat.Type.statusBars())
+                c.hide(WindowInsetsCompat.Type.navigationBars())
             }
         }
     }
