@@ -131,7 +131,7 @@ class SettingsRepository(private val context: Context) {
             accent = p[Keys.ACCENT].toEnum(AccentColor.MONO),
             amoled = p[Keys.AMOLED] ?: false,
             designStyle = p[Keys.DESIGN_STYLE].toEnum(DesignStyle.GLASS),
-            bgStyle = p[Keys.BG_STYLE].toEnum(BackgroundStyle.DEFAULT),
+            bgStyle = p[Keys.BG_STYLE].toEnum(BackgroundStyle.QORAOQ),
             doneVibration = p[Keys.DONE_VIBRATION].toEnum(DoneVibration.SHORT),
             latestEtag = p[Keys.LATEST_ETAG],
             dismissedVersion = p[Keys.DISMISSED_VERSION],
@@ -245,7 +245,7 @@ class SettingsRepository(private val context: Context) {
             "music" -> listOf(Keys.MUSIC_QUALITY, Keys.MUSIC_COVER)
             "player" -> listOf(Keys.PLAYER_SPEED, Keys.PLAYER_REPEAT, Keys.PLAYER_SHUFFLE)
             "appearance" -> listOf(Keys.THEME, Keys.ACCENT, Keys.AMOLED, Keys.DESIGN_STYLE, Keys.BG_STYLE)
-            "engine" -> listOf(Keys.EXTRA_ARGS, Keys.YTDLP_CHANNEL, Keys.YTDLP_NIGHTLY)
+            "engine" -> listOf(Keys.EXTRA_ARGS, Keys.YTDLP_CHANNEL, Keys.YTDLP_NIGHTLY, Keys.AUTO_UPDATE)
             else -> emptyList()
         }
         keys.forEach { p.remove(it) }

@@ -51,6 +51,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -187,6 +192,61 @@ private fun OnboardingDialog(onAccept: () -> Unit, onSkip: () -> Unit) {
     )
 }
 
+/** Birinchi ochilişda dizayn uslubi tanlanadi; tanlov darhol qöllanadi (jonli körinadi). */
+@Composable
+private fun DesignChoiceDialog(
+    selected: uz.vohid.vport.data.DesignStyle,
+    onSelect: (uz.vohid.vport.data.DesignStyle) -> Unit,
+    onContinue: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = {},
+        shape = RoundedCornerShape(28.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
+        title = { Text(tr("Dizayn uslubi")) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    tr("Keyin Sozlamalar → Taşqi körinişdan özgartiriş mumkin."),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                uz.vohid.vport.data.DesignStyle.entries.forEach { style ->
+                    val on = style == selected
+                    val shape = RoundedCornerShape(16.dp)
+                    val glass = style == uz.vohid.vport.data.DesignStyle.GLASS
+                    androidx.compose.foundation.layout.Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 72.dp)
+                            .clip(shape)
+                            .border(
+                                if (on) 3.dp else 1.dp,
+                                if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                shape,
+                            )
+                            .selectable(selected = on, role = androidx.compose.ui.semantics.Role.RadioButton) { onSelect(style) }
+                            .padding(16.dp),
+                    ) {
+                        Column {
+                            Text(
+                                if (glass) "Liquid Glass" else tr("Klassik"),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                if (glass) tr("Şaffof sirt va yoruğ çegaralar") else tr("Oddiy, tekis rangli kartalar"),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { Button(onClick = onContinue, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr("Davom etiş")) } },
+    )
+}
+
 @Composable
 private fun PermissionRow(icon: ImageVector, title: String, text: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -246,7 +306,15 @@ private fun AppRoot(sharedUrl: String?, onSharedConsumed: () -> Unit) {
             }
         }
     }
-    if (onboarding && step >= 2) {
+    var designPicked by rememberSaveable { mutableStateOf(false) }
+    if (onboarding && step >= 2 && !designPicked) {
+        DesignChoiceDialog(
+            selected = settings.designStyle,
+            onSelect = settingsVm::setDesignStyle,
+            onContinue = { designPicked = true },
+        )
+    }
+    if (onboarding && step >= 2 && designPicked) {
         OnboardingDialog(
             onAccept = { settingsVm.finishOnboarding(accepted = true) },
             onSkip = { settingsVm.finishOnboarding(accepted = false) },

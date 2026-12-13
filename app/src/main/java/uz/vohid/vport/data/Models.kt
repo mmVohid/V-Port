@@ -206,7 +206,7 @@ data class AppSettings(
     val accent: AccentColor = AccentColor.MONO,
     val designStyle: DesignStyle = DesignStyle.GLASS,
     /** Liquid Glass fon uslubi (Kun/Tun rejimi «Rang mavzusi»dan). */
-    val bgStyle: BackgroundStyle = BackgroundStyle.DEFAULT,
+    val bgStyle: BackgroundStyle = BackgroundStyle.QORAOQ,
     /** Qorong'i rejimda fon sof qora (AMOLED). */
     val amoled: Boolean = false,
     val doneVibration: DoneVibration = DoneVibration.SHORT,
@@ -254,7 +254,7 @@ fun AppSettings.changedPages(): Set<String> {
         if (musicQuality != d.musicQuality || musicCover != d.musicCover) add("music")
         if (playerSpeed != d.playerSpeed || playerRepeat != d.playerRepeat || playerShuffle != d.playerShuffle) add("player")
         if (themeMode != d.themeMode || accent != d.accent || amoled != d.amoled || designStyle != d.designStyle || bgStyle != d.bgStyle) add("appearance")
-        if (extraArgs.isNotBlank() || ytdlpChannel != d.ytdlpChannel) add("engine")
+        if (extraArgs.isNotBlank() || ytdlpChannel != d.ytdlpChannel || autoUpdateYtdlp != d.autoUpdateYtdlp) add("engine")
     }
 }
 
