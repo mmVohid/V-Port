@@ -112,11 +112,26 @@ private fun pureBlack(base: ColorScheme) = base.copy(
  * «Liquid Glass» palitrasi «Yoruğ şisha»: neytral kumuş-kulrang sirtlar va bitta ko'k aksent; fon kontentdan
  * e'tiborni tortmaydi. Qorongı rejim ham qora emas: yengil grafit-kulrang (slate). Matn kontrasti kamida 4.5:1.
  */
+/** Ikki rangning WCAG kontrast nisbati (1..21). */
+internal fun contrastRatio(a: Color, b: Color): Float {
+    val x = a.luminance()
+    val y = b.luminance()
+    return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+}
+
+/** Aksent ustidagi yozuv rangi: odatdagisi 4.5:1 ga yetmasa, ikkinçisi (oq yoki töq) olinadi. */
+internal fun onAccentFor(accent: Color): Color {
+    val ink = Color(0xFF101418)
+    val usual = if (accent.luminance() > 0.45f) ink else Color.White
+    if (contrastRatio(usual, accent) >= 4.5f) return usual
+    return if (usual == ink) Color.White else ink
+}
+
 /** Fon uslubiga mos ranglar: aksent va sirt rangidan hosil qilingan konteynerlar. */
 private fun styleTint(base: ColorScheme, accent: Color, surface: Color, dark: Boolean): ColorScheme {
     val toward = if (dark) Color.White else Color.Black
     fun mix(f: Float) = lerp(surface, toward, f)
-    val onAccent = if (accent.luminance() > 0.45f) Color(0xFF101418) else Color.White
+    val onAccent = onAccentFor(accent)
     val ink = if (dark) Color(0xFFF4F6FA) else Color(0xFF14171D)
     return base.copy(
         primary = accent,

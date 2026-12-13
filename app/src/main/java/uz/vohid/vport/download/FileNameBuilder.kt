@@ -36,11 +36,11 @@ object FileNameBuilder {
         if (t.isEmpty()) return Check.Bad(tr("Şablon böş"))
         if (t.length > MAX_LENGTH) return Check.Bad(tr("Juda uzun ({0} belgigaça)", MAX_LENGTH))
         t.firstOrNull { it in FORBIDDEN }?.let { return Check.Bad(tr("«{0}» belgisi fayl nomida mumkin emas", it)) }
-        if (t.startsWith(".")) return Check.Bad("Nuqta bilan boşlanmasin")
+        if (t.startsWith(".")) return Check.Bad(tr("Nuqta bilan boşlanmasin"))
         val used = TOKEN_REGEX.findAll(t).map { it.groupValues[1] }.toList()
-        used.firstOrNull { u -> tokens.none { it.key == u } }?.let { return Check.Bad("Nomaʼlum belgi: {$it}") }
+        used.firstOrNull { u -> tokens.none { it.key == u } }?.let { return Check.Bad(tr("Nomaʼlum belgi: {{0}}", it)) }
         // qolgan { yoki } belgilari xato yozilgan shablon
-        if (TOKEN_REGEX.replace(t, "").any { it == '{' || it == '}' }) return Check.Bad("Qavslar notöğri: {title} körinişida yozing")
+        if (TOKEN_REGEX.replace(t, "").any { it == '{' || it == '}' }) return Check.Bad(tr("Qavslar notöğri: {title} körinişida yozing"))
         if ("title" !in used && "id" !in used) return Check.Bad(tr("Kamida {title} yoki {id} bölişi kerak"))
         val out = StringBuilder()
         var last = 0

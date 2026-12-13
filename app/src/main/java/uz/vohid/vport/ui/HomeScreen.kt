@@ -164,10 +164,10 @@ fun HomeScreen(
     if (ui.duplicate) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = vm::dismissDuplicate,
-            title = { Text(if (ui.photo != null) "Bu post avval yuklangan" else "Bu video avval yuklangan") },
+            title = { Text(if (ui.photo != null) tr("Bu post avval yuklangan") else tr("Bu video avval yuklangan")) },
             text = { Text(tr("Şu havola ilgari yuklab olingan. Yana yuklaysizmi?")) },
             confirmButton = {
-                TextButton(onClick = { if (ui.photo != null) vm.downloadPhoto(force = true) else vm.download(force = true) }) { Text("Yana yuklaş") }
+                TextButton(onClick = { if (ui.photo != null) vm.downloadPhoto(force = true) else vm.download(force = true) }) { Text(tr("Yana yuklaş")) }
             },
             dismissButton = { TextButton(onClick = vm::dismissDuplicate) { Text(tr("Bekor qiliş")) } },
         )
@@ -421,11 +421,11 @@ fun HomeScreen(
                     val bulk = ui.bulk
                     val info = ui.info
                     when {
-                        ui.photo != null -> "Rasmlarni yuklaş (${ui.photoSelected.size})"
+                        ui.photo != null -> tr("Rasmlarni yuklaş ({0})", ui.photoSelected.size)
                         bulk != null ->
-                            if (bulk.selectable) tr("Tanlanganlarni yuklaş ({0})", bulk.selected.size) else "${bulk.urls.size} ta havolani yuklaş"
+                            if (bulk.selectable) tr("Tanlanganlarni yuklaş ({0})", bulk.selected.size) else tr("{0} ta havolani yuklaş", bulk.urls.size)
                         info != null ->
-                            if (info.isPlaylist) tr("Playlistni yuklaş ({0})", (ui.selectedEntries?.size ?: info.entryCount)) else if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) "MP3 yuklaş" else "Videoni yuklaş"
+                            if (info.isPlaylist) tr("Playlistni yuklaş ({0})", (ui.selectedEntries?.size ?: info.entryCount)) else if (ui.format == uz.vohid.vport.data.MediaFormat.MP3) tr("MP3 yuklaş") else tr("Videoni yuklaş")
                         else -> null
                     }
                 },
@@ -729,7 +729,7 @@ private fun OptionsCard(ui: HomeUi, vm: HomeViewModel, onPickEntries: () -> Unit
                     Column(Modifier.weight(1f)) {
                         Text(tr("Videolarni tanlaş"), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            text = if (picked == null) "Hammasi (${info.entryCount})" else "${picked.size} / ${info.entryCount} tanlangan",
+                            text = if (picked == null) tr("Hammasi ({0})", info.entryCount) else tr("{0} / {1} tanlangan", picked.size, info.entryCount),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -1009,7 +1009,7 @@ private fun BulkHeader(bulk: BulkUi, onCancel: () -> Unit, onAll: () -> Unit, on
         Column(Modifier.padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("${bulk.urls.size} ta havola topildi", style = MaterialTheme.typography.titleSmall)
+                    Text(tr("{0} ta havola topildi", bulk.urls.size), style = MaterialTheme.typography.titleSmall)
                     Text(
                         text = if (bulk.selectable) tr("Kerakli havolalarni belgilang") else tr("Hammasi navbatga qöşiladi"),
                         style = MaterialTheme.typography.bodySmall,
@@ -1157,7 +1157,7 @@ private fun PhotoHeader(photo: PhotoInfo, selected: Int, onCancel: () -> Unit, o
                     val audio = photo.items.count { it.kind == PhotoKind.AUDIO }
                     val parts = listOfNotNull(
                         photo.uploader,
-                        "${photo.imageCount} ta rasm".takeIf { photo.imageCount > 0 },
+                        tr("{0} ta rasm", photo.imageCount).takeIf { photo.imageCount > 0 },
                         tr("musiqa bor").takeIf { audio > 0 },
                     )
                     Text(
@@ -1175,7 +1175,7 @@ private fun PhotoHeader(photo: PhotoInfo, selected: Int, onCancel: () -> Unit, o
                 TextButton(onClick = onNone) { Text(tr("Heç biri")) }
                 Spacer(Modifier.weight(1f))
                 Text(
-                    text = "$selected/${photo.items.size} tanlandi",
+                    text = tr("{0}/{1} tanlandi", selected, photo.items.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(end = 8.dp),

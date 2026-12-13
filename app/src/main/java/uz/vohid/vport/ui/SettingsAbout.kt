@@ -460,7 +460,7 @@ internal fun UpdateCard(
             Column(Modifier.weight(1f)) {
                 Text(tr("Yangi versiya mavjud"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
                 Text(
-                    "$version · hozir ${BuildConfig.VERSION_NAME}",
+                    tr("{0} · hozir {1}", version, BuildConfig.VERSION_NAME),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                 )

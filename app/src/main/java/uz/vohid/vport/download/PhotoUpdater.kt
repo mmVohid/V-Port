@@ -151,7 +151,7 @@ object PhotoUpdater {
                 } finally {
                     wheel.delete()
                 }
-                if (total < MIN_SIZE || !File(root, "gallery_dl/version.py").isFile) error("Yuklangan fayl buzilgan")
+                if (total < MIN_SIZE || !File(root, "gallery_dl/version.py").isFile) error(tr("Yuklangan fayl buzilgan"))
                 File(root, "VERSION").writeText(latest.version)
 
                 // Almashtirish: eski nusxa zaxirada turadi

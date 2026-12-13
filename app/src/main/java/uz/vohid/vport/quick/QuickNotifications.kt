@@ -18,7 +18,7 @@ object QuickNotifications {
 
     fun createChannels(nm: NotificationManager) {
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_SHORTCUT, "Buferdan yuklaş tugmasi", NotificationManager.IMPORTANCE_LOW).apply {
+            NotificationChannel(CHANNEL_SHORTCUT, tr("Buferdan yuklaş tugmasi"), NotificationManager.IMPORTANCE_LOW).apply {
                 description = tr("Bildirişnoma panelidagi doimiy tugma")
             }
         )

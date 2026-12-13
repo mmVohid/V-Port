@@ -455,7 +455,7 @@ object DownloadManager {
             // yt-dlp eskirgan bo'lsa (sayt o'zgargan), dvigatel yangilanib bir marta qayta uriniladi
             EngineUpdater.healing(cancelled = { get(id)?.status == Status.CANCELED }) {
                 dir.mkdirs()
-                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) "Qism tayyorlanmoqda…" else "Boşlanmoqda…") }
+                mutate(id) { it.copy(progress = 0f, detail = if (item.sectionStart != null) tr("Qism tayyorlanmoqda…") else tr("Boşlanmoqda…")) }
 
                 var index = 1
                 var total = 1
@@ -488,7 +488,7 @@ object DownloadManager {
                         val parts = buildList {
                             if (total > 1) add("$index/$total")
                             speed?.let { add(it) }
-                            if (eta > 0) add("${formatEta(eta)} qoldi")
+                            if (eta > 0) add(tr("{0} qoldi", formatEta(eta)))
                         }
                         mutate(id) {
                             it.copy(
@@ -536,8 +536,8 @@ object DownloadManager {
                     status = Status.DONE,
                     progress = 1f,
                     detail = listOfNotNull(
-                        if (saved.size > 1) "${saved.size} ta fayl" else null,
-                        if (skipped > 0) "$skipped ta ötkazildi" else null,
+                        if (saved.size > 1) tr("{0} ta fayl", saved.size) else null,
+                        if (skipped > 0) tr("{0} ta ötkazildi", skipped) else null,
                     ).joinToString(" · "),
                     // Rasmlar: kichik rasm sifatida saqlangan faylning o'zi ko'rsatiladi (tashqi havola ochilmay qolishi mumkin)
                     thumbnail = if (photo && saved.first().second.startsWith("image/")) saved.first().first else it.thumbnail,

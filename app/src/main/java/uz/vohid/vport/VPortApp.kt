@@ -58,12 +58,12 @@ class VPortApp : Application() {
     private fun createChannels() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_PROGRESS, "Yuklaş jarayoni", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL_PROGRESS, tr("Yuklaş jarayoni"), NotificationManager.IMPORTANCE_LOW)
         )
         // Eski "done" kanali (oddiy muhimlik) o'chiriladi: yangisi ekranda banner bo'lib chiqadi (SMS kabi)
         nm.deleteNotificationChannel("done")
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_DONE, "Yuklaş natijasi", NotificationManager.IMPORTANCE_HIGH)
+            NotificationChannel(CHANNEL_DONE, tr("Yuklaş natijasi"), NotificationManager.IMPORTANCE_HIGH)
         )
         uz.vohid.vport.quick.QuickNotifications.createChannels(nm)
     }

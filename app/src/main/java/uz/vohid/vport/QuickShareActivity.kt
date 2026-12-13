@@ -48,7 +48,7 @@ private fun ComponentActivity.handleQuickShare(format: MediaFormat?) {
         DownloadManager.quickDownload(url, format ?: MediaFormat.MP4, auto = format == null)
         Toast.makeText(
             this,
-            if (format == MediaFormat.MP3) "Musiqa yuklaş boşlandi" else "Yuklaş boşlandi",
+            if (format == MediaFormat.MP3) tr("Musiqa yuklaş boşlandi") else tr("Yuklaş boşlandi"),
             Toast.LENGTH_SHORT,
         ).show()
     }

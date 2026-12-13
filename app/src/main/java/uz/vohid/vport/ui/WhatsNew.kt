@@ -527,7 +527,7 @@ private fun EntryCard(entry: ChangeEntry, isLatest: Boolean, open: Boolean, onTo
                     }
                 }
                 Text(
-                    listOfNotNull(entry.date, "${entry.items.size} ta özgariş").joinToString(" · "),
+                    listOfNotNull(entry.date, tr("{0} ta özgariş", entry.items.size)).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )

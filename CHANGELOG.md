@@ -11,6 +11,10 @@ Barça muhim özgarişlar şu faylda. Ilovaning özida ham «Yangiliklar» oynas
 - **Yuklovçilar tekşiriladi.** yt-dlp va gallery-dl yangilanişi SHA-256 bilan solişitiriladi
 - **Android 15.** Juda uzoq yuklaşda ilova yiqilmaydi, yuklaş pauzaga ötadi
 - **Katta şriftda** pastdagi panel yozuvlari kesilmaydi
+- **Tizim tugmalari** yana doim körinadi (video to'liq ekranda yaşiriladi)
+- **Birinçi oçiliş.** Ruxsatlar avval tuşuntiriladi, keyin söraladi
+- **Ranglar.** 10 ta fon holatida yozuv aniqroq öqiladi
+- **Til.** Qolgan matnlar ham tanlangan yozuvda çiqadi
 
 ## Versiya 1.5.1 (13-dekabr 2026)
 

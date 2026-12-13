@@ -224,7 +224,7 @@ internal fun NotificationsSection(vm: SettingsViewModel) {
                 icon = Icons.Rounded.Bedtime,
                 title = tr("Jim soatlar"),
                 subtitle = if (settings.quietEnabled) {
-                    "${uz.vohid.vport.notify.QuietHours.format(settings.quietStart)}–${uz.vohid.vport.notify.QuietHours.format(settings.quietEnd)} oraliğida tovuşsiz"
+                    tr("{0}–{1} oraliğida tovuşsiz", uz.vohid.vport.notify.QuietHours.format(settings.quietStart), uz.vohid.vport.notify.QuietHours.format(settings.quietEnd))
                 } else {
                     tr("Tunda xabarlar uyğotmasligi uçun")
                 },

@@ -1,5 +1,6 @@
 package uz.vohid.vport.notify
 
+import uz.vohid.vport.tr
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -40,7 +41,7 @@ object ResultChannels {
         val nm = context.getSystemService(NotificationManager::class.java)
         val id = "res_${kind}_${key(sound)}"
         if (nm.getNotificationChannel(id) == null) {
-            val name = if (kind == KIND_DONE) "Yuklandi" else "Xatolar"
+            val name = if (kind == KIND_DONE) tr("Yuklandi") else tr("Xatolar")
             val ch = NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH)
             when (sound) {
                 "" -> Unit
@@ -69,7 +70,7 @@ object ResultChannels {
         val nm = context.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(QUIET) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(QUIET, "Jim soatlardagi xabarlar", NotificationManager.IMPORTANCE_LOW).apply {
+                NotificationChannel(QUIET, tr("Jim soatlardagi xabarlar"), NotificationManager.IMPORTANCE_LOW).apply {
                     setSound(null, null)
                     enableVibration(false)
                 },

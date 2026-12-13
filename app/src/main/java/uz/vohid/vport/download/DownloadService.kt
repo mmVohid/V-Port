@@ -104,7 +104,7 @@ class DownloadService : Service() {
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         } else if (active.isEmpty()) {
-            nm.notify(NOTIF_ID, build(tr("Internet kutilmoqda"), "$waiting ta yuklaş aloqa qaytganda davom etadi", 0))
+            nm.notify(NOTIF_ID, build(tr("Internet kutilmoqda"), tr("{0} ta yuklaş aloqa qaytganda davom etadi", waiting), 0))
         } else {
             val current = active.firstOrNull { it.status == Status.RUNNING } ?: active.first()
             val pct = (current.progress * 100).toInt()
@@ -134,7 +134,7 @@ class DownloadService : Service() {
         val text = if (ok) name else "$name\n${item.error ?: "Yuklab bölmadi"}"
         val b = NotificationCompat.Builder(this, resultChannel(ok))
             .setSmallIcon(R.drawable.ic_stat_penguin)
-            .setContentTitle(if (!ok) tr("Yuklab bölmadi") else if (item.savedUri == null) "Yangi video yöq" else "Yuklandi")
+            .setContentTitle(if (!ok) tr("Yuklab bölmadi") else if (item.savedUri == null) tr("Yangi video yöq") else tr("Yuklandi"))
             .setContentText(name)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -169,16 +169,16 @@ class DownloadService : Service() {
         val done = results.count { it.status == Status.DONE }
         val failed = results.size - done
         val title = when {
-            failed == 0 -> "Yuklandi: $done ta"
-            done == 0 -> "Yuklab bölmadi: $failed ta"
-            else -> "$done ta yuklandi, $failed ta xato"
+            failed == 0 -> tr("Yuklandi: {0} ta", done)
+            done == 0 -> tr("Yuklab bölmadi: {0} ta", failed)
+            else -> tr("{0} ta yuklandi, {1} ta xato", done, failed)
         }
         val names = results.take(5).joinToString("\n") { if (it.incognito) "Video" else it.title }
         val more = if (results.size > 5) tr("\n…va yana {0} ta", (results.size - 5)) else ""
         val n = NotificationCompat.Builder(this, resultChannel(done > 0))
             .setSmallIcon(R.drawable.ic_stat_penguin)
             .setContentTitle(title)
-            .setContentText("${results.size} ta yuklaş tugadi")
+            .setContentText(tr("{0} ta yuklaş tugadi", results.size))
             .setStyle(NotificationCompat.BigTextStyle().bigText(names + more))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
@@ -199,7 +199,7 @@ class DownloadService : Service() {
         NotificationCompat.Builder(this, VPortApp.CHANNEL_PROGRESS)
             .setSmallIcon(R.drawable.ic_stat_penguin)
             .setContentTitle(tr("Pauzada"))
-            .setContentText("$count ta yuklaş davom ettirişni kutmoqda")
+            .setContentText(tr("{0} ta yuklaş davom ettirişni kutmoqda", count))
             .setAutoCancel(true)
             .setContentIntent(openApp())
             .addAction(0, tr("Davom etiş"), actionIntent(NotificationActionReceiver.ACTION_RESUME, 3))
