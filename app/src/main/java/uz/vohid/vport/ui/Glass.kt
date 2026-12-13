@@ -78,7 +78,11 @@ fun Modifier.glass(
             if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.05f)))
             else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.95f), Color.White.copy(alpha = 0.35f)))
         }
-        return this.clip(shape).background(fill).border(1.dp, rim, shape)
+        // Yuqori chetda yumshoq yaltiroq (specular) nur: sirtga chuqurlik beradi
+        val sheen = remember(dark) {
+            Brush.verticalGradient(listOf(Color.White.copy(alpha = if (dark) 0.10f else 0.45f), Color.Transparent), endY = 140f)
+        }
+        return this.clip(shape).background(fill).background(sheen).border(1.dp, rim, shape)
     }
     // Chegara gradienti har qayta chizishda emas, faqat mavzu o'zgarganda yasaladi
     val rimBrush = remember(dark) {

@@ -128,10 +128,11 @@ fun DownloadRow(
     var confirmDelete by remember { mutableStateOf(false) }
     var details by remember { mutableStateOf(false) }
     val finished = item.status == Status.DONE && item.savedUri != null
+    val glassMode = isGlass()
     Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        modifier = if (glassMode) modifier.fillMaxWidth().glass(RoundedCornerShape(20.dp)) else modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(if (glassMode) 20.dp else 16.dp),
+        colors = if (glassMode) glassCardColors() else CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
