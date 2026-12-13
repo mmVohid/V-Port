@@ -76,14 +76,14 @@ fun Modifier.glass(
     val dark = scheme.surface.luminance() < 0.5f
     if (LocalDesignStyle.current == DesignStyle.GLASS) {
         // Liquid Glass: sutdek yarim shaffof sirt va yorug' chegara
-        val fill = if (dark) Color.White.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.62f)
+        val fill = if (dark) Color.White.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.40f)
         val rim = remember(dark) {
-            if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.32f), Color.White.copy(alpha = 0.08f)))
-            else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.95f), Color(0x2A2F3A5A)))
+            if (dark) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.42f), Color.White.copy(alpha = 0.10f)))
+            else Brush.linearGradient(listOf(Color.White.copy(alpha = 1f), Color(0x332F3A5A)))
         }
         // Yuqori chetda yumshoq yaltiroq (specular) nur: sirtga chuqurlik beradi
         val sheen = remember(dark) {
-            Brush.verticalGradient(listOf(Color.White.copy(alpha = if (dark) 0.10f else 0.45f), Color.Transparent), endY = 140f)
+            Brush.verticalGradient(listOf(Color.White.copy(alpha = if (dark) 0.16f else 0.60f), Color.Transparent), endY = 170f)
         }
         return this.clip(shape).background(fill).background(sheen).border(1.dp, rim, shape)
     }
